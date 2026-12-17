@@ -1,0 +1,13 @@
+.direnv/
+.cache/
+result
+result-*
+*.checked
+*.checked.lax
+
+.gradle/
+build/
+*.xcodeproj/
+*.xcresult/
+node_modules
+.kotlin/
