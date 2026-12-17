@@ -1,0 +1,17 @@
+react received 11 requests
+keyboard received 11 requests
+android received 11 requests
+swift received 11 requests
+react direct Pass checked 29 cases
+react history Pass checked 48 cases
+react controls Pass checked 6 cases
+keyboard direct Pass checked 29 cases
+keyboard history Pass checked 48 cases
+keyboard controls Pass checked 6 cases
+android direct Pass checked 29 cases
+android history Pass checked 48 cases
+android controls Pass checked 6 cases
+swift direct Pass checked 29 cases
+swift history Pass checked 48 cases
+swift controls Pass checked 6 cases
+Receipt .cache/replay.json {"passed":12,"failed":0,"errors":0}

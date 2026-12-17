@@ -1,0 +1,26 @@
+{
+  "react": {
+    "url": "https://registry.npmjs.org/react/-/react-19.2.4.tgz",
+    "hash": "sha256-P4TAXhpHAd1ZgRReXHZuJRe3TouryOExdJubmyJAknk="
+  },
+  "react-dom": {
+    "url": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.4.tgz",
+    "hash": "sha256-jiamNTZ9+bWDYipLJL97BoUFxLWKbpSHYnW3tScxyEI="
+  },
+  "scheduler": {
+    "url": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+    "hash": "sha256-qybONc5AMvBLeM/Fu7TP4TNY6f56VDOoqmMVw968UJU="
+  },
+  "@types/react": {
+    "url": "https://registry.npmjs.org/@types/react/-/react-19.2.14.tgz",
+    "hash": "sha256-7g3PU4tA0clNbLNE1TFnIdZVvEhZsdvrrtXfjbhtudI="
+  },
+  "@types/react-dom": {
+    "url": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+    "hash": "sha256-AXZpMef2FuYdWd2u36I4aejQ30ZBJF1w7LrStBW/DUs="
+  },
+  "csstype": {
+    "url": "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz",
+    "hash": "sha256-81AfjuHHP3Vo/ssiwRIxFiwEZ+WSYkYdpVeVGTB0J6M="
+  }
+}

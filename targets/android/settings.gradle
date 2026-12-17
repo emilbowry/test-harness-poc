@@ -1,0 +1,7 @@
+pluginManagement {
+    repositories { maven { url = uri(System.getenv("ANDROID_MAVEN_REPO")) } }
+}
+dependencyResolutionManagement {
+    repositories { maven { url = uri(System.getenv("ANDROID_MAVEN_REPO")) } }
+}
+rootProject.name = "Pocket"

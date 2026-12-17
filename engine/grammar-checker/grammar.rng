@@ -1,0 +1,46 @@
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <include href="../variables/submission.rng"/>
+  <define name="id"><attribute name="id"><data type="ID"/></attribute></define>
+  <define name="ref"><attribute name="ref"><data type="IDREF"/></attribute></define>
+  <define name="label"><data type="token"><param name="minLength">1</param></data></define>
+  <define name="input"><attribute name="input"><data type="IDREF"/></attribute></define>
+  <start>
+    <element name="requirements">
+      <ref name="id"/>
+      <attribute name="version"><value type="string">1</value></attribute>
+      <oneOrMore><ref name="requirement"/></oneOrMore>
+    </element>
+  </start>
+  <define name="requirement">
+    <element name="requirement">
+      <ref name="id"/>
+      <attribute name="index"><data type="string"><param name="pattern">([1-9][0-9]*\.)+</param></data></attribute>
+      <optional>
+        <choice>
+          <element name="event"><ref name="id"/><choice><ref name="ref"/>
+            <group><ref name="event-attributes"/><ref name="label"/></group>
+          </choice></element>
+          <element name="state"><ref name="id"/><choice><ref name="ref"/>
+            <group><ref name="state-attributes"/><ref name="label"/></group>
+          </choice></element>
+          <element name="condition"><ref name="id"/><choice><ref name="ref"/>
+            <group><ref name="condition-attributes"/><ref name="label"/></group>
+          </choice></element>
+          <element name="feature"><ref name="id"/><choice><ref name="ref"/>
+            <group><ref name="feature-attributes"/><ref name="label"/></group>
+          </choice></element>
+        </choice>
+      </optional>
+      <element name="object">
+        <ref name="id"/>
+        <choice><ref name="ref"/><group><ref name="object-attributes"/><ref name="label"/></group></choice>
+      </element>
+      <element name="action">
+        <ref name="id"/>
+        <choice><ref name="ref"/><group><ref name="action-attributes"/><ref name="label"/></group></choice>
+      </element>
+      <zeroOrMore><ref name="requirement"/></zeroOrMore>
+    </element>
+  </define>
+</grammar>

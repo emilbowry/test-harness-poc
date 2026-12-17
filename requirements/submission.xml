@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<requirements id="submission" version="1">
+  <!-- EARS order is prefix, object, action. The object uses a type defined under 5. -->
+  <requirement id="enable" index="1.">
+    <event id="edit" kind="Edited">the worker edits the draft</event>
+    <object id="form" kind="Form" type="entry-format">submission form</object>
+    <action id="availability" kind="Enabled">enable Submit exactly when the entry is valid</action>
+    <requirement id="draft" index="1.1.">
+      <object id="draft-form" ref="form"/>
+      <action id="retain-draft" kind="OriginalDraft">preserve the spelling of the current draft</action>
+    </requirement>
+  </requirement>
+  <requirement id="reject-duplicate" index="2.">
+    <state id="pending" kind="Pending">the first submission is in flight</state>
+    <object id="pending-form" ref="form"/>
+    <action id="one-clean-post" kind="OnePost">send exactly one request with the trimmed text even if Submit is attempted again</action>
+  </requirement>
+  <requirement id="recover" index="3.">
+    <condition id="retryable" kind="RetryableFailure">submission fails with a retryable error</condition>
+    <object id="failed-form" ref="form"/>
+    <action id="retain-on-failure" ref="retain-draft"/>
+  </requirement>
+  <requirement id="sanitise" index="4.">
+    <feature id="standalone" kind="SanitiserExport">the sanitiser is exposed independently</feature>
+    <object id="sanitiser" kind="Sanitiser" type="entry-format">sanitiser</object>
+    <action id="clean-result" kind="TrimmedReturn">return the trimmed text for every raw input</action>
+  </requirement>
+  <requirement id="raw-format" index="5.">
+    <object id="raw">raw draft</object>
+    <action id="alphabet" kind="Text" unit="UnicodeScalar">consist of Unicode scalar values</action>
+    <requirement id="clean-format" index="5.1.">
+      <object id="clean">trimmed draft</object>
+      <action id="normalisation" kind="Trim" input="raw-format" character="U+0020" edges="both">remove only leading and trailing spaces from the raw draft</action>
+      <requirement id="entry-format" index="5.1.1.">
+        <object id="entry">valid entry</object>
+        <action id="size" kind="Length" input="clean-format" min="1" max="5">contain the trimmed draft subject to the inclusive length bounds</action>
+      </requirement>
+    </requirement>
+  </requirement>
+</requirements>

@@ -1,0 +1,21 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #edf1e9; color: #14352d; font: 17px/1.5 system-ui, sans-serif }
+#root { display: grid; min-height: 100svh; place-items: center; padding: 20px }
+main { position: relative; width: min(100%, 480px); background: #fffefa; padding: clamp(26px, 6vw, 48px);
+       border: 1px solid #d2ded6; border-radius: 24px; box-shadow: 0 14px 52px #14352d0a }
+.mark { font-size: 14px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; color: #195b49 }
+.mark span { color: #41a378 }
+svg { position: absolute; right: 6%; top: 5%; width: 32% }
+h1 { font: 500 clamp(38px, 6vw, 50px)/1.1 Georgia,serif; letter-spacing: -1.8px; margin: 60px 0 10px }
+p { margin: 0 0 32px; color: #53645e }
+label, .actions { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; gap: 12px }
+label span { color: #54756b; font-variant-numeric: tabular-nums }
+.over { color: #aa3c21 }
+input,button { width: 100%; border-radius: 12px; font: inherit; padding: 14px }
+input { margin: 8px 0 18px; border: 1px solid #a7bcb0; background: white }
+button { background: #165641; color: white; cursor: pointer; border: 0 }
+button:disabled { background: #e0e8e3; color: #556860; cursor: default }
+button:enabled:hover { background: #113e32 }
+:focus-visible { outline: 3px solid #52aa82; outline-offset: 3px }
+output { display: block; font-weight: 600; margin-top: 20px; white-space: pre-wrap; overflow-wrap: anywhere }
+output:empty { margin: 0 }

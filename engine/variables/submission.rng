@@ -1,0 +1,46 @@
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <!-- Closed vocabulary for this experiment. -->
+  <define name="event-attributes">
+    <attribute name="kind"><value>Edited</value></attribute>
+  </define>
+  <define name="state-attributes">
+    <attribute name="kind"><value>Pending</value></attribute>
+  </define>
+  <define name="condition-attributes">
+    <attribute name="kind"><value>RetryableFailure</value></attribute>
+  </define>
+  <define name="feature-attributes">
+    <attribute name="kind"><value>SanitiserExport</value></attribute>
+  </define>
+  <define name="object-attributes">
+    <optional>
+      <attribute name="type"><data type="IDREF"/></attribute>
+      <attribute name="kind"><choice><value>Form</value><value>Sanitiser</value></choice></attribute>
+    </optional>
+  </define>
+  <define name="action-attributes">
+    <choice>
+      <attribute name="kind">
+        <choice><value>Enabled</value><value>OnePost</value>
+          <value>OriginalDraft</value><value>TrimmedReturn</value></choice>
+      </attribute>
+      <group>
+        <attribute name="kind"><value>Text</value></attribute>
+        <attribute name="unit"><value>UnicodeScalar</value></attribute>
+      </group>
+      <group>
+        <attribute name="kind"><value>Trim</value></attribute>
+        <ref name="input"/>
+        <attribute name="character"><value>U+0020</value></attribute>
+        <attribute name="edges"><value>both</value></attribute>
+      </group>
+      <group>
+        <attribute name="kind"><value>Length</value></attribute>
+        <ref name="input"/>
+        <attribute name="min"><value>1</value></attribute>
+        <attribute name="max"><data type="positiveInteger"><param name="maxInclusive">256</param></data></attribute>
+      </group>
+    </choice>
+  </define>
+</grammar>

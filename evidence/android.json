@@ -1,0 +1,926 @@
+{
+  "calls": [
+    {
+      "raw": "",
+      "eligible": false,
+      "text": "",
+      "second": ""
+    },
+    {
+      "raw": " ",
+      "eligible": false,
+      "text": "",
+      "second": ""
+    },
+    {
+      "raw": "a",
+      "eligible": true,
+      "text": "a",
+      "second": "a"
+    },
+    {
+      "raw": " a ",
+      "eligible": true,
+      "text": "a",
+      "second": "a"
+    },
+    {
+      "raw": "aaaaa",
+      "eligible": true,
+      "text": "aaaaa",
+      "second": "aaaaa"
+    },
+    {
+      "raw": " aaaaa",
+      "eligible": true,
+      "text": "aaaaa",
+      "second": "aaaaa"
+    },
+    {
+      "raw": "aaaaaa",
+      "eligible": false,
+      "text": "aaaaaa",
+      "second": "aaaaaa"
+    },
+    {
+      "raw": "aaaa😀",
+      "eligible": true,
+      "text": "aaaa😀",
+      "second": "aaaa😀"
+    },
+    {
+      "raw": "aaaaé",
+      "eligible": false,
+      "text": "aaaaé",
+      "second": "aaaaé"
+    },
+    {
+      "raw": " a ",
+      "eligible": true,
+      "text": " a ",
+      "second": " a "
+    },
+    {
+      "raw": "﻿a",
+      "eligible": true,
+      "text": "﻿a",
+      "second": "﻿a"
+    },
+    {
+      "raw": "\ta\t",
+      "eligible": true,
+      "text": "\ta\t",
+      "second": "\ta\t"
+    },
+    {
+      "raw": "a  b",
+      "eligible": true,
+      "text": "a  b",
+      "second": "a  b"
+    },
+    {
+      "raw": "hello",
+      "eligible": true,
+      "text": "hello",
+      "second": "hello"
+    },
+    {
+      "raw": " hello",
+      "eligible": true,
+      "text": "hello",
+      "second": "hello"
+    },
+    {
+      "raw": "hello ",
+      "eligible": true,
+      "text": "hello",
+      "second": "hello"
+    },
+    {
+      "raw": "  hello  ",
+      "eligible": true,
+      "text": "hello",
+      "second": "hello"
+    },
+    {
+      "raw": "   ",
+      "eligible": false,
+      "text": "",
+      "second": ""
+    },
+    {
+      "raw": "a\tb",
+      "eligible": true,
+      "text": "a\tb",
+      "second": "a\tb"
+    },
+    {
+      "raw": "a😀b",
+      "eligible": true,
+      "text": "a😀b",
+      "second": "a😀b"
+    },
+    {
+      "raw": "&<>\"",
+      "eligible": true,
+      "text": "&<>\"",
+      "second": "&<>\""
+    },
+    {
+      "raw": "  a  ",
+      "eligible": true,
+      "text": "a",
+      "second": "a"
+    },
+    {
+      "raw": "  a ",
+      "eligible": true,
+      "text": "a",
+      "second": "a"
+    },
+    {
+      "raw": "abcde",
+      "eligible": true,
+      "text": "abcde",
+      "second": "abcde"
+    },
+    {
+      "raw": "abcdef",
+      "eligible": false,
+      "text": "abcdef",
+      "second": "abcdef"
+    },
+    {
+      "raw": "  abcde  ",
+      "eligible": true,
+      "text": "abcde",
+      "second": "abcde"
+    },
+    {
+      "raw": "abcd😀",
+      "eligible": true,
+      "text": "abcd😀",
+      "second": "abcd😀"
+    },
+    {
+      "raw": "abcdé",
+      "eligible": false,
+      "text": "abcdé",
+      "second": "abcdé"
+    },
+    {
+      "raw": "abcdé",
+      "eligible": true,
+      "text": "abcdé",
+      "second": "abcdé"
+    }
+  ],
+  "trace": [
+    {
+      "command": [
+        0
+      ],
+      "view": {
+        "draft": "",
+        "submit": false,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 4468
+    },
+    {
+      "command": [
+        1,
+        32,
+        32,
+        32
+      ],
+      "view": {
+        "draft": "   ",
+        "submit": false,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 2689
+    },
+    {
+      "command": [
+        3
+      ],
+      "view": {
+        "draft": "   ",
+        "submit": false,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 2356
+    },
+    {
+      "command": [
+        1,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102
+      ],
+      "view": {
+        "draft": "   abcdef",
+        "submit": false,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 2509
+    },
+    {
+      "command": [
+        3
+      ],
+      "view": {
+        "draft": "   abcdef",
+        "submit": false,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 2335
+    },
+    {
+      "command": [
+        0
+      ],
+      "view": {
+        "draft": "",
+        "submit": false,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 3587
+    },
+    {
+      "command": [
+        1,
+        32,
+        97,
+        32
+      ],
+      "view": {
+        "draft": " a ",
+        "submit": true,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 2454
+    },
+    {
+      "command": [
+        2
+      ],
+      "view": {
+        "draft": " a ",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/entries",
+          "mime": "application/json",
+          "key": "ccb06058-063c-44cb-9ed2-0a7287eba457",
+          "body": "eyJ0ZXh0IjoiYSJ9"
+        }
+      ],
+      "elapsed_ms": 2397
+    },
+    {
+      "command": [
+        5
+      ],
+      "view": {
+        "draft": " a ",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [],
+      "elapsed_ms": 2394
+    },
+    {
+      "command": [
+        3
+      ],
+      "view": {
+        "draft": " a ",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [],
+      "elapsed_ms": 2360
+    },
+    {
+      "command": [
+        7
+      ],
+      "view": {
+        "draft": " a ",
+        "submit": true,
+        "retry": true,
+        "status": "Submission failed"
+      },
+      "requests": [],
+      "elapsed_ms": 2381
+    },
+    {
+      "command": [
+        4
+      ],
+      "view": {
+        "draft": " a ",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/entries",
+          "mime": "application/json",
+          "key": "ccb06058-063c-44cb-9ed2-0a7287eba457",
+          "body": "eyJ0ZXh0IjoiYSJ9"
+        }
+      ],
+      "elapsed_ms": 2424
+    },
+    {
+      "command": [
+        6
+      ],
+      "view": {
+        "draft": " a ",
+        "submit": true,
+        "retry": false,
+        "status": "Confirmed: a"
+      },
+      "requests": [],
+      "elapsed_ms": 2333
+    },
+    {
+      "command": [
+        5
+      ],
+      "view": {
+        "draft": " a ",
+        "submit": true,
+        "retry": false,
+        "status": "Confirmed: a"
+      },
+      "requests": [],
+      "elapsed_ms": 2324
+    },
+    {
+      "command": [
+        0
+      ],
+      "view": {
+        "draft": "",
+        "submit": false,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 3595
+    },
+    {
+      "command": [
+        1,
+        97
+      ],
+      "view": {
+        "draft": "a",
+        "submit": true,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 2444
+    },
+    {
+      "command": [
+        2
+      ],
+      "view": {
+        "draft": "a",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/entries",
+          "mime": "application/json",
+          "key": "829dbe9a-0f8f-4220-b625-71fa332b8a82",
+          "body": "eyJ0ZXh0IjoiYSJ9"
+        }
+      ],
+      "elapsed_ms": 2433
+    },
+    {
+      "command": [
+        5
+      ],
+      "view": {
+        "draft": "a",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [],
+      "elapsed_ms": 2362
+    },
+    {
+      "command": [
+        3
+      ],
+      "view": {
+        "draft": "a",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [],
+      "elapsed_ms": 2397
+    },
+    {
+      "command": [
+        7
+      ],
+      "view": {
+        "draft": "a",
+        "submit": true,
+        "retry": true,
+        "status": "Submission failed"
+      },
+      "requests": [],
+      "elapsed_ms": 2425
+    },
+    {
+      "command": [
+        4
+      ],
+      "view": {
+        "draft": "a",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/entries",
+          "mime": "application/json",
+          "key": "829dbe9a-0f8f-4220-b625-71fa332b8a82",
+          "body": "eyJ0ZXh0IjoiYSJ9"
+        }
+      ],
+      "elapsed_ms": 2400
+    },
+    {
+      "command": [
+        6
+      ],
+      "view": {
+        "draft": "a",
+        "submit": true,
+        "retry": false,
+        "status": "Confirmed: a"
+      },
+      "requests": [],
+      "elapsed_ms": 2359
+    },
+    {
+      "command": [
+        5
+      ],
+      "view": {
+        "draft": "a",
+        "submit": true,
+        "retry": false,
+        "status": "Confirmed: a"
+      },
+      "requests": [],
+      "elapsed_ms": 2397
+    },
+    {
+      "command": [
+        0
+      ],
+      "view": {
+        "draft": "",
+        "submit": false,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 3490
+    },
+    {
+      "command": [
+        1,
+        32,
+        32,
+        104,
+        105,
+        32,
+        32
+      ],
+      "view": {
+        "draft": "  hi  ",
+        "submit": true,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 2583
+    },
+    {
+      "command": [
+        2
+      ],
+      "view": {
+        "draft": "  hi  ",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/entries",
+          "mime": "application/json",
+          "key": "20ba9ebe-3e4d-4f15-b665-d90558d9002f",
+          "body": "eyJ0ZXh0IjoiaGkifQ=="
+        }
+      ],
+      "elapsed_ms": 2413
+    },
+    {
+      "command": [
+        1,
+        98
+      ],
+      "view": {
+        "draft": "  hi  b",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [],
+      "elapsed_ms": 2450
+    },
+    {
+      "command": [
+        6
+      ],
+      "view": {
+        "draft": "  hi  b",
+        "submit": true,
+        "retry": false,
+        "status": "Confirmed: hi"
+      },
+      "requests": [],
+      "elapsed_ms": 2332
+    },
+    {
+      "command": [
+        2
+      ],
+      "view": {
+        "draft": "  hi  b",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/entries",
+          "mime": "application/json",
+          "key": "7862b312-622f-425e-b489-5f0a0f380977",
+          "body": "eyJ0ZXh0IjoiaGkgIGIifQ=="
+        }
+      ],
+      "elapsed_ms": 2392
+    },
+    {
+      "command": [
+        8
+      ],
+      "view": {
+        "draft": "  hi  b",
+        "submit": true,
+        "retry": false,
+        "status": "Validation error"
+      },
+      "requests": [],
+      "elapsed_ms": 2337
+    },
+    {
+      "command": [
+        0
+      ],
+      "view": {
+        "draft": "",
+        "submit": false,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 3582
+    },
+    {
+      "command": [
+        1,
+        97
+      ],
+      "view": {
+        "draft": "a",
+        "submit": true,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 2516
+    },
+    {
+      "command": [
+        2
+      ],
+      "view": {
+        "draft": "a",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/entries",
+          "mime": "application/json",
+          "key": "9a7e6af7-b585-42c7-8437-4ea3000a26f5",
+          "body": "eyJ0ZXh0IjoiYSJ9"
+        }
+      ],
+      "elapsed_ms": 2399
+    },
+    {
+      "command": [
+        9
+      ],
+      "view": {
+        "draft": "a",
+        "submit": true,
+        "retry": true,
+        "status": "Submission failed"
+      },
+      "requests": [],
+      "elapsed_ms": 2390
+    },
+    {
+      "command": [
+        2
+      ],
+      "view": {
+        "draft": "a",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/entries",
+          "mime": "application/json",
+          "key": "aac9ec69-8e0c-40af-96ac-b5f2b0a0e19e",
+          "body": "eyJ0ZXh0IjoiYSJ9"
+        }
+      ],
+      "elapsed_ms": 2438
+    },
+    {
+      "command": [
+        10
+      ],
+      "view": {
+        "draft": "a",
+        "submit": true,
+        "retry": true,
+        "status": "Submission failed"
+      },
+      "requests": [],
+      "elapsed_ms": 2376
+    },
+    {
+      "command": [
+        1,
+        98
+      ],
+      "view": {
+        "draft": "ab",
+        "submit": true,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 2434
+    },
+    {
+      "command": [
+        2
+      ],
+      "view": {
+        "draft": "ab",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/entries",
+          "mime": "application/json",
+          "key": "f99803ad-5f52-4ba3-ab1a-962824466512",
+          "body": "eyJ0ZXh0IjoiYWIifQ=="
+        }
+      ],
+      "elapsed_ms": 2418
+    },
+    {
+      "command": [
+        6
+      ],
+      "view": {
+        "draft": "ab",
+        "submit": true,
+        "retry": false,
+        "status": "Confirmed: ab"
+      },
+      "requests": [],
+      "elapsed_ms": 2348
+    },
+    {
+      "command": [
+        0
+      ],
+      "view": {
+        "draft": "",
+        "submit": false,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 3502
+    },
+    {
+      "command": [
+        1,
+        32,
+        104,
+        101,
+        108,
+        108,
+        111
+      ],
+      "view": {
+        "draft": " hello",
+        "submit": true,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 2470
+    },
+    {
+      "command": [
+        2
+      ],
+      "view": {
+        "draft": " hello",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/entries",
+          "mime": "application/json",
+          "key": "31227903-7250-4209-b431-1fa3fc114e58",
+          "body": "eyJ0ZXh0IjoiaGVsbG8ifQ=="
+        }
+      ],
+      "elapsed_ms": 2412
+    },
+    {
+      "command": [
+        7
+      ],
+      "view": {
+        "draft": " hello",
+        "submit": true,
+        "retry": true,
+        "status": "Submission failed"
+      },
+      "requests": [],
+      "elapsed_ms": 2385
+    },
+    {
+      "command": [
+        0
+      ],
+      "view": {
+        "draft": "",
+        "submit": false,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 3515
+    },
+    {
+      "command": [
+        1,
+        104,
+        101,
+        108,
+        108,
+        111,
+        32
+      ],
+      "view": {
+        "draft": "hello ",
+        "submit": true,
+        "retry": false,
+        "status": ""
+      },
+      "requests": [],
+      "elapsed_ms": 2529
+    },
+    {
+      "command": [
+        2
+      ],
+      "view": {
+        "draft": "hello ",
+        "submit": false,
+        "retry": false,
+        "status": "Pending"
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/entries",
+          "mime": "application/json",
+          "key": "2abd675e-7a8c-4798-854b-a9f5757a9316",
+          "body": "eyJ0ZXh0IjoiaGVsbG8ifQ=="
+        }
+      ],
+      "elapsed_ms": 2393
+    },
+    {
+      "command": [
+        7
+      ],
+      "view": {
+        "draft": "hello ",
+        "submit": true,
+        "retry": true,
+        "status": "Submission failed"
+      },
+      "requests": [],
+      "elapsed_ms": 2391
+    },
+    {
+      "command": [
+        5
+      ],
+      "view": {
+        "draft": "hello ",
+        "submit": true,
+        "retry": true,
+        "status": "Submission failed"
+      },
+      "requests": [],
+      "elapsed_ms": 2371
+    }
+  ]
+}

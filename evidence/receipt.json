@@ -1,0 +1,83 @@
+{
+  "sourceSha256": "828a9449de98947aa1d12134a01f19b569a115ffa8a67d73b19d3f777c11f553",
+  "overall": {
+    "passed": 12,
+    "failed": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "route": "react",
+      "group": "direct",
+      "result": "Pass",
+      "detail": "checked 29 cases"
+    },
+    {
+      "route": "react",
+      "group": "history",
+      "result": "Pass",
+      "detail": "checked 48 cases"
+    },
+    {
+      "route": "react",
+      "group": "controls",
+      "result": "Pass",
+      "detail": "checked 6 cases"
+    },
+    {
+      "route": "keyboard",
+      "group": "direct",
+      "result": "Pass",
+      "detail": "checked 29 cases"
+    },
+    {
+      "route": "keyboard",
+      "group": "history",
+      "result": "Pass",
+      "detail": "checked 48 cases"
+    },
+    {
+      "route": "keyboard",
+      "group": "controls",
+      "result": "Pass",
+      "detail": "checked 6 cases"
+    },
+    {
+      "route": "android",
+      "group": "direct",
+      "result": "Pass",
+      "detail": "checked 29 cases"
+    },
+    {
+      "route": "android",
+      "group": "history",
+      "result": "Pass",
+      "detail": "checked 48 cases"
+    },
+    {
+      "route": "android",
+      "group": "controls",
+      "result": "Pass",
+      "detail": "checked 6 cases"
+    },
+    {
+      "route": "swift",
+      "group": "direct",
+      "result": "Pass",
+      "detail": "checked 29 cases"
+    },
+    {
+      "route": "swift",
+      "group": "history",
+      "result": "Pass",
+      "detail": "checked 48 cases"
+    },
+    {
+      "route": "swift",
+      "group": "controls",
+      "result": "Pass",
+      "detail": "checked 6 cases"
+    }
+  ],
+  "status": 0
+}
