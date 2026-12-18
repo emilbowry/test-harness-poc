@@ -1,0 +1,1054 @@
+{
+  "objective": "Continue deriving a robust representation for all internal effectful functions while enforcing maximum purity elsewhere",
+  "recordedAt": "2026-10-23T21:42:39.606Z",
+  "scope": "Artifact/source-integrity audit. It does not prove the complete grammar, source translator, normalization rules or all corpus mechanisms.",
+  "checks": [
+    {
+      "claim": "Six actual TypeScript attacks retain successful check/build/runtime records and current source hashes",
+      "status": "verified",
+      "evidence": {
+        "cases": 6,
+        "currentLintAccepted": [
+          "40-program-builder-write",
+          "44-program-executable-callback"
+        ]
+      }
+    },
+    {
+      "claim": "Production linter source still matches the initial tested snapshot",
+      "status": "verified",
+      "evidence": {
+        "files": 104
+      }
+    },
+    {
+      "claim": "Corpus files and exact source-span excerpts match current working-tree contents",
+      "status": "verified",
+      "evidence": {
+        "files": 76,
+        "spans": 58,
+        "scope": "Current source reads plus exact file/span SHA-256 anchors. Representative mechanism evidence, not expression-level exhaustive analysis."
+      }
+    },
+    {
+      "claim": "Function inventory hashes, executable syntax enumeration, exact UTF-16 spans and recorded call links match current sources",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/purity-function-inventory.json",
+        "files": 76,
+        "functions": 497,
+        "spans": 14780,
+        "directOwnedCallEdges": 325,
+        "witnesses": 3,
+        "scope": "Artifact integrity and syntax enumeration using the recorded parser; no semantic purity or complete runtime call graph is inferred.",
+        "limitations": [
+          "No function is classified semantically pure or impure.",
+          "Identifier bindings are lexical observations; unbound names are not assumed to denote a runtime intrinsic.",
+          "Named-method hints are syntax only: map/push/then/on names do not prove built-in identity or behavior.",
+          "Call targets are exact for resolved direct lexical functions and supported named local imports; property/dynamic calls remain unresolved. This is not a complete semantic call graph.",
+          "Possible property getters, proxies, aliasing and dynamic receiver behavior remain unproved.",
+          "Top-level/class computed-name/decorator behavior is not attributed to a function invocation; executable function bodies are still enumerated.",
+          "Structured-surface candidates are integration candidates, not checker acceptance.",
+          "Source provenance and syntax coverage do not prove behavioral equivalence or finite execution."
+        ]
+      }
+    },
+    {
+      "claim": "Reference-core results identify the current implementation",
+      "status": "verified",
+      "evidence": {
+        "results": "experiments/pure-programs-results.json",
+        "sha256": "fdebd4256dbc865a36ed4b27f5fc6ac743c5eaa5b4855536458b4ed4c39e722a"
+      }
+    },
+    {
+      "claim": "Actual TypeScript checker results match source, retain the two required rejections, and compare extraction with emitted runtime",
+      "status": "verified",
+      "evidence": {
+        "cases": 27,
+        "pipelines": 2,
+        "accepted": [
+          {
+            "name": "accepted-text-plan",
+            "currentProductionLintExit": 1
+          },
+          {
+            "name": "accepted-tuple",
+            "currentProductionLintExit": 1
+          },
+          {
+            "name": "accepted-state-plan",
+            "currentProductionLintExit": 1
+          },
+          {
+            "name": "accepted-literal-domain",
+            "currentProductionLintExit": 1
+          },
+          {
+            "name": "accepted-relative-helper",
+            "currentProductionLintExit": 1
+          },
+          {
+            "name": "accepted-template-flow",
+            "currentProductionLintExit": 1
+          }
+        ],
+        "scope": "AST/binder-based admission and concrete extraction of a finite pure TypeScript data-builder subset; a research checker, not installed production lint.",
+        "limitations": [
+          "No arbitrary TypeScript purity theorem",
+          "Recursive calls, callback inputs/payloads, classes, getters, dynamic/property calls, assertions, mutation and native async/promises fail closed",
+          "No heap alias/private-state optimization: structured inputs and ambient structured captures are rejected",
+          "Checking assumes the official check command passed and source/import files remain unchanged until extraction/build",
+          "Runtime dependency correspondence additionally requires verifyBuiltImports after official build; ordinary Node ESM loading with unchanged emitted files/package metadata, no custom loaders, and no nested emitted package scopes is assumed",
+          "Runtime parity is equality of JSON data observations for the concrete admitted entry, not JavaScript reference identity or contextual equivalence; inert local sharing is erased by serialization",
+          "Primitive input domains preserve literals/unions and generic constraints; template-literal, string-mapping, intersection and other refinements are rejected rather than widened",
+          "The Nix bundled TypeScript5 compiler API supplies AST/symbol queries while the official platform check/build compiler remains the compilation gate; no cross-version compiler equivalence is proved",
+          "TypeScript compiler API, source traversal, this extractor and the fixed JSON model remain trusted implementations",
+          "No hostile same-process global/prototype tampering or resource-exhaustion model"
+        ]
+      }
+    },
+    {
+      "claim": "ADT checker source expectations, retained build parity, immutable metadata controls and resource distinctions match recorded evidence",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/pure-adt-checker-results.json",
+        "sha256": "9b30a574a55111621680dc3976771b6d44db5c69e18ccf595800bd220d46d98f",
+        "cases": 14,
+        "accepted": [
+          "accepted-list",
+          "accepted-record"
+        ],
+        "parityCases": 6,
+        "metadataControls": {
+          "schemaMutationRejected": true,
+          "publicResultMutationRejected": true,
+          "unresolvedGenericEntryRejected": true,
+          "outOfDomainLiteralRejected": true,
+          "nonTextCoercions": 0,
+          "validLiteral": [
+            "pure",
+            "read"
+          ]
+        },
+        "stageFunctions": 27,
+        "recursionCertificates": [
+          {
+            "name": "append",
+            "slot": 0
+          },
+          {
+            "name": "drainCons",
+            "slot": 0
+          }
+        ],
+        "resourcePolicy": {
+          "jsonTextCodeUnits": 1048576,
+          "rawDataNodes": 100000,
+          "rawDataDepth": 256,
+          "decoderSteps": 1000000,
+          "interpreterSteps": 100000,
+          "limitation": "RESOURCE_LIMIT is distinct from DATA_DOMAIN. The bounded executable API is not closed under every mathematically valid transition."
+        },
+        "resourceRegression": {
+          "inputQueueLength": 125,
+          "outputQueueLength": 126,
+          "outputReadmitted": true,
+          "overflowingQueueLength": 260,
+          "overflowCode": "RESOURCE_LIMIT",
+          "typeNonmembership": false
+        },
+        "scope": "Retained evidence only. Fourteen source hashes and command records are checked; emitted-build hash manifests exist for the two admitted fixtures. No TypeScript suites or runtime controls are replayed. Structural certificate metadata is not an independent termination proof.",
+        "limitations": [
+          "Additional purity/data/termination gate only; full production lint remains independent",
+          "Official check is the type-correctness premise; this checker does not independently prove expression subtyping or generic substitution",
+          "Generic helper variables remain variables; public entries with unresolved input/result schemas reject",
+          "All admitted source bodies and both branches are checked even when a branch is unexercised",
+          "Recursion certificate is one fixed decreasing formal slot per function; mutual recursion and helper-returned descent are excluded",
+          "Input graphs are fresh finite acyclic plain data reconstructed from text JSON; compiled parity is only claimed for those decoded inputs",
+          "Input and output decoding validates declared schemas; unsupported syntax rejection is not a semantic impurity claim",
+          "Resource bounds produce RESOURCE_LIMIT separately from DATA_DOMAIN; no closure under arbitrarily large repeated transitions is claimed",
+          "JSON data observations are compared, not JavaScript reference identity or contextual equivalence",
+          "Source, compiler, runtime and dependency preconditions remain explicit; no native async scheduling theorem is claimed"
+        ]
+      }
+    },
+    {
+      "claim": "Dependent operation experiment preserves actual compiler mismatch, measured variance controls and lint crashes",
+      "status": "verified",
+      "evidence": {
+        "variants": 17,
+        "compiler": {
+          "path": "/nix/store/x32xharq6w20ln6jzmpwf7gqh8vxwbx7-typescript-go-0-unstable-2026-06-07/bin/tsgo",
+          "binarySha256": "b1f0c1d9c2be5170278e7e5f2c14cd31427d0610731e6ba77e65db433e39ed59",
+          "version": {
+            "executable": "/nix/store/x32xharq6w20ln6jzmpwf7gqh8vxwbx7-typescript-go-0-unstable-2026-06-07/bin/tsgo",
+            "arguments": [
+              "--version"
+            ],
+            "status": 0,
+            "stdout": "Version 7.0.0-dev",
+            "stderr": ""
+          },
+          "generatedConfig": {
+            "path": "cases/46-dependent-operation-row/tsconfig.json",
+            "sha256": "715322d44f3e33b4dc08daf507884a76f2f532c1246a5f27587cfa682118710c"
+          },
+          "generatedBuildConfig": {
+            "path": "cases/46-dependent-operation-row/tsconfig.build.json",
+            "sha256": "3765ed2579d1cf60173b4325818c5a91f06367ce50848c322cca68e476b99900"
+          },
+          "resolvedCheckConfig": {
+            "compilerOptions": {
+              "allowImportingTsExtensions": true,
+              "exactOptionalPropertyTypes": true,
+              "isolatedModules": true,
+              "module": "esnext",
+              "moduleResolution": "bundler",
+              "noEmit": true,
+              "noUncheckedIndexedAccess": true,
+              "rewriteRelativeImportExtensions": false,
+              "skipLibCheck": false,
+              "strict": true,
+              "target": "es2022",
+              "typeRoots": [
+                "../../../../../../../../../../nix/store/4mngc09nm3rja12mj2ib7ilrbq1ssi1n-ts-types-node"
+              ],
+              "types": [
+                "node"
+              ],
+              "verbatimModuleSyntax": true,
+              "preserveConstEnums": true
+            },
+            "files": [
+              "./src/probe/probe.consts.ts",
+              "./src/probe/probe.ts",
+              "./src/probe/probe.types.ts"
+            ],
+            "include": [
+              "src/**/*.ts",
+              "src/**/*.tsx"
+            ]
+          },
+          "resolvedBuildConfig": {
+            "compilerOptions": {
+              "allowImportingTsExtensions": true,
+              "exactOptionalPropertyTypes": true,
+              "isolatedModules": true,
+              "module": "esnext",
+              "moduleResolution": "bundler",
+              "noEmit": false,
+              "noUncheckedIndexedAccess": true,
+              "outDir": "./dist",
+              "rewriteRelativeImportExtensions": true,
+              "rootDir": "./src",
+              "skipLibCheck": false,
+              "strict": true,
+              "target": "es2022",
+              "typeRoots": [
+                "../../../../../../../../../../nix/store/4mngc09nm3rja12mj2ib7ilrbq1ssi1n-ts-types-node"
+              ],
+              "types": [
+                "node"
+              ],
+              "verbatimModuleSyntax": true,
+              "preserveConstEnums": true
+            },
+            "files": [
+              "./src/probe/probe.consts.ts",
+              "./src/probe/probe.ts",
+              "./src/probe/probe.types.ts"
+            ],
+            "include": [
+              "src/**/*.ts",
+              "src/**/*.tsx"
+            ],
+            "exclude": [
+              "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/linter-docs/experiments/cases/46-dependent-operation-row/dist"
+            ]
+          },
+          "metadataCommands": [
+            {
+              "executable": "/nix/store/x32xharq6w20ln6jzmpwf7gqh8vxwbx7-typescript-go-0-unstable-2026-06-07/bin/tsgo",
+              "arguments": [
+                "--showConfig",
+                "-p",
+                "tsconfig.json",
+                "--typeRoots",
+                "/nix/store/4mngc09nm3rja12mj2ib7ilrbq1ssi1n-ts-types-node"
+              ],
+              "status": 0,
+              "stdout": "{\n    \"compilerOptions\": {\n        \"allowImportingTsExtensions\": true,\n        \"exactOptionalPropertyTypes\": true,\n        \"isolatedModules\": true,\n        \"module\": \"esnext\",\n        \"moduleResolution\": \"bundler\",\n        \"noEmit\": true,\n        \"noUncheckedIndexedAccess\": true,\n        \"rewriteRelativeImportExtensions\": false,\n        \"skipLibCheck\": false,\n        \"strict\": true,\n        \"target\": \"es2022\",\n        \"typeRoots\": [\n            \"../../../../../../../../../../nix/store/4mngc09nm3rja12mj2ib7ilrbq1ssi1n-ts-types-node\"\n        ],\n        \"types\": [\n            \"node\"\n        ],\n        \"verbatimModuleSyntax\": true,\n        \"preserveConstEnums\": true\n    },\n    \"files\": [\n        \"./src/probe/probe.consts.ts\",\n        \"./src/probe/probe.ts\",\n        \"./src/probe/probe.types.ts\"\n    ],\n    \"include\": [\n        \"src/**/*.ts\",\n        \"src/**/*.tsx\"\n    ]\n}",
+              "stderr": ""
+            },
+            {
+              "executable": "/nix/store/x32xharq6w20ln6jzmpwf7gqh8vxwbx7-typescript-go-0-unstable-2026-06-07/bin/tsgo",
+              "arguments": [
+                "--showConfig",
+                "-p",
+                "tsconfig.build.json",
+                "--typeRoots",
+                "/nix/store/4mngc09nm3rja12mj2ib7ilrbq1ssi1n-ts-types-node"
+              ],
+              "status": 0,
+              "stdout": "{\n    \"compilerOptions\": {\n        \"allowImportingTsExtensions\": true,\n        \"exactOptionalPropertyTypes\": true,\n        \"isolatedModules\": true,\n        \"module\": \"esnext\",\n        \"moduleResolution\": \"bundler\",\n        \"noEmit\": false,\n        \"noUncheckedIndexedAccess\": true,\n        \"outDir\": \"./dist\",\n        \"rewriteRelativeImportExtensions\": true,\n        \"rootDir\": \"./src\",\n        \"skipLibCheck\": false,\n        \"strict\": true,\n        \"target\": \"es2022\",\n        \"typeRoots\": [\n            \"../../../../../../../../../../nix/store/4mngc09nm3rja12mj2ib7ilrbq1ssi1n-ts-types-node\"\n        ],\n        \"types\": [\n            \"node\"\n        ],\n        \"verbatimModuleSyntax\": true,\n        \"preserveConstEnums\": true\n    },\n    \"files\": [\n        \"./src/probe/probe.consts.ts\",\n        \"./src/probe/probe.ts\",\n        \"./src/probe/probe.types.ts\"\n    ],\n    \"include\": [\n        \"src/**/*.ts\",\n        \"src/**/*.tsx\"\n    ],\n    \"exclude\": [\n        \"/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/linter-docs/experiments/cases/46-dependent-operation-row/dist\"\n    ]\n}",
+              "stderr": ""
+            }
+          ],
+          "strictFunctionTypes": {
+            "explicitOverride": null,
+            "strict": true,
+            "interpretation": "strictFunctionTypes is enabled by strict, with no per-flag override in generated or resolved configuration. The monomorphic callback control rejects the incompatible parameter types."
+          },
+          "checkerEntrypoint": "Official check uses tsgo -p tsconfig.json --typeRoots NODE_TYPE_ROOTS; build uses tsgo -p tsconfig.build.json with the same type roots. Metadata-only --version and --showConfig queries do not replace these entrypoints."
+        },
+        "report": "experiments/operation-family-results.json"
+      }
+    },
+    {
+      "claim": "Compiled immutable dispatch model matches retained native Set traces for the bounded scenarios",
+      "status": "verified",
+      "evidence": {
+        "cases": 1329,
+        "report": "experiments/reentrant-dispatch-report.json",
+        "limits": [
+          "This is finite runtime differential evidence, not a universal equivalence or termination proof.",
+          "The model does not implement SWR run-ID filtering, settled-state filtering, payload contents, request results, SSE/HTTP arbitration, EventSource creation or cleanup.",
+          "Arbitrary listener bodies, listener exceptions, async callbacks, microtask ordering, generators and external effects are not modeled.",
+          "Stable listener function identity is represented by three closed listener IDs; arbitrary reference identity and alias graphs are not covered.",
+          "The once-per-rule convention bounds callback behavior; it is not a property imposed by native Set or current SWR source.",
+          "The TypeScript types do not by themselves validate arbitrary JavaScript inputs or enforce the pure implementation grammar.",
+          "Current production lint rejects this research representation, including readonly vocabulary, recursive tagged types, named parameters, missing named arrow aliases and complexity findings. The fixture is not current-linter compliant.",
+          "The research pure-ts-checker has not admitted this representation; this experiment does not extend its supported source subset."
+        ]
+      }
+    },
+    {
+      "claim": "Compiled generator model matches bounded native demand and finalizer observations, with failed candidate sources retained",
+      "status": "verified",
+      "evidence": {
+        "cases": 72,
+        "report": "experiments/generator-transition-report.json",
+        "limits": [
+          "Finite runtime correspondence is not a universal equivalence, termination or purity proof.",
+          "No yield-star delegation, nested generators, for-await iterator closing, arbitrary await expressions, thenables, rejected awaited values or resource cleanup is modeled.",
+          "No complete ECMAScript microtask scheduler or Promise-resolution ordering is modeled. Only immediate-call and fully-drained finite-batch observations are compared.",
+          "The SWR finalizer awaits handle.close; this witness finalizer yields a primitive cleanup value. It does not prove SWR cleanup semantics or cleanup-failure replacement.",
+          "The state product can describe combinations unreachable from create/enqueue/drain; no global representation-invariant proof or arbitrary-input acceptance claim is made.",
+          "Current production lint rejects this research source, including readonly vocabulary, recursive tagged types, named parameters, aliases and complexity. This is not a compliant implementation.",
+          "The research pure-ts-checker has not admitted this representation; its supported source subset is unchanged."
+        ],
+        "historicalRetention": [
+          {
+            "path": "results/48-generator-transition/attempt-01-initial",
+            "unretainedRecordedFiles": [
+              {
+                "path": "dist/generator/generator.js",
+                "recordedSha256": "a5640dcc5ec1a37c88ef88daa7f7992968d28559ff60b13d3925df5ae40ca569"
+              },
+              {
+                "path": "verify-generator.mjs",
+                "recordedSha256": "9bebe102ba02bbd1277085693fabfa89482f58fd6a7a290763b0f005cfa6cffc"
+              }
+            ]
+          },
+          {
+            "path": "results/48-generator-transition/attempt-02-marker-only",
+            "unretainedRecordedFiles": [
+              {
+                "path": "dist/generator/generator.js",
+                "recordedSha256": "12e0d3ccec8986dac551ca2160791ea51ee6c9d0327b6dae295a9e7714576559"
+              },
+              {
+                "path": "verify-generator.mjs",
+                "recordedSha256": "9bebe102ba02bbd1277085693fabfa89482f58fd6a7a290763b0f005cfa6cffc"
+              }
+            ]
+          },
+          {
+            "path": "results/48-generator-transition/attempt-03-timing-only",
+            "unretainedRecordedFiles": [
+              {
+                "path": "verify-generator.mjs",
+                "recordedSha256": "9bebe102ba02bbd1277085693fabfa89482f58fd6a7a290763b0f005cfa6cffc"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim": "Generator-invariant source/build provenance, 742 recorded stage comparisons, 72 native scenarios and 12 compiler controls remain coherent",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/generator-invariants-report.json",
+        "sha256": "cab790a5c760e03f6d894005c3ccbed3ef8a0b35ef9fb3d758ea3793e5b1b89c",
+        "functions": 27,
+        "calls": 742,
+        "callCounts": {
+          "trace": 372,
+          "enqueue": 220,
+          "drain": 150
+        },
+        "scenarios": 72,
+        "compilerControls": [
+          {
+            "name": "01-positive-phases",
+            "expectedPass": true,
+            "exit": 0,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "02-old-impossible-controls",
+            "expectedPass": true,
+            "exit": 0,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "03-idle-queue",
+            "expectedPass": false,
+            "exit": 1,
+            "stdoutSha256": "716e2aacc00814c2b9df0d24f0ccceff4f4566fbcb017ffc172abdf5ac02cc0d",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "04-done-await",
+            "expectedPass": false,
+            "exit": 1,
+            "stdoutSha256": "c4a862c46b7d27d8f175b0291412edd47994341c3179a3eaf24ba6a90a1075e9",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "05-first-terminal",
+            "expectedPass": false,
+            "exit": 1,
+            "stdoutSha256": "8b3f92c7936d8548ff8d54abdb09fb1a8369cb6192352d6fd83c9269eb59f46f",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "06-terminal-yield",
+            "expectedPass": false,
+            "exit": 1,
+            "stdoutSha256": "6eb74c4b1ac4d503a3c4caf75474e7cecb919d0fc0200a7c44b575cc226a931e",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "07-finally-missing-completion",
+            "expectedPass": false,
+            "exit": 1,
+            "stdoutSha256": "7cf33743acd0ac1d92eb977d47275ec1564199c2a2dcb7464e27ea2aecf1b178",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "08-finally-wrong-kind",
+            "expectedPass": false,
+            "exit": 1,
+            "stdoutSha256": "94b20f329ed262aa1e5646fad37adc871dcf06541ddd13fb640c85b54cdacd8f",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "09-await-throw",
+            "expectedPass": false,
+            "exit": 1,
+            "stdoutSha256": "b357236acb13cf048f9267a89973eb218d30c6939ddcbe0301a7e8679ff9042d",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "10-yield-outcome-return-value",
+            "expectedPass": false,
+            "exit": 1,
+            "stdoutSha256": "53e94119424d0f809c9cc0e2c0a773a1dc78bd9e1910c724875295f6cafbb137",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "11-immediate-nonempty-queue",
+            "expectedPass": false,
+            "exit": 1,
+            "stdoutSha256": "831d3b3f3926245cac371c6e68c7f26be2ce52d2b7ab05ec569f37e77d3f043a",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "12-settled-phase-outcome-mismatch",
+            "expectedPass": false,
+            "exit": 1,
+            "stdoutSha256": "3c0697214dd82adbd543964373371a94d9c71e5a5e96440e4bf4a30fbb52e501",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "productionLint": {
+          "exit": 1,
+          "findings": 27,
+          "categories": {
+            "unquantified arrow alias erases its flow correlation": 23,
+            "constant sits at a wide scalar position": 4
+          }
+        },
+        "scope": "Retained source, emitted-code, call and scenario evidence only; no fresh TypeScript/runtime execution or universal generator equivalence claim.",
+        "limits": [
+          "The types exclude the specified phase/pending/queue/result contradictions, not every globally unreachable state. Trace history and request-ID uniqueness remain unconstrained.",
+          "The research checker is an additional bounded purity/data/structural-recursion gate, not production dialect admission and not a mechanically proved compiler theorem.",
+          "The 742 stage comparisons and 72 native scenarios are finite execution evidence, not universal equivalence.",
+          "The data ingress and interpreter have explicit resource bounds. RESOURCE_LIMIT is distinct from DATA_DOMAIN; the executable API is not closed under every mathematically valid state transition.",
+          "No yield-star delegation, arbitrary awaits/thenables, general microtask scheduler, SWR filesystem cleanup or foreign-library proof is included."
+        ]
+      }
+    },
+    {
+      "claim": "Source-connected private-state lowering produces current-lint-compliant pure TypeScript across its complete finite comparison domain",
+      "status": "verified",
+      "evidence": {
+        "pairs": 121,
+        "report": "experiments/pure-state-lowering-results.json",
+        "limits": [
+          "This is one bounded measured lowering rule, not a complete normal form, globally minimal implementation, arbitrary TypeScript equivalence proof, or installed linter transformation.",
+          "The compiler, AST extractor, type-domain queries, lowering matcher, JSON core, and generated-module loader remain trusted implementations.",
+          "The emitted JavaScript can be called with invalid strings by bypassing TypeScript. Equivalence is claimed only for the declared finite typed domains, whose membership is preserved in extraction.",
+          "The initial-state domain is deliberately restricted to the same explicit 11-member union in the fixed-interface control and comparison boundary. This is not an exhaustive comparison over every canonical integer state accepted by the more general core.",
+          "Current production lint results are recorded independently from compiler success and research-checker admission; no lint rejection is suppressed."
+        ]
+      }
+    },
+    {
+      "claim": "Independent finite protocol contract, admitted source/build hashes, recorded runtime parity and verdict observations remain coherent",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/protocol-refinement.json",
+        "contract": {
+          "path": "cases/52-protocol-refinement/contract.json",
+          "sha256": "38c7903cc4d1185d4379d814a9580b82d7f0196f02c2c99b3dc6985dfa6546ba"
+        },
+        "candidates": [
+          {
+            "name": "positive",
+            "status": "verified"
+          },
+          {
+            "name": "duplicate",
+            "status": "refuted"
+          },
+          {
+            "name": "omitted",
+            "status": "refuted"
+          },
+          {
+            "name": "wrongPayload",
+            "status": "refuted"
+          },
+          {
+            "name": "wrongResult",
+            "status": "refuted"
+          }
+        ],
+        "cases": 20,
+        "controls": [
+          {
+            "name": "duplicate-state",
+            "status": "invalid-specification"
+          },
+          {
+            "name": "duplicate-transition",
+            "status": "invalid-specification"
+          },
+          {
+            "name": "undeclared-target",
+            "status": "invalid-specification"
+          },
+          {
+            "name": "false-exhaustiveness-claim",
+            "status": "invalid-specification"
+          },
+          {
+            "name": "partial-reply-coverage",
+            "status": "unknown"
+          },
+          {
+            "name": "no-eventual-reply-premise",
+            "status": "unknown"
+          },
+          {
+            "name": "unmodelled-operation-failure",
+            "status": "unknown"
+          }
+        ],
+        "conditions": {
+          "operationContracts": [
+            {
+              "operation": "audit.emit",
+              "inputType": "Text",
+              "replyType": "Unit",
+              "mayFail": false,
+              "eventuallyReplies": true
+            }
+          ],
+          "coverage": {
+            "candidateCount": 5,
+            "inputsPerCandidate": 2,
+            "initialStatesPerInput": 2,
+            "candidateInputStateCases": 20,
+            "replyDomain": [
+              {
+                "tag": "Unit"
+              }
+            ],
+            "replyExhaustiveness": "Unit has exactly one value in the declared closed operation model.",
+            "conditionalProgress": "The environment eventually returns that Unit response and cannot fail under the independently declared audit operation contract."
+          }
+        },
+        "scope": "Retained evidence consistency only: no fresh compiler/runtime replay, external operation execution, human-requirement validation or unrestricted refinement proof.",
+        "limits": [
+          "The source-to-data checker, compiler, fixed operation model, protocol interpreter, and equality checks remain trusted implementations; this is no unrestricted TypeScript verification theorem.",
+          "The contract was authored independently and hashed before candidate evaluation, but its agreement with unstated human requirements is not proved.",
+          "Audit errors and nontermination are excluded by an explicit trusted operation contract. They are not silently missing branches: permitting either makes this check unknown.",
+          "Only finite explicit input/state domains and acyclic protocols with complete finite normal-response types are established here. Infinite domains, arbitrary interaction, concurrency, allocation identity, and general recursion are outside this result.",
+          "Private state-transition diagnostic logs are not protocol observations; result, final state, and external request sequence are observed.",
+          "No audit or other external operation is executed. The reference core produces residual requests and consumes explicit model replies.",
+          "The independent obligation distinguishes required from gratuitous allowed operations for this contract. It does not establish global optimality or a universal minimal program.",
+          "Current production lint is recorded separately; pure construction and protocol conformance do not imply acceptance by the existing dialect."
+        ]
+      }
+    },
+    {
+      "claim": "Closed generic certificates retain original/copied/generated source correspondence, exact schemas, build hashes and six emitted/interpreted observations",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/pure-adt-parametric-results.json",
+        "sha256": "a31f66a343d63942fe7df31c821c9e8ca87a4654a6f05b55b0f09801c2e06753",
+        "certificates": 6,
+        "accepted": 4,
+        "comparisons": 6,
+        "rejected": [
+          {
+            "name": "constraint-violation",
+            "reason": "TYPECHECK_REJECTED_SUBSTITUTION"
+          },
+          {
+            "name": "callable-substitution",
+            "reason": "DATA_OR_PURITY_REJECTED_SUBSTITUTION"
+          }
+        ],
+        "scope": "Retained evidence integrity for explicit closed substitutions. Negative decoder/mutation controls are retained assertions; no controls or TypeScript suites are rerun and no universal parametricity is inferred.",
+        "limitations": [
+          "Every certificate is one explicitly chosen instantiation, not a quantified parametricity proof",
+          "Union substitutions preserve union membership only; the mismatched input/output member control records that limit",
+          "The result-identity probe is verification scaffolding exercising the instantiated result schema, not a production state carrier",
+          "Applications keep the original generic source; forwarding entries exist only in retained source snapshots",
+          "Original source purity, fixed-slot recursion, JSON ingress, frozen schemas and resource behavior come from the unchanged ADT checker",
+          "Official compiler checks remain the generic-substitution and typing premise; admission is not independent expression-subtyping verification",
+          "Full production lint outcomes for source and scaffolding are recorded separately; passing this adapter does not imply full-dialect compliance"
+        ]
+      }
+    },
+    {
+      "claim": "Actual generic generator stages retain six explicit closed certificates and seven emitted/interpreted observations without widening unresolved entry schemas",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/pure-adt-parametric-fixtures/case53-results.json",
+        "sha256": "ac1a9690fc95a39c2203979ce532c51b37a74e8070649b5a15dc8720eeca6f55",
+        "originalSourceFunctions": 31,
+        "certificates": 6,
+        "comparisons": 7,
+        "sourceCommands": [
+          {
+            "command": "check",
+            "exitCode": 0
+          },
+          {
+            "command": "build",
+            "exitCode": 0
+          },
+          {
+            "command": "lint",
+            "exitCode": 0
+          }
+        ],
+        "scope": "Finite explicit substitutions and retained controls; verification scaffolds are independently typechecked but not production-lint admitted. These observations do not prove parametricity or exact request identity for an instantiated union.",
+        "limits": [
+          "These are six closed instantiations of the actual generic source, not a universally quantified parametricity theorem",
+          "Original source satisfies the recorded official check/build/lint gates; generated verification-only wrappers have separate lint outcomes",
+          "Original applications need no added wrapper; copied forwarding source supplies compiler-derived closed schemas only for this evidence",
+          "Every original body and branch is checked by the frozen ADT gate; official compiler checking remains the expression typing and generic substitution premise",
+          "Inputs and observations are validated reconstructed JSON data within the frozen checker's resource bounds; no arbitrary JavaScript object or reference-identity equivalence claim",
+          "Full corpus/native scheduling evidence is retained by the separate case53 harness; the seven comparisons here exercise the actual specialized bridge"
+        ]
+      }
+    },
+    {
+      "claim": "Archive acknowledgement evidence retains exact SWR extraction, two instrumentation edits, compiled hashes and seven ordered observation traces",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/archive-ack.json",
+        "sha256": "a397a424f7603912a38fae56f450cd080e22a64b3bc7aa56056b2c295bc9e37e",
+        "sourceSpans": 4,
+        "scaffoldSha256": "654245ce6f2f5bcf68f58d677a487cb56046facf3147a56cd89608324f9d0a0f",
+        "admittedFunctions": 10,
+        "scenarios": 7,
+        "retainedTransitions": 69,
+        "retainedParityCalls": 115,
+        "scope": "Artifact integrity, exact extraction/scaffold/configuration correspondence, retained event/state consistency and 115 individually retained interpreted/emitted equality records. No source or runtime suite is replayed; primitive operation and telemetry contracts remain assumptions.",
+        "limits": [
+          "The equivalence scope is the closed source composition zip(archiveEntries(runs)) under the finite fixtures and primitive contracts. Arbitrary consumers of archiveEntries may repeat retained callbacks, as the explicit legacy probe demonstrates.",
+          "Once-only is per threaded protocol path. Structural TypeScript has no linear ownership: a retained immutable pre-ack state can be replayed/forked. The model does not claim to prevent that globally.",
+          "The model receives completion and primitive results as explicit data. It does not reimplement ZIP bytes, hashing, compression, Node stream scheduling, or filesystem traversal.",
+          "Node streams may prefetch contents. No one-source-chunk-per-consumer-next relation is assumed or proved; cancellation cuts are at observed outer yields.",
+          "File byte counts in these fixtures are safe integers. This does not prove precision for the legacy Number(bytes) conversion on enormous archives.",
+          "The observer wrappers/instrumentation are trusted nonthrowing telemetry, and the compiler/ADT checker/runtime remain trusted. No unrestricted JavaScript observational-equivalence theorem is claimed.",
+          "No original filesystem or network operations run. Runner filesystem use is limited to reading sources and writing/building research artifacts.",
+          "Production lint is recorded separately from ADT admission and compilation; no rule is suppressed or changed."
+        ]
+      }
+    },
+    {
+      "claim": "Generator composition retains unchanged child source prefixes, owned-graph admission, 2684 call equalities and 298 native scenario comparisons",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/generator-composition-report.json",
+        "sha256": "9b274e725991a933fef2c164cdb7ff9036c4c3b1077d4cc04d1f66f8381929cf",
+        "files": 4,
+        "functions": 45,
+        "scenarios": 298,
+        "calls": 2684,
+        "discriminators": 8,
+        "productionLint": {
+          "accepted": false,
+          "exit": 1,
+          "findings": 164,
+          "interpretation": "Recorded current production policy rejection, separate from official typecheck/build success and research ADT admission. No production-lint compatibility claim."
+        },
+        "scope": "Retained source/build/scaffold integrity and equality-record checks; no fresh compiler/runtime replay or proof for arbitrary generators, scheduler observations or the SWR corpus.",
+        "observations": "Only after each outer request fully settles, plus creation and explicitly requested direct child prelude/post-close demand. No interleaved or queued outer requests, microtask ordering, thenables or broad host scheduling equivalence.",
+        "limitations": [
+          "Finite closed value/error domains and one frozen child program.",
+          "No missing iterator methods, malformed result objects, accessor/proxy failures or sync-iterator fallback.",
+          "No resource I/O, awaited resource cleanup or composition of arbitrary child bodies.",
+          "No global SWR equivalence, termination or linter acceptance claim."
+        ]
+      }
+    },
+    {
+      "claim": "Generic generator flow retains complete current-policy admission, 742 closed-instance call comparisons, 72 native scenarios and a policy-accepted FIFO counterexample",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/generator-flow-report.json",
+        "sha256": "8ae0b7e310c449d72b29516364bb4f1134189e61a0754b0518af2210d724671c",
+        "sourceFunctions": 31,
+        "certificates": 3,
+        "calls": 742,
+        "scenarios": 72,
+        "compilerControls": 21,
+        "retainedCandidates": 6,
+        "minimalProbes": 4,
+        "counterexample": {
+          "originalIds": [
+            "q0",
+            "q1",
+            "q2"
+          ],
+          "reorderedIds": [
+            "q0",
+            "q2",
+            "q1"
+          ],
+          "currentLintAccepted": true,
+          "nativeEqual": false
+        },
+        "scope": "Retained source/build/scaffold/hash and observation correspondence only; actual generic function types constrain ID-set membership and phase ranges but do not force FIFO, per-request value identity or unique implementations. Recorded lint crashes remain tool failures, not grammar rejections.",
+        "limits": [
+          "The final type-level invariant is narrower phase/result shape plus admitted ID-domain membership and exact trace-type projection. It is not unique inhabitance or a full transition-table specification.",
+          "Queue order, exact selected request-to-output association, request-ID uniqueness, trace-history equality and all globally unreachable states remain outside the static specification. The reordering control demonstrates one of these limits with executable code accepted by the current linter.",
+          "Three closed corpus instantiations and finite runtime comparisons do not establish universal parametricity or universal native equivalence. The checker/adapter are research gates, not a mechanically verified TypeScript compiler theorem.",
+          "Explicit depth/node/interpreter resource limits remain; valid larger inputs can produce RESOURCE_LIMIT. Only JSON-reconstructible pure data is admitted at the verified execution boundary."
+        ]
+      }
+    },
+    {
+      "claim": "Source-admitted live dispatch retains 1,329 native scenarios, 12,288 decoded/interpreted/emitted calls and distinct type/resource controls",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/dispatch-source-report.json",
+        "sha256": "1724f687a0d3939c92b11cee0f3ac676ace092900cfcb12017bed639a1b61449",
+        "functions": 25,
+        "scenarios": 1329,
+        "calls": 12288,
+        "compilerControls": 11,
+        "resourceControls": 2,
+        "productionLint": {
+          "accepted": false,
+          "selectedFindings": 38,
+          "preservedAttemptFindings": 2
+        },
+        "scope": "Artifact, closed-schema, state-chain and retained native-observation correspondence. The native oracle and scenario constructor remain byte-identical to case 47; this does not establish arbitrary listener bodies, throws, asynchronous dispatch or whole-application purity.",
+        "limits": [
+          "Finite differential evidence; no universal equivalence theorem or arbitrary SWR implementation proof.",
+          "Closed listener IDs A/B/C, event IDs outer/inner/deep and finite once-per-rule scripts; no arbitrary host callbacks, exceptions, asynchronous callbacks, microtask ordering or general alias identity.",
+          "The checker resource policy is unchanged. RESOURCE_LIMIT is reported separately from data-domain rejection; no fallback evaluator runs a rejected call.",
+          "Research source admission and official TypeScript compilation are distinct from current production lint acceptance.",
+          "The copied independent native oracle is rerun; frozen47 recorded observations are additionally compared. Frozen47 emitted JavaScript is not executed by this harness."
+        ]
+      }
+    },
+    {
+      "claim": "Source-connected Promise scheduling retains 15 pulse-relative native observations, 432 admitted transition comparisons and two normalization counterexamples",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/promise-scheduling-report.json",
+        "sha256": "5b174b5e9f1e6913f2199438e52fd680d1cddb32fb26f8fa3c966c16cbdf6b5c",
+        "functions": 24,
+        "scenarios": 15,
+        "calls": 432,
+        "sourceSpans": 9,
+        "telemetryInsertions": 6,
+        "domainControls": 3,
+        "normalizationCounterexamples": 2,
+        "scope": "Source extraction, scaffold, closed-schema/state-chain, emitted/native observation and expectation integrity for a finite Node witness. Completion arithmetic and reporting remain unresolved internal handlers; native numeric checks do not become model numeric/state equivalence.",
+        "limits": [
+          "This is a manually derived, source-connected finite mechanism witness, not automatic extraction of arbitrary Promise code or an ECMAScript conformance proof",
+          "The source checker proves only its additional admission conditions; production lint findings remain recorded independently",
+          "Only states reachable from start under the15supplied configurations are compared with native execution; arbitrary forged machines, all inputs, callbacks and Promise graphs are not covered",
+          "No custom thenables, Promise subclasses/species, getter effects, async contexts, browser tasks, process.nextTick, resolver races or rejection-handling timing are modeled",
+          "The fixed graph has one producer per Promise; general first-resolution locking during thenable adoption and self-resolution are not implemented or claimed",
+          "Closed callback tags identify this source slice; they are not a growing whitelist authorizing unknown application handlers",
+          "Completion arithmetic, progress-state mutation and reporter implementation remain unresolved internal handlers; symbolic result tokens do not prove numeric/state equivalence",
+          "Actual native arithmetic is checked only at prior count2, progress file count4/bytes8, and file size3, separately from scheduler parity",
+          "Native FTP progress callbacks are registered but not invoked by these fixtures; real I/O progress/interference remains outside this witness",
+          "Finally cleanup returns undefined in the actual source; no claim that a returned library Promise is awaited, and no rejected-discarded-Promise/unhandled-rejection case is included",
+          "Twenty pulse labels and a100job safety budget bound these experiments; pending external inputs do not imply completion",
+          "FIFO reaction-job observations are instrumented Node observations, not all internal native jobs or wall-clock/host-fairness behavior",
+          "The native oracle deliberately executes mutable callbacks and Promise machinery behind inert in-memory boundaries; it is not itself admitted as pure application source",
+          "JSON equality excludes reference identity and arbitrary contextual observations; no whole-SWR equivalence or global minimum representation claim"
+        ]
+      }
+    },
+    {
+      "claim": "FIFO insertion retains source-bound constructor/induction obligations, 540 closed-instance observations and a distinct unsupported-equivalent control",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/fifo-source-results.json",
+        "sha256": "4ba32dec632740bc00e10fe46add76ba9d4af9ec7da9c3770aef4f52de129337",
+        "fixtures": 10,
+        "establishedCertificates": 3,
+        "unknownCertificates": 7,
+        "concreteRefutations": 6,
+        "comparisons": 540,
+        "frozenConnections": [
+          {
+            "name": "frozen53",
+            "verdict": "proved"
+          },
+          {
+            "name": "frozen53-prepend-mutant",
+            "verdict": "unknown"
+          }
+        ],
+        "scope": "Retained proof/source/build/schema/normal-form and runtime-witness integrity. The symbolic kernel and its recorded replay results are trusted and are not re-executed by this audit. Structural insertion is conditional on the recorded source and compiler premises; it does not establish drain order or whole-generator behavior.",
+        "limits": [
+          "Only insertion into an already active queue is established. No proof of drain consumption, total request ordering through the whole generator, request-ID uniqueness, native async scheduling, SWR reachability, or external-library effects is made.",
+          "Structural induction is over ideal finite constructor trees. It does not guarantee successful Node recursion for every finite input: host stack/memory and JSON/interpreter resource limits still apply. Runtime evidence consists of 540 bounded JSON-data comparisons.",
+          "The symbolic fragment is deliberately incomplete. Unknown may mean a real violation, unsupported valid factoring, an unmatched schema, or a resource boundary; only an actual decoded source/emitted counterexample is labelled a refutation.",
+          "The proof kernel, compiler binder/schema extraction, existing purity gate, hashing, official compiler and runtime remain trusted. No mechanically verified metatheorem or full observational/reference-identity equivalence is claimed."
+        ]
+      }
+    },
+    {
+      "claim": "Full Number source extension retains its exact frozen-base delta, 70 lossless interpreted/emitted calls, 40 controls and 14 unchanged base verdicts",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/pure-adt-number-results.json",
+        "sha256": "b98cc8f3ba2ffc9bb2012c884f2d7fdfa1e3f8e41552c563f9a4c8a94e778927",
+        "fixtures": 19,
+        "admitted": 6,
+        "calls": 70,
+        "controls": 40,
+        "frozenCompatibilityCases": 14,
+        "scope": "Source/build/schema/wire and retained observation integrity. Signed zero and nonfinite values use tagged transport; source-ordered native binary64 operators and the compiler remain trusted. Historical unchanged-gate flags and object freezing are retained observations, not independently reconstructed execution. This does not imply exact real arithmetic, NaN payload preservation or global pure-authoring admission.",
+        "limits": [
+          "Finite source-linked execution witnesses, not a universal TypeScript or IEEE754 soundness proof.",
+          "Primitive Number arithmetic is admitted; coercible strings/objects, boxed numbers, any/unknown operands, arbitrary host methods, mutable state and native Promise behavior remain rejected.",
+          "Numeric value support does not establish natural-number count, integral-byte, nonnegative-time or bounded-progress invariants; those require separate domain specifications.",
+          "No algebraic reassociation is justified: the order nonassociativity control records different results for different source groupings.",
+          "Universal tags distinguish wire representation from ordinary data that happens to look like a tag. encodeWire/stringifyWire are used only on admitted results and harness-owned plain data; parseWire primitive text is the ingress boundary.",
+          "Resource exhaustion remains distinct from data-schema nonmembership. The bounded executable API does not accept every finite mathematical datum.",
+          "Official check/build, research admission and production lint are reported independently. No production-linter compatibility is inferred.",
+          "The unknown-arithmetic fixture is intentionally rejected by official compilation as well as research admission; other negative fixtures are intended to isolate research-grammar rejection after compilation."
+        ]
+      }
+    },
+    {
+      "claim": "Imperative migration retains source-selected function/IR/heap identity, separate production rejection and 198 bounded compiled correspondence records",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/pure-state-source-results.json",
+        "sha256": "dfb3b2c356413ec0736eac20c93c0b2c4d1f43962b62cdc3209351ff6489f2cc",
+        "fixtures": 17,
+        "migrationAdmitted": 8,
+        "unknown": 9,
+        "productionLintAccepted": 0,
+        "detailedWorldWitnesses": 175,
+        "compactResultWitnesses": 23,
+        "scope": "Artifact, AST location, binding, IR reference, heap graph and retained witness integrity. The retained native-match and freezing assertions are execution evidence, not independently replayed here; compact records do not contain full transition chains. Migration admits a legacy imperative fragment, not pure authoring. Opaque schemas have no structural conformance guarantee, and descendant worlds do not enforce linear ownership.",
+        "limits": [
+          "This is a tested migration semantics kernel, not a formal correctness proof for all admitted TypeScript programs. The 198 current scenarios are finite correspondence witnesses, and unsupported syntax is unknown rather than a semantic disproof.",
+          "No async/await, Promise reaction timing, generators, loops, try/catch/finally, ordinary functions/this/arguments, destructuring, dynamic properties, accessors/proxies/prototype mutation, classes, or ambient executable bindings are admitted by this fragment.",
+          "The explicit step budget is 100000 per execution segment. Mathematical/native termination, unbounded stack or memory, and unbounded reentrant interaction are not guaranteed.",
+          "Number wire preserves observable JavaScript Number values, including NaN, infinities and signed zero. It does not preserve NaN payload bits or exact decimal source lexemes beyond the actual binary64 value.",
+          "All 17 source fixtures pass official check/build and all retain production lint findings. Their migration admission must not be described as current linter compliance or as new pure-source admission.",
+          "Actual SWR source-chain integration and its new pure replacement are recorded separately by case59. This packet supplies the generic source-bound migration engine and its standalone controls.",
+          "Case49 remains the separate narrower lowering of an already-admitted private write/read Program builder with no external observer; this packet does not broaden that historical claim."
+        ]
+      }
+    },
+    {
+      "claim": "Selected SWR progress and completion source retains lossless numeric/world/request joins with native scheduling and an observation-discriminating payload control",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/progress-state-report.json",
+        "sha256": "73f0408373cfff78584359dfa16d0d2977ba3191b2a8fcec5c1e017762a8f62e",
+        "counts": {
+          "standaloneScenarios": 20,
+          "standaloneSourceMigrationScenarios": 19,
+          "standaloneSourceMigrationExcluded": 1,
+          "standaloneSourceMigrationCalls": 108,
+          "pipelineScenarios": 12,
+          "countMutationControls": 1,
+          "pureSourceInterpretedEmittedCalls": 556,
+          "purePositiveCalls": 517,
+          "pureMutationControlCalls": 39,
+          "pipelineSourceCalls": 90,
+          "pipelinePositiveSourceCalls": 82,
+          "pipelineMutationSourceCalls": 8,
+          "pipelineSourceJoins": 67,
+          "pipelinePositiveSourceJoins": 61,
+          "pipelineMutationSourceJoins": 6,
+          "independentAssertions": 26
+        },
+        "productionLint": {
+          "accepted": false,
+          "parent": 436,
+          "progress": 17,
+          "copiedScheduler": 327,
+          "nestedMigration": 47,
+          "nestedNative": 45
+        },
+        "scope": "Source/build/schema/wire, retained world-lineage and observation integrity only. Source migration covers synchronous report/completion bodies and owned helpers; the native extracted oracle supplies Promise timing evidence. The payload mutation is an observer discriminator, not a source-code mutant. Nineteen of twenty standalone scenarios have migration replay; downstream owned listener bodies, arbitrary schedules, pipeline reentry and global purity remain unresolved.",
+        "limits": [
+          "Finite executable correspondence and selected observed equations, not TypeScript compiler soundness, automatic whole-program migration, all Number inputs or all Promise schedules.",
+          "Scheduler is a handwritten closed-source model inherited from 57, not AST-extracted arbitrary Promise code. AST replay covers synchronous owned graph; native extracted composition supplies scheduling evidence.",
+          "The supplied listener continues into owned web/collections code: assignment, JSON.stringify, iteration and response.write. Its body remains unresolved downstream work. Clock and listener requests are explicit research boundaries, not sanction to designate arbitrary owned functions external or pure.",
+          "No executable callback input enters the pure model. Trusted finite boundary drivers run the chosen reentrant actions; migration continuations contain closed IR/environment/heap refs.",
+          "Chosen error labels do not prove arbitrary thrown JS value/identity correspondence. Clock normal replies must be primitive Numbers; migration validates result bounds. No host nontermination, starvation or external error model is proved.",
+          "Native dependency-array and migration-heap receiver relations are checked. Pure receiver descriptors do not admit arbitrary this-sensitive mutation, replacement of captured slots or unknown host aliases.",
+          "Native mocks return pristine Promise objects. Structural IAsyncPromise typing does not prove this for an imported library; thenable/proxy/subclass/hostile Promise behavior is excluded.",
+          "Special Number values are broad API adversaries, not claimed reachable from connectedRun initialization. Ordinary shared-location layout represents its wiring; distinct-location tests exercise broader factory contracts.",
+          "File size changed after closure capture is native/pure only: migration has no generic host write operation. The 19 migrated cases retain current shared state across suspend/reentry/throw.",
+          "Finite pulse observer placement is part of the observation contract; equal settled values alone do not imply equal schedules. 57's gate-normalization counterexample remains frozen separately."
+        ]
+      }
+    },
+    {
+      "claim": "Source typing obligations retain compiler judgments, two production-lint passes and distinct native results versus migration host diagnostics",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/source-typing-obligations-report.json",
+        "sha256": "e45d3052be47396fdfb4d7bb0a4bf98538c4b8822caa2f37860a343b43c81eaf",
+        "fixtures": 8,
+        "scenarios": 9,
+        "officialCheckPass": 8,
+        "officialBuildPass": 8,
+        "officialLintPass": 2,
+        "migrationAdmitted": 8,
+        "migrationNormalResults": 4,
+        "migrationHostDiagnostics": 5,
+        "scope": "Source/config/build/IR/type-query and retained execution-record integrity. Static admission is distinct from runtime success: the five migration diagnostics are host Errors without the transient latest world, not source Raised completions. These finite witnesses identify preservation obligations; they supply no emitter, lowering-ready certificate or new authoring exemption.",
+        "limits": [
+          "Eight small synthetic fixtures and nine selected executions establish counterexamples and controls, not exhaustive behavior of SWR or all TypeScript programs.",
+          "A fixture rejected by the production linter is not claimed to be a production-lint bypass. Any exact full-lint passing fixture has its separate check/build/lint evidence and unchanged executable outcome.",
+          "Native Node execution, the TypeScript compiler, the frozen source extractor/interpreter, and this observation harness remain trusted measurement components; no formal extractor or compiler theorem is asserted.",
+          "The generic/opaque schema limitations and resource limits of the frozen migration engine remain in effect. No request/reply, scheduler or external-effect mechanism is added by this packet.",
+          "No production or SWR source, existing checker, frozen migration packet, or authoring grammar was changed."
+        ]
+      }
+    },
+    {
+      "claim": "Source-lowering prerequisite metadata retains exact source/IR identities, structured type and binder graphs, capture/call references and explicit unresolved preservation obligations",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/source-lowering-analysis-results.json",
+        "sha256": "a1ab90de6d85b06bfe943db56311955fce967f30628e5ad26702b815462a6934",
+        "summary": {
+          "projects": 10,
+          "sourceFiles": 19,
+          "irNodes": 437,
+          "exactJoins": 437,
+          "coveredProductions": 18,
+          "functions": 24,
+          "typeNodes": 204,
+          "genericBinders": 7,
+          "lexicalCaptureRelations": 3,
+          "signatures": 60,
+          "calls": 14,
+          "numericSites": 23,
+          "storageViews": 111,
+          "exactReplays": 10,
+          "renderedConfigTypeComparisons": 72,
+          "regressionControls": 9,
+          "rejectedTamperControls": 8,
+          "officialCheckPass": 10,
+          "officialBuildPass": 10,
+          "officialLintPass": 2
+        },
+        "scope": "Artifact, source-span, base-IR, graph-reference, retained type-display and replay/tamper-record integrity. The analyzer is not rerun by this audit; its recorded replay is self-consistency evidence. Eighteen forms and ten projects provide finite metadata coverage, not a source semantics theorem, invariant solver, generated pure implementation or lowering-ready certificate.",
+        "limits": [
+          "No runtime target emitter, pure target admission, source equivalence proof, allocation region solver, value flow, alias separation, whole-product write invariant or generic parametricity certificate is implemented.",
+          "Compiler AST/type queries use the pinned migration compiler options recorded in each certificate. Official rendered-config queries are compared separately only at retained matching observation sites; type display equality is not a semantic or substitution proof.",
+          "Every source/IR join is structurally checked for these admitted files and all 18 productions are covered by actual source. This is finite implementation validation, not a proof for every possible AST.",
+          "Source call signatures, exact lexical binders and direct code edges do not determine runtime callable/heap targets. Public arguments/captures may alias. Inferred substitutions and opaque/conditional type graphs remain explicitly unknown.",
+          "Static Number operand facts are not execution admission: final full-lint-passing case60-08 emits x1 and the frozen migration reports NUMERIC_DOMAIN. Contextual void does not discard the actual implementation return value.",
+          "No original project gates or native suites were rerun here. Their retained evidence is joined by exact source/config/emitted/log hashes; the coverage project has its own official gates.",
+          "Replay detects changed source/compiler/IR/metadata against the same local analyzer. Self-consistency is not an independent semantic correctness proof. The type graph has an explicit 10000-node analysis resource bound."
+        ]
+      }
+    },
+    {
+      "claim": "Requirement ledger preserves the exact 15 canonical requirements, retained evidence identity and explicit unresolved scope",
+      "status": "verified",
+      "evidence": {
+        "report": "PURITY-REQUIREMENTS.json",
+        "sha256": "62ad4582d531dc9c4a86d5519c979bbbd976416ea51ea808b159b42e7f993491",
+        "requirements": 15,
+        "evidence": 21,
+        "statuses": {
+          "partial": 12,
+          "maintainedProcess": 3
+        },
+        "completion": "not-established",
+        "scope": "Text, reference, status and artifact integrity only. The assessments are research judgments; this check proves neither their semantic truth nor coverage of all 497 inventoried function bodies."
+      }
+    },
+    {
+      "claim": "Current design and attack documents have balanced structure and resolvable local evidence links",
+      "status": "verified",
+      "evidence": {
+        "documents": {
+          "PURE-EFFECTS.md": "655848a80f601696f28ff3800b4d46ace25403884653943fc57b493d5e5f4bdb",
+          "EFFECT-GRAMMAR.md": "b3e3ad05a0fdb6e5aa3a25e1bf8121ebb6780795fe2eae25acdc2b8bb8fa5a85",
+          "THESIS.md": "1a0c2b19b7ca63abb61f1ddd32bbe4d712c659ce372d78c0207a9b41c9392cbf",
+          "EXPERIMENTS.md": "722e1da32b85bdc78ec6902745aac52c9cf11aa558d0da3d12fed10444e0a7de",
+          "PROOFS.md": "d20c20a14a10518409869effc98e395156b5c4ca230733c46f57f52872688781",
+          "CORPUS-STUDY.md": "881044e4772b10a52d57c9ce9be61b23a350555677b5639402a4649d6662d6a4",
+          "SOURCE-LOWERING.md": "8f09a0ee58c64686a8a2237f4ca772b70cd40cad21886c8a98187d999c8b20ae",
+          "experiments/purity-attacks.md": "520640b05c42250ca87998e12bdeb26e284f448255781ab6a95216d9ebe60853"
+        },
+        "links": 323
+      }
+    }
+  ],
+  "completion": "not established",
+  "remaining": [
+    "Typed source generation beyond prerequisite metadata: allocation-wide and whole-product write invariants, value/alias flow, contextual and generic result preservation, a generated pure target and source-equivalence evidence remain unresolved",
+    "General typed operation and code-registry enforcement beyond the measured variance and finite-code controls",
+    "Native async, general generator composition and lifecycle correspondence beyond the bounded transitions, settled composition, archive acknowledgement, live dispatch and selected Promise-job/progress observations; downstream owned listener bodies, arbitrary schedules and pipeline reentry remain unresolved",
+    "Canonical extraction beyond the single measured private-counter lowering rule",
+    "Specification refinement beyond the finite audit protocol and active-queue insertion relation: general input/state/reply domains, complete generator drain ordering, independent requirement validation, failures, concurrency and progress beyond the explicit eventual-reply premise"
+  ]
+}

@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { inspectStateSourceProject } from "./pure-state-source.mjs";
+import { inspectStateSourceProject as inspectFixed } from "../../../pure-state-source.mjs";
+import { stringifyWire } from "./pure-number-wire.mjs";
+const here = dirname(fileURLToPath(import.meta.url));
+const fixture = resolve(here, "../../controls/17-host-result-schema");
+const old = inspectStateSourceProject(fixture), fixed = inspectFixed(fixture);
+const run = checked => {
+    const created = checked.createWorld(stringifyWire({ cells: [], roots: [] }));
+    return checked.call(created.world, "src/probe/probe.ts#factory", stringifyWire([{ capability: "clock" }]));
+};
+const request = run(old);
+const wrong = old.resume(request, request.world, stringifyWire({ kind: "normal", value: "wrong-number-reply" }));
+assert.equal(wrong.kind, "done"); assert.equal(wrong.value, "wrong-number-reply");
+const fixedRequest = run(fixed);
+assert.throws(() => fixed.resume(fixedRequest, fixedRequest.world, stringifyWire({ kind: "normal", value: "wrong-number-reply" })), error => error.code === "REPLY_DOMAIN");
+const files = ["pure-state-source.mjs", "pure-ts-checker.mjs", "pure-number-wire.mjs", "reproduce.mjs"].map(file => ({ file, sha256: createHash("sha256").update(readFileSync(resolve(here, file))).digest("hex") }));
+writeFileSync(resolve(here, "reproduction.json"), JSON.stringify({ files, sourceHashes: old.result.sourceHashes, preRepair: { outcome: wrong.kind, value: wrong.value }, fixed: { errorCode: "REPLY_DOMAIN" }, note: "This is a malformed environment-response control. Rejection is a protocol/domain failure, not a modeled JavaScript throw or evidence of a source purity defect." }, null, 2) + "\n");
+console.log(JSON.stringify({ oldAcceptedWrongReply: true, fixedProtocolRejection: true }));

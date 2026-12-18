@@ -1,0 +1,62 @@
+{
+  "objective": "Derive a coherent grammar for effectual functions inside the owned codebase; imported implementations are out of scope",
+  "recordedAt": "2026-10-23T13:46:01.158Z",
+  "scope": "Evidence-integrity audit. Specification coherence is reviewed separately; this script does not prove the grammar or re-run Lean/lint.",
+  "checks": [
+    {
+      "claim": "Nine fixture reports agree with raw process records, runtime output and current source hashes",
+      "status": "verified",
+      "evidence": {
+        "report": "experiments/effects-local-experiment-report.json",
+        "passes": {
+          "check": 9,
+          "lint": 6,
+          "build": 9,
+          "runtime": 9
+        },
+        "lintRejections": 3
+      }
+    },
+    {
+      "claim": "Current linter source matches the retained tested source snapshot",
+      "status": "verified",
+      "evidence": {
+        "files": 104,
+        "manifest": "experiments/source-manifest.json"
+      }
+    },
+    {
+      "claim": "Lean source matches its successful compilation log and all theorem axiom audits",
+      "status": "verified",
+      "evidence": {
+        "source": "proofs/EffectGrammar.lean",
+        "sha256": "6b8039cc95caf0708ff02579b683e2c84e0a89f1e3ca416c52751a7fe102460d",
+        "theorems": 16,
+        "scope": "Explicit finite event calculus, not TypeScript or the entire proposed grammar"
+      }
+    },
+    {
+      "claim": "Equation-model results identify current source and fifteen passing cases",
+      "status": "verified",
+      "evidence": {
+        "source": "experiments/effect-equations.mjs",
+        "sha256": "b52f40d2956e927b3daa2a27743e49fc009b196f16578516d47fddfd5b65d303",
+        "cases": 15,
+        "scope": "Supplied finite graph; source extraction and alias inference are not tested"
+      }
+    },
+    {
+      "claim": "Linked evidence exists and edited Markdown has balanced single-root structure",
+      "status": "verified",
+      "evidence": {
+        "documents": {
+          "EFFECT-GRAMMAR.md": "ad87a14486cab82b651908e114453bd8e91bc483584f4ee9ae1fab73b2e5391c",
+          "THESIS.md": "1d32de952e2aebf05e369a9c08e054d837bdc8a590b97dd48abad7dcaf199ea9",
+          "PROOFS.md": "dc50b36dd949b12da73ec9f21f5d8077b85b1ce3f21f28b25d08ddbd376c0658",
+          "EXPERIMENTS.md": "692028abe2f5e6eb0ffe44773811930b571622bd7984d401c5b9ce5843d6af2a"
+        },
+        "linksChecked": 94
+      }
+    }
+  ]
+}

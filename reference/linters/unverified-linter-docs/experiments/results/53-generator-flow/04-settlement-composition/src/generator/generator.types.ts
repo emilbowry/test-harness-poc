@@ -1,0 +1,226 @@
+type TValue = "undefined" | "next-a" | "next-b" | "stop-a" | "stop-b" |
+    "first" | "second" | "cleanup" | "body-return";
+type TError = "boom-a" | "boom-b";
+type TRequestId = "q0" | "q1" | "q2" | "q3" | "q4" | "q5" | "q6";
+type TNext<I extends TRequestId> = [I, "next", TValue];
+type TReturn<I extends TRequestId> = [I, "return", TValue];
+type TThrow<I extends TRequestId> = [I, "throw", TError];
+type TSuccessRequest<I extends TRequestId> = TNext<I> | TReturn<I>;
+type TAbruptRequest<I extends TRequestId> = TReturn<I> | TThrow<I>;
+type TRequest<I extends TRequestId> = TNext<I> | TAbruptRequest<I>;
+type TReturned = ["return", TValue];
+type TThrown = ["throw", TError];
+type TCompletion = TReturned | TThrown;
+type TYieldValue = "first" | "second" | "cleanup";
+type TFirstOutcome<I extends TRequestId> = [I, "fulfilled", "first", false];
+type TSecondOutcome<I extends TRequestId> = [I, "fulfilled", "second", false];
+type TCleanupOutcome<I extends TRequestId> = [I, "fulfilled", "cleanup", false];
+type TYieldOutcome<I extends TRequestId> = TFirstOutcome<I> |
+    TSecondOutcome<I> | TCleanupOutcome<I>;
+type TReturnOutcome<I extends TRequestId> = [I, "fulfilled", TValue, true];
+type TThrowOutcome<I extends TRequestId> = [I, "rejected", TError];
+type TTerminalOutcome<I extends TRequestId> = TReturnOutcome<I> |
+    TThrowOutcome<I>;
+type TOutcome<I extends TRequestId> = TYieldOutcome<I> | TTerminalOutcome<I>;
+type TStart = ["start"];
+type TFirst = ["first"];
+type TSecond = ["second"];
+type TFinally = ["finally", TCompletion];
+type TDone = ["done"];
+type TBodyPhase = TFirst | TSecond;
+type TResumablePhase = TBodyPhase | TFinally;
+type TAfterStartPhase = TResumablePhase | TDone;
+type TIdlePhase = TStart | TAfterStartPhase;
+type TYieldFirst<I extends TRequestId> = ["yield-first", I];
+type TYieldSecond<I extends TRequestId> = ["yield-second", I];
+type TYieldFinally<I extends TRequestId> = ["yield-finally", I, TCompletion];
+type TTerminal<I extends TRequestId> = ["terminal", TTerminalOutcome<I>];
+type TAwaitFinally<I extends TRequestId> = ["await-finally", I, TValue];
+type TEndPhase<I extends TRequestId> = TTerminal<I> | TAwaitFinally<I>;
+type TAfterSecondPhase<I extends TRequestId> = TYieldFinally<I> | TEndPhase<I>;
+type TAfterFirstPhase<I extends TRequestId> = TYieldSecond<I> |
+    TAfterSecondPhase<I>;
+type TActivePhase<I extends TRequestId> = TYieldFirst<I> | TAfterFirstPhase<I>;
+type TYieldTrace = ["yield", TYieldValue];
+type TResumeTrace = ["resume", TValue];
+type TBodyEndTrace = ["body-end"];
+type TFinallyEnterTrace = ["finally-enter"];
+type TFinallyExitTrace = ["finally-exit"];
+type TTrace = TStart | TYieldTrace | TResumeTrace | TBodyEndTrace |
+    TFinallyEnterTrace | TFinallyExitTrace;
+type TListItem = TRequest<TRequestId> | TTrace | TOutcome<TRequestId>;
+type TNil = ["nil"];
+type TCons<V extends TListItem> = ["cons", V, TList<V>];
+type TList<V extends TListItem> = TNil | TCons<V>;
+type TRequestList<I extends TRequestId> = TList<TRequest<I>>;
+type TRequestCons<I extends TRequestId> = TCons<TRequest<I>>;
+type TTraceList = TList<TTrace>;
+type TOutcomeList<I extends TRequestId> = TList<TOutcome<I>>;
+type TIdleStartState<L extends TTraceList> = ["idle", TStart, L];
+type TIdleFirstState<L extends TTraceList> = ["idle", TFirst, L];
+type TIdleSecondState<L extends TTraceList> = ["idle", TSecond, L];
+type TIdleFinallyState<L extends TTraceList> = ["idle", TFinally, L];
+type TIdleDoneState<L extends TTraceList> = ["idle", TDone, L];
+type TIdleState<L extends TTraceList> = TIdleStartState<L> |
+    TIdleFirstState<L> | TIdleSecondState<L> |
+    TIdleFinallyState<L> | TIdleDoneState<L>;
+type TActiveState<I extends TRequestId, L extends TTraceList> = ["active",
+    TActivePhase<I>, TRequestList<I>, L];
+type TImmediateState<I extends TRequestId> = ["active", TActivePhase<I>,
+    TNil, TTraceList];
+type TState<I extends TRequestId, L extends TTraceList> = TIdleState<L> |
+    TActiveState<I, L>;
+type TInitial = ["idle", TStart, TNil];
+type TSettledFirst<I extends TRequestId> = [TIdleFirstState<TTraceList>,
+    TFirstOutcome<I>];
+type TSettledSecond<I extends TRequestId> = [TIdleSecondState<TTraceList>,
+    TSecondOutcome<I>];
+type TSettledFinally<I extends TRequestId> = [TIdleFinallyState<TTraceList>,
+    TCleanupOutcome<I>];
+type TSettledDone<I extends TRequestId> = [TIdleDoneState<TTraceList>,
+    TTerminalOutcome<I>];
+type TSettled<I extends TRequestId> = TSettledFirst<I> | TSettledSecond<I> |
+    TSettledFinally<I> |
+    TSettledDone<I>;
+type TDrained<I extends TRequestId> = [TIdleState<TTraceList>, TOutcomeList<I>];
+
+type TAppendArgs<V extends TListItem> = [TList<V>, V];
+type TAppend = <V extends TListItem>(...args: TAppendArgs<V>) => TList<V>;
+type TRequestTrace<I extends TRequestId> = [TRequest<I>, TTraceList];
+type TRequestStage = <I extends TRequestId>(
+    ...args: TRequestTrace<I>
+) => TImmediateState<I>;
+type TSuccessTrace<I extends TRequestId> = [TSuccessRequest<I>, TTraceList];
+type TCompletedSuccess = <I extends TRequestId>(
+    ...args: TSuccessTrace<I>
+) => TImmediateState<I>;
+type TNextTrace<I extends TRequestId> = [TNext<I>, TTraceList];
+type TBeginNext = <I extends TRequestId>(
+    ...args: TNextTrace<I>
+) => TImmediateState<I>;
+type TFinallyYieldArgs<I extends TRequestId> = [I, TCompletion, TTraceList];
+type TFinallyYield = <I extends TRequestId>(
+    ...args: TFinallyYieldArgs<I>
+) => TImmediateState<I>;
+type TBodyNextArgs<I extends TRequestId> = [TBodyPhase, TNext<I>, TTraceList];
+type TBodyNext = <I extends TRequestId>(
+    ...args: TBodyNextArgs<I>
+) => TImmediateState<I>;
+type TBodyAbruptArgs<I extends TRequestId> = [TAbruptRequest<I>, TTraceList];
+type TBodyAbrupt = <I extends TRequestId>(
+    ...args: TBodyAbruptArgs<I>
+) => TImmediateState<I>;
+type TBodyRequestArgs<I extends TRequestId> = [TBodyPhase, TRequest<I>,
+    TTraceList];
+type TBodyRequest = <I extends TRequestId>(
+    ...args: TBodyRequestArgs<I>
+) => TImmediateState<I>;
+type TFinallyNextArgs<I extends TRequestId> = [TCompletion, TNext<I>,
+    TTraceList];
+type TFinallyNext = <I extends TRequestId>(
+    ...args: TFinallyNextArgs<I>
+) => TImmediateState<I>;
+type TFinallyRequestArgs<I extends TRequestId> = [TCompletion, TRequest<I>,
+    TTraceList];
+type TFinallyRequest = <I extends TRequestId>(
+    ...args: TFinallyRequestArgs<I>
+) => TImmediateState<I>;
+type TResumableArgs<I extends TRequestId> = [TResumablePhase, TRequest<I>,
+    TTraceList];
+type TResumable = <I extends TRequestId>(
+    ...args: TResumableArgs<I>
+) => TImmediateState<I>;
+type TAfterStartArgs<I extends TRequestId> = [TAfterStartPhase, TRequest<I>,
+    TTraceList];
+type TAfterStart = <I extends TRequestId>(
+    ...args: TAfterStartArgs<I>
+) => TImmediateState<I>;
+type TEnqueueIdleArgs<I extends TRequestId> = [TIdleState<TTraceList>,
+    TRequest<I>];
+type TEnqueueIdle = <I extends TRequestId>(
+    ...args: TEnqueueIdleArgs<I>
+) => TImmediateState<I>;
+type TEnqueueActiveArgs<I extends TRequestId> = [TActiveState<I,
+    TTraceList>, TRequest<I>];
+type TEnqueueActive = <I extends TRequestId>(
+    ...args: TEnqueueActiveArgs<I>
+) => TActiveState<I, TTraceList>;
+type TEnqueueArgs<I extends TRequestId> = [TState<I, TTraceList>, TRequest<I>];
+type TEnqueue = <I extends TRequestId>(
+    ...args: TEnqueueArgs<I>
+) => TActiveState<I, TTraceList>;
+type TSettleEndArgs<I extends TRequestId> = [TEndPhase<I>, TTraceList];
+type TSettleEnd = <I extends TRequestId>(
+    ...args: TSettleEndArgs<I>
+) => TSettled<I>;
+type TSettleAwaitArgs<I extends TRequestId> = [TAwaitFinally<I>, TTraceList];
+type TSettleAwait = <I extends TRequestId>(
+    ...args: TSettleAwaitArgs<I>
+) => TSettledFinally<I>;
+type TSettleAfterSecondArgs<I extends TRequestId> = [TAfterSecondPhase<I>,
+    TTraceList];
+type TSettleAfterSecond = <I extends TRequestId>(
+    ...args: TSettleAfterSecondArgs<I>
+) => TSettled<I>;
+type TSettleAfterFirstArgs<I extends TRequestId> = [TAfterFirstPhase<I>,
+    TTraceList];
+type TSettleAfterFirst = <I extends TRequestId>(
+    ...args: TSettleAfterFirstArgs<I>
+) => TSettled<I>;
+type TSettleArgs<I extends TRequestId> = [TActivePhase<I>, TTraceList];
+type TSettle = <I extends TRequestId>(
+    ...args: TSettleArgs<I>
+) => TSettled<I>;
+type TDrainConsArgs<I extends TRequestId> = [TRequestCons<I>,
+    TIdleState<TTraceList>, TOutcomeList<I>];
+type TDrainCons = <I extends TRequestId>(
+    ...args: TDrainConsArgs<I>
+) => TDrained<I>;
+type TDrainActiveArgs<I extends TRequestId> = [TActiveState<I, TTraceList>,
+    TOutcomeList<I>];
+type TDrainActive = <I extends TRequestId>(
+    ...args: TDrainActiveArgs<I>
+) => TDrained<I>;
+type TDrainArgs<I extends TRequestId> = [TState<I, TTraceList>,
+    TOutcomeList<I>];
+type TDrain = <I extends TRequestId>(
+    ...args: TDrainArgs<I>
+) => TDrained<I>;
+type TTraceOfArgs<L extends TTraceList> = [TState<TRequestId, L>];
+type TTraceOf = <L extends TTraceList>(...args: TTraceOfArgs<L>) => L;
+
+type TSettleFirstArgs<I extends TRequestId> = [TYieldFirst<I>, TTraceList];
+type TSettleFirst = <I extends TRequestId>(
+    ...args: TSettleFirstArgs<I>
+) => TSettledFirst<I>;
+type TSettleSecondArgs<I extends TRequestId> = [TYieldSecond<I>, TTraceList];
+type TSettleSecond = <I extends TRequestId>(
+    ...args: TSettleSecondArgs<I>
+) => TSettledSecond<I>;
+type TSettleFinallyArgs<I extends TRequestId> = [TYieldFinally<I>, TTraceList];
+type TSettleFinally = <I extends TRequestId>(
+    ...args: TSettleFinallyArgs<I>
+) => TSettledFinally<I>;
+
+type TDrainSettledArgs<I extends TRequestId> = [TSettled<I>,
+    TRequestList<I>, TOutcomeList<I>];
+type TDrainSettled = <I extends TRequestId>(
+    ...args: TDrainSettledArgs<I>
+) => TDrained<I>;
+
+export type {
+    TDrainSettled,
+    TSettleFirst, TSettleSecond, TSettleFinally,
+    TFinallyNextArgs, TEnqueueActiveArgs, TDrainConsArgs, TDrainActiveArgs,
+    TValue, TError, TRequestId, TNext, TReturn, TThrow, TRequest,
+    TCompletion, TYieldOutcome, TTerminalOutcome, TOutcome, TTrace,
+    TListItem, TNil, TList, TRequestList, TTraceList, TOutcomeList,
+    TIdlePhase, TActivePhase, TIdleState, TActiveState, TImmediateState,
+    TState, TInitial,
+    TSettled, TDrained, TAppend, TRequestStage, TCompletedSuccess,
+    TBeginNext, TFinallyYield, TBodyNext, TBodyAbrupt, TBodyRequest,
+    TFinallyNext, TFinallyRequest, TResumable, TAfterStart, TEnqueueIdle,
+    TEnqueueActive, TEnqueue, TSettleAwait, TSettleEnd,
+    TSettleAfterSecond, TSettleAfterFirst, TSettle, TDrainCons,
+    TDrainActive, TDrain, TTraceOf,
+};

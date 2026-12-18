@@ -1,0 +1,11 @@
+import { spawnSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+const root=dirname(fileURLToPath(import.meta.url));
+const out=resolve(root,"../../results/53-generator-flow");
+const result=spawnSync(process.execPath,["verify-admission.mjs"],{cwd:root,encoding:"utf8",maxBuffer:40*1024*1024});
+for (const stream of ["stdout","stderr"]) writeFileSync(resolve(out,`admission.${stream}.txt`),result[stream]??"");
+writeFileSync(resolve(out,"admission-status.json"),JSON.stringify({command:process.execPath,args:["verify-admission.mjs"],cwd:root,status:result.status,signal:result.signal},null,2)+"\n");
+console.log(result.stdout,result.stderr);
+process.exitCode=result.status??1;

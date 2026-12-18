@@ -1,0 +1,13 @@
+import type { TState, TImmediateState } from "../generator/generator.types.ts";
+const start: TState = ["idle", ["start"], ["nil"]];
+const first: TState = ["idle", ["first"], ["nil"]];
+const second: TState = ["idle", ["second"], ["nil"]];
+const finalizer: TState = ["idle", ["finally", ["throw", "boom-a"]], ["nil"]];
+const done: TState = ["idle", ["done"], ["nil"]];
+const yieldedFirst: TState = ["active", ["yield-first", "q0"], ["nil"], ["nil"]];
+const yieldedSecond: TState = ["active", ["yield-second", "q0"], ["nil"], ["nil"]];
+const yieldedFinally: TState = ["active", ["yield-finally", "q0", ["return", "stop-a"]], ["nil"], ["nil"]];
+const terminal: TState = ["active", ["terminal", ["q0", "fulfilled", "body-return", true]], ["nil"], ["nil"]];
+const awaiting: TState = ["active", ["await-finally", "q0", "stop-a"], ["nil"], ["nil"]];
+const immediate: TImmediateState = ["active", ["yield-first", "q0"], ["nil"], ["nil"]];
+export { start, first, second, finalizer, done, yieldedFirst, yieldedSecond, yieldedFinally, terminal, awaiting, immediate };

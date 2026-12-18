@@ -1,0 +1,588 @@
+<dialect>
+
+# Code Dialect
+
+<purpose>
+
+## Purpose
+
+This document describes the dialect of TypeScript/React that this
+repository's gates accept. It is **descriptive of the result**: it shows
+the shape compliant code has, not why the gates want it. Do not reason
+about the linter's mechanism; reproduce the shapes.
+
+Every snippet below belongs to one fictional unit, `signal-lamp` — a
+toggleable indicator lamp. The snippets are not copied from the
+codebase: the whole corpus was written fresh, placed in-tree, and passed
+the per-file pass, `lint`, `check`, and `build` **as a conjunction**,
+alongside the entire existing codebase — so the types neither conflict
+with each other nor duplicate any existing canonical form. Filenames at
+the top of each block are the corpus paths.
+
+> [NOTE:] The gates are `check`, `build`, `lint` (whole project) plus a
+> per-file pass on every write. Every finding is real. Each finding
+> prints a `rewrite:` line — that line is the prescription; follow it
+> rather than theorising. When a batch of edits is in flight, findings
+> can describe a mid-batch state; settle the batch, re-run, and only
+> then treat what remains as defects.
+
+</purpose>
+<unit-anatomy>
+
+## Unit Anatomy
+
+- 1. A unit is a directory `src/components/name/` (or `src/pages/name/`,
+    `src/features/name/`) holding up to five files, each with one role:
+
+    | file | holds |
+    | --- | --- |
+    | `name.types.ts` | `T`-prefixed type aliases — data shapes only |
+    | `name.interfaces.ts` | `I`-prefixed interfaces — external-API wraps only |
+    | `name.consts.ts` | CAPS constants, each annotated by a declared type |
+    | `name.styles.ts` | `IStyle` objects and style factories |
+    | `name.tsx` / `name.ts` | the term — components and stages |
+
+- 2. Files are created in that order. The pre-write guard rejects a term
+    file written into a unit whose `types.ts` does not exist yet.
+
+- 3. Layering is one-way: `components/` never imports `features/` or
+    `pages/`; `pages/` may import both; `app/` may import everything.
+    Cross-imports within a layer are normal and expected — see
+    [Canonical Reuse](#canonical-reuse).
+
+</unit-anatomy>
+<types-dialect>
+
+## Types
+
+<literal-carriage>
+
+### Every literal is carried by a declared type
+
+- 4. A constant never sits bare at a wide position. The literal appears
+    twice: once as the type, once as the value.
+
+    ```ts
+    // src/components/signal-lamp/signal-lamp.types.ts
+    type TLampTitle = "Signal lamp";
+
+    type TLampSizePx = "36px";
+
+    type TResize = "resize";
+    ```
+
+    - 4.1. And in the consts file:
+
+        ```ts
+        // src/components/signal-lamp/signal-lamp.consts.ts
+        const LAMP_TITLE: TLampTitle = "Signal lamp";
+
+        const LAMP_SIZE: TLampSizePx = "36px";
+
+        const RESIZE: TResize = "resize";
+        ```
+
+- 5. Seed **data** rows are carried the same way, as literal tuple
+    types, one named alias per row, referenced by a named tuple-of-rows
+    alias. A tuple literal never nests anonymously inside another type.
+
+- 6. Bare numerals and strings are fine **inside expressions and call
+    arguments** (`n > 0`, `makeShine(cell[1], true)`), but never as the
+    annotation-less initialiser of a binding, and never as a value whose
+    declared position is plain `string` or `number`.
+
+</literal-carriage>
+<tuple-cells>
+
+### Data shapes are tuples ("cells"), not objects
+
+- 7. Aggregates are positional tuples with named aliases, conventionally
+    suffixed `Cell`, `Args`, `Deps`, or `Result`. State pairs follow the
+    `[value, setter]` form; derived scalars are named by indexed access
+    on the cell rather than re-minting the primitive.
+
+    ```ts
+    // src/components/signal-lamp/signal-lamp.types.ts
+    type TShineDeps = [ISetChecked<boolean>, boolean];
+    ```
+
+- 8. Event cells are one-element tuples whose constraint is the boundary
+    event; the constraint is what keeps two `[E]` aliases canonically
+    distinct.
+
+    ```ts
+    // src/components/signal-lamp/signal-lamp.types.ts
+    type THoverCell<E extends IHoverEvent> = [E];
+    ```
+
+</tuple-cells>
+<quantification>
+
+### Arrow aliases are quantified
+
+- 9. A function alias whose codomain is data must name a type variable
+    on **both** sides, so the flow from domain to codomain is visible in
+    the alias itself. The standard handler-maker chain:
+
+    ```ts
+    // src/components/signal-lamp/signal-lamp.types.ts
+    type TShineResult<E extends IClickEvent> = [TShineDeps, E];
+
+    type TMakeShine = (
+        ...deps: TShineDeps
+    ) => <E extends IClickEvent>(...event: TClickCell<E>) => TShineResult<E>;
+    ```
+
+- 10. Codomains that need no quantification: `boolean`, `number`, a
+    literal, or another **clean function alias**. When no natural
+    variable spans both sides of a data-returning alias, quantify over
+    the container and let the codomain mention its index — the
+    axis-and-index family, e.g. a domain of `G extends TCounts` with a
+    codomain mentioning `G[number]`.
+
+- 11. Computed text has a **template-literal type**; longer text is
+    composed by interpolating a call whose own alias carries the inner
+    template. Never annotate computed text with a plain wide `string`
+    alias.
+
+- 12. Absent forever from type positions: `void` (author absence as a
+    `TName | null` union), `undefined` in unions (use `null`),
+    conditional types on foreign aliases, and minted call-signature
+    interfaces. Choice between two values is a value-level **pick**
+    typed by a generic `[boolean, S, S]`-to-`S` alias:
+
+    ```ts
+    // src/components/signal-lamp/signal-lamp.tsx
+    const pickLamp: TPickDisc = (...args) => (args[0] ? args[1] : args[2]);
+    ```
+
+</quantification>
+<canonical-reuse>
+
+### Canonical reuse — one alias per shape, repo-wide
+
+- 13. Two aliases with the same canonical form cannot coexist, even in
+    different units and even when their semantics differ. The earlier
+    alias is the survivor; the newcomer imports it. The corpus itself
+    is the exhibit — `signal-lamp` mints nothing that already had an
+    owner, importing its cell, context, pick, wire, and event shapes
+    from their survivors:
+
+    ```ts
+    // src/components/signal-lamp/signal-lamp.types.ts
+    import type { ISetChecked } from "../checkbox/checkbox.interfaces";
+    import type { TEscDeps } from "../overlay/overlay.types";
+    import type { IClickEvent } from "../react/react.interfaces";
+    import type { TClickCell } from "../react/react.types";
+    import type { IEvent } from "../use-outside-click/use-outside-click.interfaces";
+    import type { TEventCell } from "../use-outside-click/use-outside-click.types";
+    import type { IHoverEvent } from "./signal-lamp.interfaces";
+    ```
+
+    > [NOTE:] Before minting any alias — a literal, a `[X]` cell, a
+    > predicate — grep the repo for its form. If a `[boolean, setter]`
+    > cell, a `100`, a `"3px"`, or a `(...cell) => boolean` predicate
+    > already exists anywhere, import that name, however unrelated its
+    > home unit sounds. Cross-semantic reuse is deliberate dialect, not
+    > a smell.
+
+- 14. Where a fresh number is genuinely near an existing one, derive it
+    arithmetically from the survivor (`SOME_INDEX + 1`) instead of
+    minting a colliding literal.
+
+</canonical-reuse>
+</types-dialect>
+<interfaces-dialect>
+
+## Interfaces
+
+- 15. Interfaces exist **only at the boundary**: every interface extends
+    an external (React or DOM) type, adds no members, and each external
+    shape is wrapped exactly once repo-wide. The wrap comment is part of
+    the form:
+
+    ```ts
+    // src/components/signal-lamp/signal-lamp.interfaces.ts
+    import type { MouseEvent, MouseEventHandler } from "react";
+    // All external API's must be wrapped at the boundary with an interface
+    // to enforce purity
+    interface IHoverEvent extends MouseEvent<HTMLSpanElement> {}
+
+    interface IHoverHandler extends MouseEventHandler<HTMLSpanElement> {}
+
+    export type { IHoverEvent, IHoverHandler };
+    ```
+
+- 16. State setters are wrapped `Dispatch` instances distinguished by
+    their type argument (`ISetChecked`, `ISetActive`, `ISetValue`, …) —
+    import the existing wrap for your value type before minting one.
+
+- 17. Component props are therefore never minted. Data reaches a
+    component only through inherited members: `children`, `value`,
+    `checked`, `className`, `style`, `placeholder`, `onClick` and kin.
+    Refining an inherited member (narrowing `children` to an array) is
+    legal; adding a named member is not.
+
+</interfaces-dialect>
+<term-dialect>
+
+## Terms
+
+<parameter-form>
+
+### Every function takes a rest tuple
+
+- 18. No named parameters, no empty parameter lists. Components receive
+    `(...props)` and read `props[0]`; helpers receive `(...args)` /
+    `(...cell)` / `(...deps)` typed by a tuple alias. Every binding is
+    annotated with a **named** alias — never bare `boolean`, `number`,
+    or `string`:
+
+    ```tsx
+    // src/components/signal-lamp/signal-lamp.tsx
+    const LampFace: IChildrenComponent = (...props) => {
+        const cell: TOpenCell = useContext(LampContext);
+        const face: IStyle<string> = pickLamp(cell[0], LAMP_ON, LAMP_OFF);
+        const shine: IStepClick = makeShine(cell[1], true);
+        const dim: IListener = makeDim(cell[1]);
+        useEffect(...watchResize(dim, cell[0]));
+        return (
+            <button
+                type="button"
+                style={face}
+                onClick={shine}
+                aria-pressed={cell[0]}
+            >
+                {props[0].children}
+            </button>
+        );
+    };
+    ```
+
+    > [NOTE:] This exhibit carries most of the term dialect at once:
+    > rest-tuple props, named-alias annotations on every binding, the
+    > pick instead of a ternary on styles, a Kleisli click handler, an
+    > effect wire spread into `useEffect`, and an aria attribute that is
+    > written but never read.
+
+</parameter-form>
+<expression-discipline>
+
+### Operands are named; complexity stays at one decision
+
+- 19. No call and no binary expression sits in an argument position;
+    bind it to an annotated const first. Cyclomatic budget is base one
+    plus **one** decision (ternary, `??`, `&&`, `if`) per function.
+    Small helpers absorb the `??` fallbacks (`args[0][args[1]] ??
+    args[2]` pick-at helpers), and branching arithmetic is staged
+    through `Number(flag)` additions instead of nested ternaries.
+
+- 20. Block bodies conclude with exactly one final `return`. A body that
+    only performs effects is one of the two sanctioned effect shapes in
+    [The Two Effect Shapes](#effect-shapes).
+
+</expression-discipline>
+<stages>
+
+### Mapping is a module-level stage, never a closure
+
+- 21. Lists render by `children.map(stage)` where the stage is a named
+    module const typed by a generic alias; captured data arrives by
+    currying, not by closing over component scope:
+
+    ```tsx
+    // src/components/signal-lamp/signal-lamp.tsx
+    const toLamp: TToLeaf = (...cell) => (
+        <LampFace key={cell[1]}>{cell[0]}</LampFace>
+    );
+
+    const LampRow: ITabList = (...props) => (
+        <div>{props[0].children.map(toLamp)}</div>
+    );
+    ```
+
+- 22. A stage must read every slot of its cell. If a slot is unread,
+    shrink the tuple — a function with fewer parameters is assignable
+    where `Array.map` expects its three-argument callback.
+
+</stages>
+<state-and-context>
+
+### State is a context cell
+
+- 23. Shared state is a `[value, setter]` cell in a Context, seeded with
+    a NOOP setter, provided by a `With`-prefixed component:
+
+    ```tsx
+    // src/components/signal-lamp/signal-lamp.tsx
+    const NOOP: ISetChecked<boolean> = (...rest) => rest[0];
+
+    const LampContext: TOpenContext = createContext<TOpenCell>([false, NOOP]);
+
+    const WithLamp: IChildrenComponent = (...props) => {
+        const cell: TOpenCell = useState(false);
+        return <LampContext value={cell}>{props[0].children}</LampContext>;
+    };
+    ```
+
+    > [NOTE:] A `useState` initialiser that is a narrower literal than
+    > the cell type needs the explicit widening argument — for a numeric
+    > cell seeded with a literal const, write `useState<number>(SEED)`.
+
+</state-and-context>
+</term-dialect>
+<effect-shapes>
+
+## The Two Effect Shapes
+
+<kleisli-handlers>
+
+### Event handlers are Kleisli stages
+
+- 24. Every click/change/pointer/hover handler is a curried maker: a
+    deps stage, then an event stage that performs its effects and
+    concludes by returning the pair `[deps, event[0]]`:
+
+    ```ts
+    // src/components/signal-lamp/signal-lamp.tsx
+    const makeShine: TMakeShine = (...deps) => (...event) => {
+        deps[0](deps[1]);
+        return [deps, event[0]];
+    };
+
+    const makeHover: TMakeHover = (...deps) => (...event) => {
+        deps[0](true);
+        return [deps, event[0]];
+    };
+    ```
+
+- 25. The guarded variant carries a flag in deps and wraps the effect in
+    the body's single `if` before the concluding return.
+
+- 26. Handlers bind to a boundary handler interface at the use site —
+    `const shine: IStepClick = makeShine(cell[1], true);` — and the
+    event variable is constrained by the matching boundary event
+    (`IClickEvent` for buttons, `IDivEvent` for divs, `IHoverEvent`
+    here for the span). A DOM-listener handler binds to `IListener`:
+
+    ```ts
+    // src/components/signal-lamp/signal-lamp.tsx
+    const makeDim: TMakeDim = (...deps) => (...event) => {
+        deps[0](false);
+        return [deps, event[0]];
+    };
+    ```
+
+</kleisli-handlers>
+<effect-wires>
+
+### The function keyword exists only inside useEffect wires
+
+- 27. The `function` keyword appears in exactly one position: as the
+    first element of a `[VoidFunction, deps]` tuple returned by an
+    arm/disarm maker pair, spread directly into `useEffect`. The setup
+    concludes by returning the teardown; each wire holds **one**
+    listener with its event-name const:
+
+    ```ts
+    // src/components/signal-lamp/signal-lamp.tsx
+    const hushResize: TMakeRemove = (...deps) => [
+        function () {
+            window.removeEventListener(RESIZE, deps[0]);
+        },
+        deps,
+    ];
+
+    const watchResize: TMakeSetup = (...deps) => [
+        function () {
+            if (deps[1]) {
+                window.addEventListener(RESIZE, deps[0]);
+            }
+            return hushResize(deps[0])[0];
+        },
+        deps,
+    ];
+    ```
+
+    - 27.1. Consumption is always the spread:
+
+        ```ts
+        // src/components/signal-lamp/signal-lamp.tsx
+        useEffect(...watchResize(dim, cell[0]));
+        ```
+
+    > [!!!:] Using this wire shape for a click handler is the
+    > repository's canonical historical defect. If a "Missing return
+    > type on function" finding appears, the code is a misused wire —
+    > rewrite it as a Kleisli handler; never annotate a `void` return.
+
+</effect-wires>
+</effect-shapes>
+<jsx-dialect>
+
+## JSX
+
+- 28. A component's returned JSX nests at most two element levels, and
+    no line's indentation exceeds twelve leading spaces. The fix is
+    always the same: extract a named child component and compose.
+
+- 29. Dynamic per-item values reach leaves as **finished styles**
+    computed by factories through the inherited `style` member. Style
+    factories are generic over the css-length string so the computed
+    value carries the flow; a factory never spreads another style
+    object (split the element in two instead):
+
+    ```ts
+    // src/components/signal-lamp/signal-lamp.styles.ts
+    const LAMP_ON: IStyle<string> = {
+        ...LAMP_OFF,
+        backgroundColor: VAR_ACCENT,
+    };
+
+    const haloOf: TStyleFactory = (...args) => ({
+        boxShadow: `0 0 ${args[0]} rgb(var(--accent))`,
+    });
+    ```
+
+    > [NOTE:] Spreading a sibling **const** style into another const
+    > style (as `LAMP_ON` does) is fine; it is factories returning
+    > generic `IStyle` values that must not spread concrete
+    > `IStyle` consts.
+
+- 30. Colour never appears as hex or rgb literals outside the tokens
+    unit: every colour position wraps a theme var — `rgb(var(--x))` or
+    `rgb(var(--x) / a)` — via the `VAR_`-prefixed token consts.
+
+- 31. `aria-*` attributes are write-only outputs owed to the role —
+    `aria-pressed` on a real toggle, `aria-expanded` on a real open
+    state. They are never read back, never a CSS selector hook, never a
+    data channel. Dynamic behaviour keys off state cells and picked
+    style objects.
+
+</jsx-dialect>
+<worked-recoveries>
+
+## Worked Recoveries
+
+- 32. The shapes above were converged through gate findings. The table
+    maps the finding text to the shape that resolves it:
+
+    | finding says | compliant shape |
+    | --- | --- |
+    | `constant sits at a wide scalar position` | literal type carries it ([§4](#literal-carriage)) |
+    | `two aliases share one canonical form` | import the survivor ([§13](#canonical-reuse)) |
+    | `composite directly inside a composite container` | extract a named alias ([§7](#tuple-cells)) |
+    | `unquantified arrow alias erases its flow correlation` | quantify both sides ([§9](#quantification)) |
+    | `no declared variable spans domain and codomain` | axis + index family ([§10](#quantification)) |
+    | `binary expression in argument position` | name the operand ([§19](#expression-discipline)) |
+    | `bare keyword annotation on a binding` | annotate with a named alias ([§18](#parameter-form)) |
+    | `Missing return type on function` | rewrite the misused wire as a Kleisli handler ([§27](#effect-wires)) |
+    | `void in a type position erases the judgment` | `TName \| null`, never `void` ([§12](#quantification)) |
+    | `function keyword definition` | only tuple-position wires ([§27](#effect-wires)) |
+    | `arrow with an empty parameter list` | rest tuples everywhere ([§18](#parameter-form)) |
+    | `arrow defined inside another definition` | lift to a module stage ([§21](#stages)) |
+    | `block body that never concludes` | single final return ([§20](#expression-discipline)) |
+    | `every stage of a staged call supplied at one site` | merge into one tuple stage ([§9](#quantification)) |
+    | `domain component the body never reads` | shrink the cell ([§22](#stages)) |
+    | `indentation exceeds three levels` / JSX depth | extract components ([§28](#jsx-dialect)) |
+    | `stage domain resolves to no decidable form` | inline the arithmetic; no numeric-to-numeric aliases |
+
+</worked-recoveries>
+<borrowed-survivors>
+
+## Borrowed Survivors, Restated
+
+- 33. The corpus imports several shapes whose canonical forms already
+    have owners. Their definitions are restated here so this document
+    reads without the codebase.
+
+    > [!!!: Pretend-reuse] These blocks are **context-independent
+    > restatements**, not part of the gated corpus — writing any of them
+    > into the repository would duplicate a canonical form and fail the
+    > lint. In-tree, you always import the survivor; the restatement
+    > exists only so the snippet shapes above are fully legible here.
+
+    - 33.1. The shared React boundary and its cells:
+
+        ```ts
+        // restated — in-repo: src/components/react/
+        interface IChildrenProps extends PropsWithChildren {}
+
+        interface IChildrenComponent extends FunctionComponent<IChildrenProps> {}
+
+        interface IClickEvent extends MouseEvent<HTMLButtonElement> {}
+
+        interface IStepClick extends MouseEventHandler<HTMLButtonElement> {}
+
+        type TClickCell<E extends IClickEvent> = [E];
+        ```
+
+    - 33.2. Setter wraps and the boolean state cell:
+
+        ```ts
+        // restated — in-repo: src/components/checkbox/, src/components/disclosure/,
+        // src/components/overlay/, src/components/tab-bar/
+        interface ISetChecked<S extends boolean> extends Dispatch<SetStateAction<S>> {}
+
+        interface IContext<T extends Array<unknown>> extends Context<T> {}
+
+        type TOpenCell = [boolean, ISetChecked<boolean>];
+
+        type TOpenContext = IContext<TOpenCell>;
+
+        type TEscDeps = [ISetChecked<boolean>];
+        ```
+
+    - 33.3. The pick and the list stage:
+
+        ```ts
+        // restated — in-repo: src/components/wizard/, src/components/tab-bar/
+        type TDiscCell<S extends IStyle<string>> = [boolean, S, S];
+
+        type TPickDisc = <S extends IStyle<string>>(...args: TDiscCell<S>) => S;
+
+        type TLeafCell<T extends IReactNode> = [T, number];
+
+        type TToLeaf = <T extends IReactNode>(...cell: TLeafCell<T>) => ITab<T>;
+        ```
+
+    - 33.4. Styles and their factories:
+
+        ```ts
+        // restated — in-repo: src/components/style/
+        interface IStyle<L extends string> extends Properties<L> {}
+
+        type TStyleCell<L extends string> = [L];
+
+        type TStyleFactory = <L extends string>(...args: TStyleCell<L>) => IStyle<L>;
+        ```
+
+    - 33.5. The DOM-listener boundary and the effect-wire aliases:
+
+        ```ts
+        // restated — in-repo: src/components/use-outside-click/
+        interface IEvent extends Event {}
+
+        interface IListener extends EventListener {}
+
+        type TEventCell<E extends IEvent> = [E];
+
+        type TRemoveArgs<L extends IListener> = [L];
+
+        type TRemoveWire<L extends IListener> = [VoidFunction, TRemoveArgs<L>];
+
+        type TMakeRemove = <L extends IListener>(
+            ...deps: TRemoveArgs<L>
+        ) => TRemoveWire<L>;
+
+        type TSetupArgs<L extends IListener> = [L, boolean];
+
+        type TSetupWire<L extends IListener> = [VoidFunction, TSetupArgs<L>];
+
+        type TMakeSetup = <L extends IListener>(
+            ...deps: TSetupArgs<L>
+        ) => TSetupWire<L>;
+        ```
+
+</borrowed-survivors>
+</dialect>

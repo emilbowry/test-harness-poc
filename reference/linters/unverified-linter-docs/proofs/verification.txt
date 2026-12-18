@@ -1,0 +1,38 @@
+Checked mathematical model: LinterThesis
+Verification date: 2026-10-23 (Europe/London user date)
+Compiler: Lean (version 4.30.0, arm64-apple-darwin, commit v4.30.0, Release)
+Working directory: /Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/linter-docs/proofs
+Command: nix develop path:. --command lean LinterProofs.lean
+Exit code: 0
+Imports: Std only; no Mathlib, project axioms, unfinished proofs, or native_decide.
+Nixpkgs revision: 8c3cede7ddc26bd659d2d383b5610efbd2c7a16e
+Source SHA-256 followed by parent repository HEAD:
+3945ba36f71012de6379f6aa73aaf97bdc41094bb0389c3f0fdf2b2f286935e7  org-platform/linters/linter-ts/linter-docs/proofs/LinterProofs.lean
+097870a73eece6c5af69e06ba4cdff115f6119e1
+
+Scope: abstract model only; this is not a TypeScript/linter implementation soundness proof.
+Output:
+'LinterThesis.dependent_extensionality' depends on axioms: [Quot.sound]
+'LinterThesis.singleton_fibres_unique' depends on axioms: [Quot.sound]
+'LinterThesis.singleton_fibres_exactly_one' depends on axioms: [Quot.sound]
+'LinterThesis.replaceAt_self' depends on axioms: [propext]
+'LinterThesis.unique_product_singleton_fibres' depends on axioms: [propext]
+'LinterThesis.inhabited_product_unique_iff' depends on axioms: [propext, Quot.sound]
+'LinterThesis.bool_product_join_split' depends on axioms: [Quot.sound]
+'LinterThesis.bool_product_split_join' does not depend on any axioms
+'LinterThesis.same_type_distinct_inhabitants' does not depend on any axioms
+'LinterThesis.identity_involution' does not depend on any axioms
+'LinterThesis.negation_involution' does not depend on any axioms
+'LinterThesis.all_bool_functions' depends on axioms: [Quot.sound]
+'LinterThesis.bool_function_decode_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinterThesis.bool_function_encode_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinterThesis.graph_refinement_unique' depends on axioms: [Quot.sound]
+'LinterThesis.canonical_equality_sound' does not depend on any axioms
+'LinterThesis.complete_normalizer_iff' does not depend on any axioms
+'LinterThesis.preservation_does_not_imply_completeness' does not depend on any axioms
+'LinterThesis.carry_digit_bound' depends on axioms: [propext, Quot.sound]
+'LinterThesis.digit_division_reconstructs' depends on axioms: [propext, Quot.sound]
+'LinterThesis.long_division_correct' depends on axioms: [propext, Quot.sound]
+'LinterThesis.layout_preserves_input' depends on axioms: [propext, Quot.sound]
+'LinterThesis.wall_layout_conserves' depends on axioms: [propext, Quot.sound]
+

@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { inspectNumberProject, verifyBuiltImports } from "../../pure-adt-number.mjs";
+import { hash, prepareOracle, runStandalone } from "./standalone.mjs";
+import { runPipelines } from "./pipeline.mjs";
+import { runMigration } from "./migration.mjs";
+import { completeReport } from "./report.mjs";
+
+const root = dirname(fileURLToPath(import.meta.url));
+const here = join(root, "../..");
+const source = prepareOracle(root);
+const command = (directory, name) => {
+    const value = spawnSync(name, [], { cwd: directory, encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
+    return { directory: relative(here, directory), command: name, exitCode: value.status, signal: value.signal, stdout: value.stdout, stderr: value.stderr };
+};
+const commands = [root, join(root, "oracle"), join(root, "migration")].flatMap(directory => ["check", "build", "lint"].map(name => command(directory, name)));
+for (const gate of commands.filter(value => value.command !== "lint")) assert.equal(gate.exitCode, 0, `${gate.directory} ${gate.command}: ${gate.stdout}\n${gate.stderr}`);
+const inspected = inspectNumberProject(root);
+assert.equal(inspected.result.accepted, true, JSON.stringify(inspected.result.issues));
+const builtImports = verifyBuiltImports(root, inspected.result);
+const emitted = await import(pathToFileURL(join(root, "dist/progress/progress.js")).href);
+const oracle = await import(pathToFileURL(join(root, "oracle/dist/oracle/oracle.js")).href);
+const parityRecords = [];
+const standalone = runStandalone(inspected, emitted, oracle, parityRecords);
+const scheduler = await import(pathToFileURL(join(root, "dist/scheduling/scheduling.js")).href);
+const migrated = runMigration(join(root, "migration"), standalone);
+const migration = migrated.report;
+const pipelines = await runPipelines(inspected, scheduler, oracle, parityRecords, migrated.checked);
+const report = completeReport(root, { source, commands, admission: inspected.result, builtImports, standalone, pipelines, migration, parityRecords });
+writeFileSync(join(here, "progress-state-report.json"), JSON.stringify(report) + "\n");
+console.log(JSON.stringify({ ...report.counts, reportSha256: hash(readFileSync(join(here, "progress-state-report.json"))) }));

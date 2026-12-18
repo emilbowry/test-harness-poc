@@ -1,0 +1,10 @@
+type TInt = { tag: "Int"; value: string };
+type TUnit = { tag: "Unit" };
+type TIntLiteral = { kind: "literal"; value: TInt };
+type TUnitLiteral = { kind: "literal"; value: TUnit };
+type TRef = { kind: "ref"; name: "observed" };
+type TReturn = { kind: "return"; value: TRef };
+type TRead = { kind: "perform"; resource: "counter"; operation: "read"; input: TUnitLiteral; bind: "observed"; next: TReturn };
+type TWrite = { kind: "perform"; resource: "counter"; operation: "write"; input: TIntLiteral; bind: "written"; next: TRead };
+type TBuild = (...args: [string]) => TWrite;
+export type { TInt, TUnit, TIntLiteral, TUnitLiteral, TRef, TReturn, TRead, TWrite, TBuild };

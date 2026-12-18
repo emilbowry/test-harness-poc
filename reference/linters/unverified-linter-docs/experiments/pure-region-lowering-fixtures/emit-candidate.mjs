@@ -1,0 +1,14 @@
+import { writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { derivePrivateRegionCandidate } from "../pure-region-lowering.mjs";
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const candidate = derivePrivateRegionCandidate(join(root, "cases/59-progress-state/migration"), [0, 1, 2]);
+const project = join(root, "pure-region-lowering-fixtures/generated");
+mkdirSync(join(project, "src/region"), { recursive: true });
+writeFileSync(join(project, "src/region/region.ts"), candidate.codeText);
+writeFileSync(join(project, "src/region/region.types.ts"), candidate.typesText);
+writeFileSync(join(project, "CONFIG.pkl"), 'amends "modulepath:/CONFIG.types.pkl"\n\nname = "pure-region-lowering"\nversion = "1.0.0"\n`project-type` = "node"\n');
+writeFileSync(join(project, "package.json"), JSON.stringify({ private: true, type: "module" }, null, 2) + "\n");
+writeFileSync(join(root, "pure-region-lowering-fixtures/candidate.json"), JSON.stringify(candidate, null, 2) + "\n");
+process.stdout.write(`${candidate.status}: ${candidate.entryCodes.length} entries, ${candidate.helperCount} branch helpers, ${candidate.maps.length} source relations\n`);

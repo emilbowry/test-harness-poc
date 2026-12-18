@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import { inspectStateSourceProject } from "../pure-state-source.mjs";
+import { stringifyWire } from "../pure-number-wire.mjs";
+const checked = inspectStateSourceProject("controls/03-compound-rhs-order");
+assert.equal(checked.result.accepted, true, JSON.stringify(checked.result.issues));
+const start = checked.createWorld(stringifyWire({ cells: [], roots: [] }));
+const factory = checked.call(start.world, "src/probe/probe.ts#factory", stringifyWire([1, { capability: "report" }]));
+assert.equal(factory.kind, "done");
+const [cell, step] = checked.observe(factory.world, factory.value).items;
+const request = checked.call(factory.world, step, stringifyWire([2]));
+assert.equal(request.kind, "request");
+assert.deepEqual(checked.observe(request.world, cell).items, [4]);
+const done = checked.resume(request, request.world, stringifyWire({ kind: "normal", value: { undefined: true } }));
+assert.equal(done.kind, "done");
+assert.deepEqual(checked.observe(done.world, done.value).items, [cell, 4]);
+console.log(JSON.stringify({ admitted: true, value: 4, request: request.request, bodyFunctions: checked.result.functions.length }));

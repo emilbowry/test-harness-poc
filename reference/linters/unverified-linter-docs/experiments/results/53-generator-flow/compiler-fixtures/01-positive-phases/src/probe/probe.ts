@@ -1,0 +1,13 @@
+import type { TRequestId, TTraceList, TState, TImmediateState } from "../generator/generator.types.ts";
+const start: TState<TRequestId, TTraceList> = ["idle", ["start"], ["nil"]];
+const first: TState<TRequestId, TTraceList> = ["idle", ["first"], ["nil"]];
+const second: TState<TRequestId, TTraceList> = ["idle", ["second"], ["nil"]];
+const finalizer: TState<TRequestId, TTraceList> = ["idle", ["finally", ["throw", "boom-a"]], ["nil"]];
+const done: TState<TRequestId, TTraceList> = ["idle", ["done"], ["nil"]];
+const yieldedFirst: TState<TRequestId, TTraceList> = ["active", ["yield-first", "q0"], ["nil"], ["nil"]];
+const yieldedSecond: TState<TRequestId, TTraceList> = ["active", ["yield-second", "q0"], ["nil"], ["nil"]];
+const yieldedFinally: TState<TRequestId, TTraceList> = ["active", ["yield-finally", "q0", ["return", "stop-a"]], ["nil"], ["nil"]];
+const terminal: TState<TRequestId, TTraceList> = ["active", ["terminal-success", "q0", "body-return"], ["nil"], ["nil"]];
+const awaiting: TState<TRequestId, TTraceList> = ["active", ["await-finally", "q0", "stop-a"], ["nil"], ["nil"]];
+const immediate: TImmediateState<TRequestId> = ["active", ["yield-first", "q0"], ["nil"], ["nil"]];
+export { start, first, second, finalizer, done, yieldedFirst, yieldedSecond, yieldedFinally, terminal, awaiting, immediate };

@@ -1,0 +1,27 @@
+import { spawnSync } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+const root = dirname(fileURLToPath(import.meta.url));
+const out = resolve(root, "../../results/55-generator-composition");
+mkdirSync(out, { recursive: true });
+const commands = [];
+const run = (command, args, label) => {
+    const started = new Date().toISOString();
+    const result = spawnSync(command, args, { cwd: root, encoding: "utf8", maxBuffer: 30 * 1024 * 1024 });
+    for (const stream of ["stdout", "stderr"]) writeFileSync(resolve(out, `${label}.${stream}.txt`), result[stream] ?? "");
+    const record = { command, args, cwd: root, started, status: result.status, signal: result.signal, error: result.error?.message ?? null };
+    commands.push(record); console.log(`${label} exit=${result.status}`);
+    if (result.status !== 0 && label !== "lint") console.log((result.stdout ?? "") + (result.stderr ?? ""));
+    return record;
+};
+const check = run("check", [], "check");
+run("lint", [], "lint");
+const build = run("build", [], "build");
+if (check.status === 0 && build.status === 0) run(process.execPath, ["verify-composition.mjs"], "runtime-and-admission");
+const hash = value => createHash("sha256").update(value).digest("hex");
+const sourceFiles = ["src/child/generator.types.ts", "src/child/generator.ts", "src/composition/composition.types.ts", "src/composition/composition.ts"].map(path => ({path,sha256:hash(readFileSync(resolve(root,path)))}));
+const commandPath = name => process.env.PATH.split(":").map(path => resolve(path,name)).find(existsSync);
+writeFileSync(resolve(out,"status.json"),JSON.stringify({name:"55-generator-composition",sourceFiles,commands,runtimeIdentity:{node:process.execPath,version:process.version,commands:Object.fromEntries(["check","build","lint","linter-ts"].map(n=>[n,commandPath(n)]))}},null,2)+"\n");
+if (commands.some(c=>c.status!==0 && c.command!=="lint")) process.exitCode=1;

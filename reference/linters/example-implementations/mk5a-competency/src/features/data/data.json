@@ -1,0 +1,93 @@
+{
+    "subsystems": [
+        "Brakes",
+        "Bogie frame",
+        "Doors"
+    ],
+    "taskGroups": [
+        [
+            "Brake actuation check",
+            "VMI-204 pad wear"
+        ],
+        [
+            "Bogie frame torque check",
+            "VMI-118 bushing wear"
+        ],
+        [
+            "Door seal check",
+            "VMI-330 interlock check"
+        ]
+    ],
+    "adminHeader": [
+        "Task title",
+        "Submitter",
+        "Subsystem",
+        "VMI / task",
+        "E2M reference",
+        "Status",
+        "Completed",
+        "Review due"
+    ],
+    "adminCells": [
+        [
+            "Torque check - bogie frame",
+            "j.okafor@visaris",
+            "Bogie frame",
+            "VMI-118",
+            "E2M-5521",
+            "In review",
+            "2026-06-28"
+        ],
+        [
+            "Brake actuation check",
+            "a.mensah@visaris",
+            "Brakes",
+            "T-17",
+            "E2M-5488",
+            "Approved",
+            "2026-05-12"
+        ],
+        [
+            "Door seal check",
+            "s.hughes@visaris",
+            "Doors",
+            "VMI-330",
+            "E2M-5610",
+            "Submitted",
+            "2026-06-30"
+        ]
+    ],
+    "allVmis": [
+        "VMI-118",
+        "VMI-204",
+        "VMI-330"
+    ],
+    "dataSheets": [
+        [
+            "MK5A brake system",
+            "docs/mk5a-brakes.pdf"
+        ],
+        [
+            "MK5A bogie assembly",
+            "docs/mk5a-bogie.pdf"
+        ]
+    ],
+    "walkthrough": [
+        [
+            "wt-kpis",
+            "Your logging progress at a glance."
+        ],
+        [
+            "wt-bars",
+            "Tasks completed per subsystem."
+        ],
+        [
+            "wt-tabs",
+            "Open Task History from the tabs."
+        ],
+        [
+            "wt-segs",
+            "Flip between the List and Board views."
+        ]
+    ]
+}

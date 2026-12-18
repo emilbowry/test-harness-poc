@@ -1,0 +1,970 @@
+{
+  "studyDate": "2026-10-23",
+  "timezone": "Europe/London",
+  "purpose": "Content identity of inspected sources, not copies or proof of source correctness",
+  "repositories": [
+    {
+      "root": "/Users/emilbowry/visaris-worktrees/org-platform",
+      "head": "097870a73eece6c5af69e06ba4cdff115f6119e1",
+      "branch": "high-priority-fixes",
+      "trackedChanges": "D\tNOTES.md\nD\tREADME.md\nD\tTODO.md\nM\tcommands/build.sh\nM\tcommands/read-config.sh\nM\tconfig/CONFIG.types.pkl\nM\tconfig/tsconfig.pkl\nM\tconfig/tsconfig.types.pkl\nM\tcontext-insertions/org-platform-context.md\nD\tlinters/linter-ts/references/engine/canonicalise.ts.md\nD\tlinters/linter-ts/references/engine/cli.ts.md\nD\tlinters/linter-ts/references/engine/facts.ts.md\nD\tlinters/linter-ts/references/engine/facts.types.ts.md\nD\tlinters/linter-ts/references/engine/graph-facts.ts.md\nD\tlinters/linter-ts/references/engine/graph.ts.md\nD\tlinters/linter-ts/references/engine/lints.ts.md\nD\tlinters/linter-ts/references/engine/lints.types.ts.md\nD\tlinters/linter-ts/references/engine/parse.ts.md\nD\tlinters/linter-ts/references/engine/parse.types.ts.md\nD\tlinters/linter-ts/references/engine/program.ts.md\nD\tlinters/linter-ts/references/engine/quote.ts.md\nD\tlinters/linter-ts/references/engine/quote.types.ts.md\nD\tlinters/linter-ts/references/engine/render.ts.md\nD\tlinters/linter-ts/references/engine/runtime.ts.md\nD\tlinters/linter-ts/references/engine/runtime.types.ts.md\nD\tlinters/linter-ts/references/engine/scope.ts.md\nD\tlinters/linter-ts/references/engine/style.ts.md\nD\tlinters/linter-ts/references/lints/core/finding.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/core/finding.types.ts.md\nD\tlinters/linter-ts/references/lints/core/step.types.ts.md\nD\tlinters/linter-ts/references/lints/core/walk.ts.md\nD\tlinters/linter-ts/references/lints/core/walk.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/binding-form/binding-form.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/binding-form/binding-form.ts.md\nD\tlinters/linter-ts/references/lints/rules/binding-form/binding-form.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/boundary-form/boundary-form.ts.md\nD\tlinters/linter-ts/references/lints/rules/boundary-form/boundary-form.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/boundary-wraps-external/boundary-wraps-external.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/boundary-wraps-external/boundary-wraps-external.ts.md\nD\tlinters/linter-ts/references/lints/rules/boundary-wraps-external/boundary-wraps-external.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/canonicalise/canonicalise.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/canonicalise/canonicalise.ts.md\nD\tlinters/linter-ts/references/lints/rules/canonicalise/canonicalise.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/cell-form/cell-form.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/cell-form/cell-form.ts.md\nD\tlinters/linter-ts/references/lints/rules/cell-form/cell-form.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/constructive-elimination/constructive-elimination.ts.md\nD\tlinters/linter-ts/references/lints/rules/constructive-elimination/constructive-elimination.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/dedupe/dedupe.ts.md\nD\tlinters/linter-ts/references/lints/rules/dedupe/dedupe.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/defined-literals/defined-literals.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/defined-literals/defined-literals.ts.md\nD\tlinters/linter-ts/references/lints/rules/defined-literals/defined-literals.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/dispatch-record/dispatch-record.ts.md\nD\tlinters/linter-ts/references/lints/rules/dispatch-record/dispatch-record.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/mutation-form/mutation-form.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/mutation-form/mutation-form.ts.md\nD\tlinters/linter-ts/references/lints/rules/mutation-form/mutation-form.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-absent-forms/no-absent-forms.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-absent-forms/no-absent-forms.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-anonymous-object-type/no-anonymous-object-type.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-anonymous-object-type/no-anonymous-object-type.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-banned-terms/no-banned-terms.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-banned-terms/no-banned-terms.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-dead-components/no-dead-components.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-dead-components/no-dead-components.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-dead-components/no-dead-components.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-fiat-nominal/no-fiat-nominal.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-fiat-nominal/no-fiat-nominal.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-hidden-axis/no-hidden-axis.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-hidden-axis/no-hidden-axis.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-identity-alias/no-identity-alias.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-identity-alias/no-identity-alias.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-local-boundary-imports/no-local-boundary-imports.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-local-boundary-imports/no-local-boundary-imports.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-optional/no-optional.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-optional/no-optional.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-overloads/no-overloads.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-overloads/no-overloads.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-overloads/no-overloads.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-unknown/no-unknown.ts.md\nD\tlinters/linter-ts/references/lints/rules/no-unknown/no-unknown.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/parametric-flow/parametric-flow.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/parametric-flow/parametric-flow.ts.md\nD\tlinters/linter-ts/references/lints/rules/parametric-flow/parametric-flow.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/provenance-comments/provenance-comments.ts.md\nD\tlinters/linter-ts/references/lints/rules/provenance-comments/provenance-comments.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/refine/refine.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/refine/refine.ts.md\nD\tlinters/linter-ts/references/lints/rules/refine/refine.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/relevant-type-params/relevant-type-params.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/relevant-type-params/relevant-type-params.ts.md\nD\tlinters/linter-ts/references/lints/rules/relevant-type-params/relevant-type-params.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/staged-arrow/staged-arrow.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/staged-arrow/staged-arrow.ts.md\nD\tlinters/linter-ts/references/lints/rules/staged-arrow/staged-arrow.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/term-anf/term-anf.ts.md\nD\tlinters/linter-ts/references/lints/rules/term-anf/term-anf.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/totality/totality.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/totality/totality.ts.md\nD\tlinters/linter-ts/references/lints/rules/totality/totality.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/type-anf/type-anf.ts.md\nD\tlinters/linter-ts/references/lints/rules/type-anf/type-anf.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/types-in-type-files/types-in-type-files.ts.md\nD\tlinters/linter-ts/references/lints/rules/types-in-type-files/types-in-type-files.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/unify/unify.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/unify/unify.ts.md\nD\tlinters/linter-ts/references/lints/rules/unify/unify.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/valid-fn-type/valid-fn-type.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/valid-fn-type/valid-fn-type.ts.md\nD\tlinters/linter-ts/references/lints/rules/valid-fn-type/valid-fn-type.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/valid-mapped-pi/valid-mapped-pi.interfaces.ts.md\nD\tlinters/linter-ts/references/lints/rules/valid-mapped-pi/valid-mapped-pi.ts.md\nD\tlinters/linter-ts/references/lints/rules/valid-mapped-pi/valid-mapped-pi.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/valid-tuple/valid-tuple.ts.md\nD\tlinters/linter-ts/references/lints/rules/valid-tuple/valid-tuple.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/valid-type-params/valid-type-params.ts.md\nD\tlinters/linter-ts/references/lints/rules/valid-type-params/valid-type-params.types.ts.md\nD\tlinters/linter-ts/references/lints/rules/valid-union/valid-union.ts.md\nD\tlinters/linter-ts/references/lints/rules/valid-union/valid-union.types.ts.md\nM\tlinters/linter-ts/src/lints/rules/dedupe/dedupe.ts\nM\tnix/ts-tools.nix"
+    },
+    {
+      "root": "/Users/emilbowry/SWR-worktrees/dev",
+      "head": "fb86fa9cc9f535e240f5b34663ea389b1865eef3",
+      "branch": "codex/apple-container-transfers",
+      "corpusStatus": "M app/src/.DS_Store\n M app/src/main/web/web.ts\n M app/src/main/web/web.types.ts\n M app/src/renderer/app/app.tsx\n?? app/src/local-test/.DS_Store\n?? app/src/main/.DS_Store\n?? app/src/main/collections/\n?? app/src/main/export/\n?? app/src/renderer/.DS_Store\n?? app/src/renderer/collections/\n?? app/src/renderer/transport/collections.ts\n?? app/src/shared/.DS_Store\n?? app/src/shared/api/collections.types.ts\n?? app/src/ui-library/.DS_Store"
+    }
+  ],
+  "linterSource": [
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/cli/cli.consts.ts",
+      "sha256": "8eef5b6c8cbc4058c2112229f4123c611260b46fbc53f403eb0f4c7a7974df3a",
+      "bytes": 3548
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/cli/cli.ts",
+      "sha256": "72a09284eca4a8a480733248fb0b2f4f7c92b3f32e4acbb9b48c7e42f5c22055",
+      "bytes": 17917
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/cli/cli.types.ts",
+      "sha256": "cd66f98426c9c1954c552a7fadafa0049f68bbca50b23ce961f3219e2f5b7511",
+      "bytes": 9337
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/native/native.interfaces.ts",
+      "sha256": "6d3e7b6c5f261cfa047566c6c5ce816164adc9580fd539d3a1a7e9c8ec632ca3",
+      "bytes": 1088
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/native/native.ts",
+      "sha256": "cbfa4df59c51c4a3289aa16a7e8303c2271010662c07a3ac624b29e1d6983951",
+      "bytes": 3792
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/native/native.types.ts",
+      "sha256": "cc6836059b5d0829ffbfc72ddbd7f2352664a0131a612f7d6e0390de4c4b6608",
+      "bytes": 3641
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/pipeline/pipeline.ts",
+      "sha256": "8836f78a070c389c01b365a632f9f90cdfe7188f036b519d18259dc907349a0f",
+      "bytes": 14201
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/pipeline/pipeline.types.ts",
+      "sha256": "c2f67311b7fbb75dd044355d77953a711bf903d253b9ae391ff62f87ee248c25",
+      "bytes": 2132
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/scope/scope.ts",
+      "sha256": "0a62d2ae2986d437b4c2ebd7c58e9c9a2a0a757062fce615fd5102acc9d60c71",
+      "bytes": 827
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/scope/scope.types.ts",
+      "sha256": "cd4e860ac620084d1694b23460705285d25963565bd1a62f7523ecdc45fc8f2a",
+      "bytes": 516
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/style/style.interfaces.ts",
+      "sha256": "4352b17445b603f3c474620a5c6558a7ed4145d4007d3c829243fabf566b5466",
+      "bytes": 740
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/style/style.ts",
+      "sha256": "dd5a7ebceaa617a68204731c92df56a186de0af398d9f940000c0cba3db18a81",
+      "bytes": 424
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/engine/style/style.types.ts",
+      "sha256": "261684f05eefc2acb32f9d0ade9cf3a68713a64db82320d4b611402913e82af4",
+      "bytes": 767
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/core/finding/finding.types.ts",
+      "sha256": "893853c5bd6ef60306f143de5bd4945a0f4852d5cd1634b119ad2a23f150a074",
+      "bytes": 545
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/exceptions/effect-backdoor/effect-backdoor.ts",
+      "sha256": "8b26712f8654e5dbcf6747631e6b2c4dd7ea658dc00ce452d8e3f3276188965a",
+      "bytes": 19936
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/exceptions/effect-backdoor/effect-backdoor.types.ts",
+      "sha256": "556d55597360e552547617c62cfcb4c4e98a0029a14bbea500e2ef45db019b32",
+      "bytes": 872
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/binding-form/binding-form.ts",
+      "sha256": "c84de6e8e26c53983641613d4659e3cbec025696bf8857c98e1d7b25316121bf",
+      "bytes": 18593
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/binding-form/binding-form.types.ts",
+      "sha256": "e1bd6d816df2eee5d6746671850e74751947ceb1e77b8fc991fef0bd2a9bd963",
+      "bytes": 2324
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/boundary-form/boundary-form.ts",
+      "sha256": "60dc5e6418099a56407a206e5e20de5c58b94859521b71624e71726162fc4956",
+      "bytes": 4258
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/boundary-form/boundary-form.types.ts",
+      "sha256": "97f96865e370e7016b32266e2b1740b00338f2a9fa8c57b62b975ca9a2cc933d",
+      "bytes": 873
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/boundary-wraps-external/boundary-wraps-external.ts",
+      "sha256": "a26f776298b635ccd39ad3985d38a8fd2e965fa4d282979fa69e6e87e648c39b",
+      "bytes": 8973
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/boundary-wraps-external/boundary-wraps-external.types.ts",
+      "sha256": "070ce102257d6f8a8969547c7bf20a36e6b975f2e83d38c8adeb187a7f103f3d",
+      "bytes": 2325
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/constructive-elimination/constructive-elimination.consts.ts",
+      "sha256": "cc077739cd82a7e6f69c0f8b9e71183c0a2454830ebe255af1a9ccc9c69d7b75",
+      "bytes": 229
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/constructive-elimination/constructive-elimination.ts",
+      "sha256": "b3258224b25f09c2891c1bcb8b83b58cede9a3b7f27bf8b62dda2dcf057505ba",
+      "bytes": 20338
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/constructive-elimination/constructive-elimination.types.ts",
+      "sha256": "1a0b0b75bed260d69646886bee7adadc70a3e921ef91c237926859e73969ab45",
+      "bytes": 2057
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/consts-in-const-files/consts-in-const-files.consts.ts",
+      "sha256": "5ab7eb065e2c4637a829d4aada777dafa12c9c4aac6486d1f0c7a6d292df09aa",
+      "bytes": 90
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/consts-in-const-files/consts-in-const-files.ts",
+      "sha256": "1a96d8e898718838382d63dce3995bb319c49c7d61b074a33331653d42e8e098",
+      "bytes": 7126
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/consts-in-const-files/consts-in-const-files.types.ts",
+      "sha256": "e7c5886be1aa5b8a3a1a0204383884196bac491c41552119f861b502f8142583",
+      "bytes": 2473
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/dedupe/dedupe.interfaces.ts",
+      "sha256": "5f4e390dfb11dd90112dccc699f23d1aa8a0baf5a9a9b95fb9b9d533d27fd704",
+      "bytes": 1042
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/dedupe/dedupe.ts",
+      "sha256": "30ce14747b244f343658715ec1bb3b68d89705755c67ee46be5b2c00648b3dae",
+      "bytes": 23904
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/dedupe/dedupe.types.ts",
+      "sha256": "7f2409216c5e5ad610009b296b34718373a59fdd694c7eb78673870014ec5673",
+      "bytes": 20007
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/defined-literals/defined-literals.interfaces.ts",
+      "sha256": "6d711da3b42952b63d8d8096ccd6f101e2c6119ccfd8302bdb836fce759d01a4",
+      "bytes": 130
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/defined-literals/defined-literals.ts",
+      "sha256": "fc339b83ddcd2825a756532d93478c20678e37de5a50d286d94b4c3bafbb357f",
+      "bytes": 13157
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/defined-literals/defined-literals.types.ts",
+      "sha256": "25e95fd3e17394f5cd2682fada464149af70096e17a0ff31b86d3dbdcb9978e4",
+      "bytes": 3144
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/dispatch-record/dispatch-record.ts",
+      "sha256": "95a792576fdf617ff10dac2a3663e14ba76bd1a347aa1f440ba49cb3b6672033",
+      "bytes": 4755
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/dispatch-record/dispatch-record.types.ts",
+      "sha256": "e0a2c46822fa04af54bd1a14e936a5b7c570807dfacd73a43e9cec52ba7b86a1",
+      "bytes": 622
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/jsx-depth/jsx-depth.ts",
+      "sha256": "206d8139257a39f3533bd9ad4dd53bca2ef12af78da9fcc2a7bfc9297a645ac2",
+      "bytes": 4543
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/jsx-depth/jsx-depth.types.ts",
+      "sha256": "d681dbaa4f3e88608c3f70f8067f9ab0d111aa8da2e6c5ad25b989f66355c010",
+      "bytes": 603
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/max-indentation/max-indentation.consts.ts",
+      "sha256": "77bbdafea25b84f1a3bc77ba6829927fbcbb7e5a06b02d5144a082967002d403",
+      "bytes": 865
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/max-indentation/max-indentation.ts",
+      "sha256": "8638f71136a7d7145d77d25dd0d4a2bc854ce3bb6d980c6f2a6b84cc686dc2e5",
+      "bytes": 4516
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/max-indentation/max-indentation.types.ts",
+      "sha256": "632638ea3172677b9a81665ede985d5b6d17ae962d7230c2fc9b8c9e883e28f9",
+      "bytes": 3026
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-absent-forms/no-absent-forms.ts",
+      "sha256": "730644de2e817d897a64b8e2bea59c9b51b466723c65533071c73443f7451a00",
+      "bytes": 5493
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-absent-forms/no-absent-forms.types.ts",
+      "sha256": "4432f9c6589bef8f7744ac1ecb3f09571f1b09da38d913616f20448a9c79cb54",
+      "bytes": 817
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-anonymous-object-type/no-anonymous-object-type.ts",
+      "sha256": "c8574a31c39d7b80cb811a8bc85ec7fa3bf5f722e1b4ce22efe22835664af64e",
+      "bytes": 4166
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-anonymous-object-type/no-anonymous-object-type.types.ts",
+      "sha256": "0a37a0083edf52f8b5e053a5e5a266ae05603cb3aec14375925093ad775c3ff4",
+      "bytes": 826
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-banned-terms/no-banned-terms.interfaces.ts",
+      "sha256": "1e02b6c0133d6faa942ec20a44f12c608dd7840bdd28b2e4aa61cc83aaf21982",
+      "bytes": 560
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-banned-terms/no-banned-terms.ts",
+      "sha256": "5888064e6600fe4ae4ffa2595e67958e085367e97118195f3e1d58f1500dbb0e",
+      "bytes": 28915
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-banned-terms/no-banned-terms.types.ts",
+      "sha256": "17127699a41be8de017ce1e0359f32f938777d43d3a172f5a09add3521f04bc5",
+      "bytes": 4261
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-dead-components/no-dead-components.ts",
+      "sha256": "82be01a10610b5cccdeb56da5beb0e221ce69d6a1d0bf2c24f55d2a9b8132c34",
+      "bytes": 9587
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-dead-components/no-dead-components.types.ts",
+      "sha256": "5eea4054e0bfca713b54bd4f29922c69d8fde4832b5790d2e1b882b0cfc0eca3",
+      "bytes": 720
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-fiat-nominal/no-fiat-nominal.ts",
+      "sha256": "8c156c53a683e972e695fd9ca8b52d7e7e385eb3fde067565f6f8f47d70e5ab0",
+      "bytes": 4218
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-fiat-nominal/no-fiat-nominal.types.ts",
+      "sha256": "69f8abc6e4ea3cc19cab43b8272340758ceb3e84d4900cb109a00f3fcfe01799",
+      "bytes": 1283
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-hidden-axis/no-hidden-axis.ts",
+      "sha256": "a2da4da671967c487f6b505b22d45e23a0053849d31d2f1deef348412ab3c1dd",
+      "bytes": 2646
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-hidden-axis/no-hidden-axis.types.ts",
+      "sha256": "8f1f8fdac06e59480cc97559363293796e1939a4cc4d18e4abb3a7555c4b90da",
+      "bytes": 600
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-identity-alias/no-identity-alias.ts",
+      "sha256": "599791a779def5d7f31fe58cf3d32f4283d47b0d11d1b62f207f08b70ce273ae",
+      "bytes": 3382
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-identity-alias/no-identity-alias.types.ts",
+      "sha256": "efc7d8e8e8b922b7a04c89dd8842ee84c56b337eb4e94e01f0645f3c0ad019ef",
+      "bytes": 871
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-local-boundary-imports/no-local-boundary-imports.ts",
+      "sha256": "3d680a6ff878342935a6ab63e7f8cb208d7e768ad68aca37271823eda6919625",
+      "bytes": 2383
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-local-boundary-imports/no-local-boundary-imports.types.ts",
+      "sha256": "235b5eacb51377d5e72f4f201ad6f0ee7eb836442226db299b2f97f99bb63bdc",
+      "bytes": 590
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-optional/no-optional.ts",
+      "sha256": "7ecf0204bac5e15cd9ef935fea6420264e35a78d5a04e87e3bbc18d2094557c3",
+      "bytes": 1716
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-optional/no-optional.types.ts",
+      "sha256": "f77df1a3ba8035344505205f96038e7e086ad288c68291be499b394d325ac7a0",
+      "bytes": 585
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-overloads/no-overloads.ts",
+      "sha256": "aa66571535e2e6db22c04e0d60a8e8ab208b6cbbb677ff57f3c9f4436195f1bc",
+      "bytes": 4139
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-overloads/no-overloads.types.ts",
+      "sha256": "1c6fc1f5379c6d2654f51f9bb925cd0ae4c8e121f225a13a0ef3e69130eca271",
+      "bytes": 2635
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-unknown/no-unknown.ts",
+      "sha256": "d19ce726f4ff0a83be59a9d736864e045e94faa0d8daaa007b964b72d1cd615b",
+      "bytes": 1402
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/no-unknown/no-unknown.types.ts",
+      "sha256": "1595e4dee9a9338aa87aa6b7c113cd40bfc05e09f4484fd70a17c46365f06b8a",
+      "bytes": 592
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/parametric-flow/parametric-flow.interfaces.ts",
+      "sha256": "5f58596d9d7966bf468311e3cc8f8b6a9babac7b7e234cc1a675abff7aa349c7",
+      "bytes": 152
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/parametric-flow/parametric-flow.ts",
+      "sha256": "8d74cdced6eb50e6d9ae34c9c8a2ecf90273d731a4fc322ae3c48be3ff8f578f",
+      "bytes": 11358
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/parametric-flow/parametric-flow.types.ts",
+      "sha256": "3dd8e13b717ab7413ec7267afb8f474afc07749b8e7bec17d567d3cf546b4190",
+      "bytes": 4682
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/provenance-comments/provenance-comments.consts.ts",
+      "sha256": "fd4a950c635e02c49eb89c2aeaa5fbecbecff8eda35af1563aa2acea06bdb610",
+      "bytes": 137
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/provenance-comments/provenance-comments.interfaces.ts",
+      "sha256": "04e271981384f38c598393a122d0457ab9c535653d7ee9ba5bbe6f6ab5db583b",
+      "bytes": 162
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/provenance-comments/provenance-comments.ts",
+      "sha256": "fefbbdd6e9baf5c79f4f046d27f273d09f660fc4dae65a094472dcaf31f20ceb",
+      "bytes": 7929
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/provenance-comments/provenance-comments.types.ts",
+      "sha256": "ddd7fe7ebc6235a1fc70a250b2e97494b43a7099f9460d7deee9c170d2eb9c92",
+      "bytes": 2824
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/refine/refine.interfaces.ts",
+      "sha256": "69f0f0d1e9e3b5fae33e07eae35edca167e7107447a849e2cb0906c42d36e5cb",
+      "bytes": 293
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/refine/refine.ts",
+      "sha256": "c9dd4644f2ca0b1034a1ac138cd65fd9da16704d64d5be181aa05d53578f5ff2",
+      "bytes": 7899
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/refine/refine.types.ts",
+      "sha256": "cec41344d0dd88b8fd1ed0f4c5dad0f776a9d412b750c82f75af5dcd9d4471f9",
+      "bytes": 5045
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/relevant-type-params/relevant-type-params.ts",
+      "sha256": "899eab681a5ca6b6917f2df715b1fb39a3670df5f90b9934e9e501977a455ba1",
+      "bytes": 12075
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/relevant-type-params/relevant-type-params.types.ts",
+      "sha256": "c6964079c948a99734c8ca12b2a7139f215762509578b0c06f9f2b2d8c5cc61a",
+      "bytes": 3844
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/rules.ts",
+      "sha256": "d510892a51785519e12909ae006c56c60fc5d67688fb50c0c61225a9bf6b7ec0",
+      "bytes": 108
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/staged-arrow/staged-arrow.ts",
+      "sha256": "31cba9120501444f49e7d82d791229b4f2feb0ccfe134c229a024dd1ce65aec4",
+      "bytes": 16261
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/staged-arrow/staged-arrow.types.ts",
+      "sha256": "d9527670218b43baefa0a609a8a21c7b81d9841f91161d3d3d30b41fc2c03f66",
+      "bytes": 2711
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/styles-in-style-files/styles-in-style-files.ts",
+      "sha256": "2344189fa5f9218ec16291f339e72a01f6406013bed036519bd573be2dc5e4a9",
+      "bytes": 10175
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/styles-in-style-files/styles-in-style-files.types.ts",
+      "sha256": "c425c49c60a60ce25f1848d888be373699e530cf182a43cad213213eb0252c2b",
+      "bytes": 2109
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/term-anf/term-anf.ts",
+      "sha256": "beb33266c1df2777676039e6e6c4f2650c3b76197c1a6dd1696a41426a54e1bb",
+      "bytes": 14451
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/term-anf/term-anf.types.ts",
+      "sha256": "479901b4554b3377f88fc016b1e8f284756f1fbf42bf7d7dcc3263bd3977ed26",
+      "bytes": 2139
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/totality/totality.ts",
+      "sha256": "664266222f4f841bb15366c45f58d0f39b82a26c6430843fc16feca500c78bb6",
+      "bytes": 8748
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/totality/totality.types.ts",
+      "sha256": "d90e89cb49c0e853ede257cbc0256cfdbc35c960ea28bfdc56264e13de23a2cf",
+      "bytes": 2381
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/type-anf/type-anf.ts",
+      "sha256": "5faf336b75b94d44ac1bed99d4d26f8abf90ec0a57b055e2f53f1124ba7df2ad",
+      "bytes": 11735
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/type-anf/type-anf.types.ts",
+      "sha256": "f537606b3d13d84a62c1cab74c5eec548a56cdaa9285622005313a3166b08086",
+      "bytes": 1231
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/types-in-type-files/types-in-type-files.ts",
+      "sha256": "abd18cba04ccc675432256fa7b432411a9115dc2c66c7c2031a9f7037e97989f",
+      "bytes": 14505
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/types-in-type-files/types-in-type-files.types.ts",
+      "sha256": "226a5efcc1004aa2a6456962745a85627afe0c37247300bf05bdb09633f75399",
+      "bytes": 5888
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/unify/unify.interfaces.ts",
+      "sha256": "8c778ab1ea8122da855b12544797a5b2c6b84296f8a5945e5ec205491f8f244f",
+      "bytes": 156
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/unify/unify.ts",
+      "sha256": "2426760d4d9cce322a8d758d9b54b775d24b9253dc39d47de4b8eb5aa7675536",
+      "bytes": 15855
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/unify/unify.types.ts",
+      "sha256": "fafb8b3b8df7dcda74b2e7393d3850fff3f4d0df093bf2558524bb9ae2ab4d8e",
+      "bytes": 8394
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/valid-fn-type/valid-fn-type.ts",
+      "sha256": "0be761e266b4f5135827cbcbf4185309944a80d2534f4eedafdbf4790340242d",
+      "bytes": 34474
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/valid-fn-type/valid-fn-type.types.ts",
+      "sha256": "0db29c23facca1d2e4ec03890710b4a0b1419e105b90a65b17a26e1d927d6db9",
+      "bytes": 11245
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/valid-mapped-pi/valid-mapped-pi.interfaces.ts",
+      "sha256": "b941bdf720ce8e15622bedd036c11fbc4943fa38f59b33467e77fca70f35115d",
+      "bytes": 177
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/valid-mapped-pi/valid-mapped-pi.ts",
+      "sha256": "fe9ba46717b0bb4ae1e994d67af97e04f57dc80548be7e40fae4a7673cd95f6c",
+      "bytes": 11383
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/valid-mapped-pi/valid-mapped-pi.types.ts",
+      "sha256": "b1ecb699f5fddd89a7ee4a4731cd1b70daab57a95dc6807a5e7ef29c5fc9c4c7",
+      "bytes": 6768
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/valid-tuple/valid-tuple.ts",
+      "sha256": "48a1581fead3d0f01946a789788dff403dd38aff6e4fa988c3c344f77c65c155",
+      "bytes": 2484
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/valid-tuple/valid-tuple.types.ts",
+      "sha256": "011344b5c902bacd217f8c9bb86eb0ae17cfa8c89ccff6b1af53c65e434c27bc",
+      "bytes": 818
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/valid-type-params/valid-type-params.ts",
+      "sha256": "becb69d5cd92bc1c488df767a0171e38b9ea689a04e4eea7496385ced5ed7389",
+      "bytes": 3519
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/valid-type-params/valid-type-params.types.ts",
+      "sha256": "7b343072932c7bb48631dab705218814c5751394a513b247a36dc57c2b039e64",
+      "bytes": 1088
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/valid-union/valid-union.ts",
+      "sha256": "ed723d0339903267c539cc92be9443c3749107226228dea47716277f5b2ef2cc",
+      "bytes": 10912
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/rules/valid-union/valid-union.types.ts",
+      "sha256": "b69ce1404c245caa2cfd4182526035aed622842c4fe80530d1d3a9483b75bbcb",
+      "bytes": 3531
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/src/lints/shared/type-bound.types.ts",
+      "sha256": "b0278cdb8b8899b6b4d6fd0b6b9ad9ab25a1947bca48b1652043576e66474cfa",
+      "bytes": 688
+    }
+  ],
+  "swrSource": [
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/fixture/fixture.consts.ts",
+      "sha256": "7b7927f4020441cfcb2d6d1debbee8ae8186d5afa5f2bea215c234642d6efbbb",
+      "bytes": 522
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/fixture/fixture.ts",
+      "sha256": "514d607f653b662008f12ff5bb06a1304dadcb75ce86d5d743b13b194f95f9b2",
+      "bytes": 4674
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/fixture/fixture.types.ts",
+      "sha256": "6548aac0a5c486deb96a9933beba5ac56a6e2d2a65f0b3dce0d0ac229985c9a1",
+      "bytes": 2351
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/ftp-server/ftp-server.consts.ts",
+      "sha256": "4bafa100db7be735c9365c69b05d2ca79d1cb2d71da8783f51e6f6e0eb9d4e49",
+      "bytes": 1194
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/ftp-server/ftp-server.interfaces.ts",
+      "sha256": "5afe5245d531df5304f3da02841ec6ba718b6ebd738e249be4d8c0d811887b92",
+      "bytes": 231
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/ftp-server/ftp-server.ts",
+      "sha256": "a2b6d5d9f87a290a67032d739e8545efcd38da0549baec0df8d7e25d52db5b86",
+      "bytes": 20482
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/ftp-server/ftp-server.types.ts",
+      "sha256": "7e725624761ec5183faf66f40471f8750bb5920031fa62e9772a42e440b96316",
+      "bytes": 9886
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/index/index.consts.ts",
+      "sha256": "5389d88c36df9f7a3c5de17b368589fc73692de715c4f672c4c0584f13b7cf1c",
+      "bytes": 1837
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/index/index.interfaces.ts",
+      "sha256": "510dd0e31e35b40adec50b752ea09a6d1f0a9dbef9aec2e3ce2109f3a8976869",
+      "bytes": 118
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/index/index.ts",
+      "sha256": "eab2d7c485ddc92ddbd97064be14a12e506e37786980cadde5ad29cc124b0694",
+      "bytes": 8123
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/index/index.types.ts",
+      "sha256": "6e3295cc253d513e7b8de97eea28f46e1cad4b7b4804d3f238c4873e1c6f1199",
+      "bytes": 3169
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/server/server.consts.ts",
+      "sha256": "d027a461c8b05ec57e0a501a83917ff38b5bdb8f6e30bd9f97ee542d55e0c964",
+      "bytes": 3517
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/server/server.interfaces.ts",
+      "sha256": "2b367af800ef4fefafcb9a60767cf25a2bb86914741caa410097bc1e3a5f783c",
+      "bytes": 2080
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/server/server.ts",
+      "sha256": "4132399fd7c97dcd15d8722e8323cb9ce86229586c7b97d7e5d936367311191a",
+      "bytes": 21748
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/local-test/server/server.types.ts",
+      "sha256": "530717eef315fc97afd39fde5a0b876b8e3d85e599686ed3a5dc766f9837a7fb",
+      "bytes": 11885
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/auth/auth.consts.ts",
+      "sha256": "4f6bf2c0a9cc5c55845859e43f2eff3c6882df696e7f62fa0801bfa6b1473e78",
+      "bytes": 348
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/auth/auth.interfaces.ts",
+      "sha256": "508dea3b4ed0b965466577574377b412d0fdb70763b93b8e0f14134c817e2427",
+      "bytes": 120
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/auth/auth.ts",
+      "sha256": "032e0ed00be178782ace4ddf5b1b4e5ea4b19c8063760f853f842e1085383e8d",
+      "bytes": 6502
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/auth/auth.types.ts",
+      "sha256": "bc263166941c9a17598b6dcb552ff3f7bf34c77c8df7c560f442ca1d5f18147d",
+      "bytes": 7191
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/availability/availability.interfaces.ts",
+      "sha256": "ab57c9fac138f302460e6dafaa5f40a932ba53cf24a9b8627910503896057067",
+      "bytes": 117
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/availability/availability.ts",
+      "sha256": "7cacb7cf503f858dfedfc71cbb4f4836874de92ce599517c830113087aa10230",
+      "bytes": 2181
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/availability/availability.types.ts",
+      "sha256": "3603e0b9fd1f96d606b3980debd8fdefcb3584e33b41459b46ad49822703729c",
+      "bytes": 4157
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/collections/collections.ts",
+      "sha256": "3a5bc1b65b4de131b40c537077b947965c0034bab506403f74bf3a752095845d",
+      "bytes": 4180
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/collector/collector.ts",
+      "sha256": "9b2fac192f25eb12166d7cb67ed73e3ffc15e0518dfd38f581b66cc0e8ce3851",
+      "bytes": 18391
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/collector/collector.types.ts",
+      "sha256": "b9a53e61c8de6c1badf0a24156193ce32b7174568d9ed2b5d26affa7410af937",
+      "bytes": 16000
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/download/download.consts.ts",
+      "sha256": "fa3d6d47b0b78765e0a448707c425a15831fab14facc423df091a9ae00c2c6fb",
+      "bytes": 330
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/download/download.interfaces.ts",
+      "sha256": "428988e1c75bf160df95116795af2cdd5f32a19b8c7295bce0fb03b50eb8a5e3",
+      "bytes": 1067
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/download/download.ts",
+      "sha256": "242acfa6fe7529f9dee5e1cd1c7236955c404c11d6da8abe6cdc8dbdd98fa7e0",
+      "bytes": 28692
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/download/download.types.ts",
+      "sha256": "6882355a4319b109d77003c0d8f59e6fb36895a7e4c7544153a42a6ccba8722d",
+      "bytes": 27593
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/electron/electron.consts.ts",
+      "sha256": "8fb00a53e76127b9a3221794b5572f57a3e2b73b24bb177d29be44855df22b29",
+      "bytes": 401
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/electron/electron.ts",
+      "sha256": "dcd49e04b03dba2763efe4ffd58807c41e07650473cacec06aa9f50a5b486c2b",
+      "bytes": 1912
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/electron/electron.types.ts",
+      "sha256": "475e48a8b1b9484856ee82d2a2a49a5fa7a8c9f0d492155e847ab216376adfa2",
+      "bytes": 188
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/export/export.ts",
+      "sha256": "9790827b2065a8192ccc3ae8252cd54119b1e6310b4426f3575c7e1db45529b4",
+      "bytes": 7865
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/settings/settings.consts.ts",
+      "sha256": "5d1e3e6916fa1708343ff3369a90fe0d055aa197599caea491f072b366773a3c",
+      "bytes": 360
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/settings/settings.types.ts",
+      "sha256": "c99563b9912aede9331a3e0a20350218abe462a3936e04aedeaabaca7f44a62c",
+      "bytes": 445
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/web/web.interfaces.ts",
+      "sha256": "42116d7c80f63ae7b36d37fd242a7367593e095da9d2c1617671817f242c44c4",
+      "bytes": 256
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/web/web.ts",
+      "sha256": "0b794a2c50edb9822b7e234015e4ecfb04d4455258748d87c74a97ed05e6fd9b",
+      "bytes": 12280
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/web/web.types.ts",
+      "sha256": "7d1b7919bd20a0a611dbc8b13c474d35a71fd9f79a5fa53a32f61df98e3a2fc6",
+      "bytes": 1441
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/main/web-entry/web-entry.ts",
+      "sha256": "5e18df338e12cf71a7879aca2bc6ffcb20e5e3e5cde98563d02ffc6fe119d485",
+      "bytes": 472
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/app/app.consts.ts",
+      "sha256": "a7e6effabb61c504f76fac1b1962d2c4c2a7907d6294ca5aa924f02671148fdf",
+      "bytes": 1618
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/app/app.interfaces.ts",
+      "sha256": "7a83fa6fe01f0b733dcb20e483553f04e855942964d5d5b3795ef90d90ee1444",
+      "bytes": 239
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/app/app.styles.ts",
+      "sha256": "1aee9b1526e3710f823b8fa861746515369857ad1dc1d3a8db1756bbd69aa650",
+      "bytes": 3064
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/app/app.tsx",
+      "sha256": "12b1e6f5023b890c79be845236285bbe09f1e9e9509fddd851bfea220da54174",
+      "bytes": 3164
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/app/app.types.ts",
+      "sha256": "aed318dfe5bdc317a8fff382642ce530b61a602f19b91f33b0e6dafc0bbaf0d8",
+      "bytes": 19609
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/collections/collections.tsx",
+      "sha256": "5b6b19a66a386d5fbf7dd93c9d7e2f7291ad0828a2a64d0d1b6ecc69e111519a",
+      "bytes": 11026
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/main/main.tsx",
+      "sha256": "5759b81b772f1b56ba53c0f5c072b44596562254accbfdc08040b90df208895d",
+      "bytes": 488
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/main/main.types.ts",
+      "sha256": "d502cbcf773b169f46d27966462fcaf094797d83db07e515b0d711ea0cdb4a15",
+      "bytes": 67
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/transport/collections.ts",
+      "sha256": "af860b7473e8a61f4062745a2514a6c53375a14144b907b6fa6d785a5d0df170",
+      "bytes": 1232
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/transport/transport.interfaces.ts",
+      "sha256": "25cd85913493fb388419f2c57774e591a5a71b489b0bc6a4f77e11e1241742b2",
+      "bytes": 152
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/transport/transport.ts",
+      "sha256": "cb16432ac137e577dabe6e9110db4e8ab9d64180470b26e6ab1df11f760e262e",
+      "bytes": 3431
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/transport/transport.types.ts",
+      "sha256": "ffb93ea61052c81c7f6f706fbe25aab75941c3cf1b10b3a8f99225c4d3f5bfac",
+      "bytes": 334
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/renderer/vite-env.d.ts",
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "bytes": 38
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/shared/api/api.interfaces.ts",
+      "sha256": "f94dd4b628ae584d77776a8fdcaa34e5c860b779ec8ee207bf56f179db467d6b",
+      "bytes": 260
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/shared/api/api.types.ts",
+      "sha256": "5390a592e716fa8c3b7d20d417c698df730923da6553a046242130b63e08bac3",
+      "bytes": 3650
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/shared/api/collections.types.ts",
+      "sha256": "d72de6564b1aa479b59eed0b6838d308179034bf12e8d8fdb1861ccd417b673c",
+      "bytes": 710
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/shared/contracts/contracts.consts.ts",
+      "sha256": "9839ce5bcb6c5d72726373a4bce91a0d167735718eb23703865effd67212bf72",
+      "bytes": 751
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/shared/contracts/contracts.interfaces.ts",
+      "sha256": "bc82cff31de507eb7a7a0b2f0c4b4a9d58e5a7cfccbdaeaa1c9fe61ccca186e4",
+      "bytes": 357
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/shared/contracts/contracts.ts",
+      "sha256": "9f6a4d3cb653de676eda6d5ba1083db614a042dac8ed91d86c2fc2b86ba5145a",
+      "bytes": 1396
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/shared/contracts/contracts.types.ts",
+      "sha256": "5e78cfa92fe2cce7e1d215a0ab731c1bcb80c4d0235dda49790404f155a886e6",
+      "bytes": 3222
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/button/button.interfaces.ts",
+      "sha256": "739e4062eb960cc90c6f6c8d429bb9a1e0743335870cee7268d39d75b61a3eff",
+      "bytes": 247
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/button/button.styles.ts",
+      "sha256": "c47d2c9550878e569584804938ffdc199de36b02ec687a6678e161d0be4405d3",
+      "bytes": 783
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/button/button.tsx",
+      "sha256": "fd4e43b6ddab051f9fb9eb7f931a576ee02229b53caba3999f62bb2f14e6cb6e",
+      "bytes": 445
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/react/react.interfaces.ts",
+      "sha256": "796e18d258b2d5ce7acde0cad07d602639b467916ebdc17d7accd57a71844a22",
+      "bytes": 908
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/status-dot/status-dot.styles.ts",
+      "sha256": "148b2f76ee7aeb6b64a168ade92e6f53fe960061d1273a0f8ab1f90de8ecb522",
+      "bytes": 478
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/status-dot/status-dot.tsx",
+      "sha256": "6987a901a0478b05f1e5c1fede962eb5834523c6d3b55ebb5f766e930ace13f7",
+      "bytes": 492
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/style/style.interfaces.ts",
+      "sha256": "524bfe8fb00fbdf7b1ae0333cecfb1a5b5ec0e7da75787e9be936224c53a7ba7",
+      "bytes": 112
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/surface/surface.styles.ts",
+      "sha256": "07a00584efe5362e82c9519febdeb714175823dad39ca545d56533b2ca325324",
+      "bytes": 346
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/surface/surface.tsx",
+      "sha256": "f1770151a71c59f86d79ff0495a5a51430665d0118899c994735bb97854c6863",
+      "bytes": 255
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/text-input/text-input.consts.ts",
+      "sha256": "aa5b13637125504b476d036332c2794f88313bceea399295dbc043f3c191ed45",
+      "bytes": 121
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/text-input/text-input.interfaces.ts",
+      "sha256": "171e672f4e7b27ce2cc8e05cba129d2b4a68cb7089e5d823f215a2ff80924a06",
+      "bytes": 277
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/text-input/text-input.styles.ts",
+      "sha256": "ebbb8c2556ac6755fa8cd9330819edbd7f831062b60666084ca9216629d6e94c",
+      "bytes": 645
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/text-input/text-input.tsx",
+      "sha256": "1ad0964243f1ed95b073782e09efd02556e7d276532ab01ce84d6147116359e1",
+      "bytes": 235
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/text-input/text-input.types.ts",
+      "sha256": "7aa441e51f5e17c17e713641efdea0282c6f6524c7990a1ad21c77a18f03d749",
+      "bytes": 55
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/tokens/tokens.consts.ts",
+      "sha256": "742e8c2e768009ed61ba0ea4a9502f962e523fce57d9daba98ff33d67c0702a7",
+      "bytes": 824
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/ui-library/tokens/tokens.types.ts",
+      "sha256": "67bd413e1a0aa95bf9d3c70b25bcd9703c7e63e9c9f15e33e1a3e9eee959e89b",
+      "bytes": 502
+    },
+    {
+      "path": "/Users/emilbowry/SWR-worktrees/dev/app/src/vite.config.ts",
+      "sha256": "9bd88fc0d1be7c62cd9041aa1a7eee3acd48c2c7ba535b51446161d982f4cc67",
+      "bytes": 299
+    }
+  ],
+  "designAndConfig": [
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/SWIFT-LINT.prototype.md",
+      "sha256": "df3c150a128ab81c6e5b3f599fadb0094b0c32c0a9a42de0224dacb06bc6445b",
+      "bytes": 93955
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/typed-wallpaper-group.ts",
+      "sha256": "0f9c4702cdae22244f38b4f8bb112bd593fd8ce16eb912d523ddc7a247d3ab40",
+      "bytes": 21668
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/TODO",
+      "sha256": "38abb2f5b40395385e66bb7970ecb53687acfe94982218847bf021d013b7a690",
+      "bytes": 16302
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/docs/MERGE-SPLIT-THEORY.md",
+      "sha256": "4354c0770e29f6866d34af474dc34fe201d649663ce15f4bb79b547b194dcdb0",
+      "bytes": 12583
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/package.json",
+      "sha256": "02e6bb32ee9f66991454e3a47abf5be2f0be4496967bfdc24754d9d1d1edc7e3",
+      "bytes": 547
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/package-lock.json",
+      "sha256": "6ca8dc3eb7290dee736ba476b4fcef38bd6e8a349cf62a1013193b3b568d52e2",
+      "bytes": 77602
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/linters/linter-ts/tsconfig.json",
+      "sha256": "715322d44f3e33b4dc08daf507884a76f2f532c1246a5f27587cfa682118710c",
+      "bytes": 500
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/flake.nix",
+      "sha256": "3542f826aeaff8aa6b6bcee7f53c56a9b023d127a6ca9fa479b3d7028786c99d",
+      "bytes": 843
+    },
+    {
+      "path": "/Users/emilbowry/visaris-worktrees/org-platform/flake.lock",
+      "sha256": "2458473371c152827bac5aa91aa0f096a6abca75268f7cd65a2bc7e7eef06fb1",
+      "bytes": 569
+    }
+  ]
+}

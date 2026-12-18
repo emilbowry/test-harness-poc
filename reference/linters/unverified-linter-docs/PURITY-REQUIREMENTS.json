@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "objective": "continue deriving a robust representation for all internal effectful functions, that still enforces maximum purity elsewhere",
+  "recordedAt": "2026-10-23T21:42:06.192Z",
+  "producer": {
+    "path": "experiments/requirements-ledger.mjs",
+    "sha256": "29df12afd4ae4a275cef0718403f26582dbb24ba41041075581b41c332a34ccb"
+  },
+  "requirementSource": {
+    "path": "PURE-EFFECTS.md",
+    "anchor": "pure-requirements",
+    "count": 15,
+    "textSha256": "aedc1d94e5577f413fd8c51ca3463d8d0fd06ea83c7040fc19b7948fc867f40a"
+  },
+  "statusMeaning": {
+    "partial": "Named evidence advances this requirement but does not establish it across the full objective.",
+    "maintained-process": "The evidence-recording distinction is maintained for this research; this is not semantic completion."
+  },
+  "evidence": {
+    "attacks": {
+      "path": "experiments/purity-attacks.md",
+      "sha256": "520640b05c42250ca87998e12bdeb26e284f448255781ab6a95216d9ebe60853",
+      "scope": "Six source attacks; only cases 40 and 44 pass current full lint. The other four are rejected controls."
+    },
+    "scalar": {
+      "path": "experiments/pure-ts-checker-results.json",
+      "sha256": "5ea75b9a7a75d8859789fe7e79bb8281294202f624924933745886729ab63d40",
+      "scope": "Owned-source purity, closed import/build correspondence and scalar data extraction for the stated source fragment."
+    },
+    "adt": {
+      "path": "experiments/pure-adt-checker-results.json",
+      "sha256": "9b30a574a55111621680dc3976771b6d44db5c69e18ccf595800bd220d46d98f",
+      "scope": "Structured data, exact JSON ingress and fixed-slot strict-subterm recursion; not independent TypeScript typing verification."
+    },
+    "core": {
+      "path": "experiments/pure-programs-results.json",
+      "sha256": "9b73c4a939e71bb1ef10cd084ab72aa942fead9b43aafa6844c9f3137e4f25c6",
+      "scope": "Concrete data interpreter, permission and state-threading checks for its fixed operation vocabulary."
+    },
+    "operations": {
+      "path": "experiments/operation-family-results.json",
+      "sha256": "75c4aa61002c20e03f54be62c86ead70fb2baaa720cb4c3147d1eacd51e2e136",
+      "scope": "Indexed operation/continuation correlation and variance controls; full current lint crashes are retained separately."
+    },
+    "lowering": {
+      "path": "experiments/pure-state-lowering-results.json",
+      "sha256": "1c2dbc72bd2460149b42bd6d63a5e92c37e9aaf8641ea30a56b3e8ecea773025",
+      "scope": "One source-derived private write/read elimination and compiled result/state correspondence over the declared finite domain."
+    },
+    "protocol": {
+      "path": "experiments/protocol-refinement.json",
+      "sha256": "6fa008b217210239b59ad03762f0a03522a2e69c4fd4e6eabfcd8f1f7d60564c",
+      "scope": "An independent finite acyclic required-behaviour contract, including explicit conditional progress assumptions."
+    },
+    "generator": {
+      "path": "experiments/generator-flow-report.json",
+      "sha256": "8ae0b7e310c449d72b29516364bb4f1134189e61a0754b0518af2210d724671c",
+      "scope": "Full-lint-admitted generator transition source, bounded native correspondence and the accepted queue-reordering counterexample."
+    },
+    "specialization": {
+      "path": "experiments/pure-adt-parametric-results.json",
+      "sha256": "a31f66a343d63942fe7df31c821c9e8ca87a4654a6f05b55b0f09801c2e06753",
+      "scope": "Explicit closed generic instantiations; not universally quantified parametricity or exact per-input member identity."
+    },
+    "ownership": {
+      "path": "experiments/archive-ack.json",
+      "sha256": "a397a424f7603912a38fae56f450cd080e22a64b3bc7aa56056b2c295bc9e37e",
+      "scope": "Actual-source archive acknowledgement protocol; old immutable states remain replayable and callbacks can escape the original producer."
+    },
+    "composition": {
+      "path": "experiments/generator-composition-report.json",
+      "sha256": "9b274e725991a933fef2c164cdb7ff9036c4c3b1077d4cc04d1f66f8381929cf",
+      "scope": "Pure composition with one child at settled sequential boundaries, distinguishing delegation and iterator close."
+    },
+    "dispatch": {
+      "path": "experiments/dispatch-source-report.json",
+      "sha256": "1724f687a0d3939c92b11cee0f3ac676ace092900cfcb12017bed639a1b61449",
+      "scope": "Source-admitted live dispatch and synchronous reentry within its retained native scenarios; see report for exclusions and production lint status."
+    },
+    "scheduling": {
+      "path": "experiments/promise-scheduling-report.json",
+      "sha256": "5b174b5e9f1e6913f2199438e52fd680d1cddb32fb26f8fa3c966c16cbdf6b5c",
+      "scope": "Source-connected bounded Promise scheduling; unresolved internal completion-handler semantics remain outside the scheduler witness."
+    },
+    "fifo": {
+      "path": "experiments/fifo-source-results.json",
+      "sha256": "4ba32dec632740bc00e10fe46add76ba9d4af9ec7da9c3770aef4f52de129337",
+      "scope": "Source-bound FIFO insertion obligations; no implication of whole-generator draining, scheduling or arbitrary source equivalence."
+    },
+    "number": {
+      "path": "experiments/pure-adt-number-results.json",
+      "sha256": "b98cc8f3ba2ffc9bb2012c884f2d7fdfa1e3f8e41552c563f9a4c8a94e778927",
+      "scope": "Versioned pure-source gate for primitive Number operations and lossless tagged ingress; finite source/emitted comparisons, not universal arithmetic correctness or numeric domain refinement."
+    },
+    "migration": {
+      "path": "experiments/pure-state-source-results.json",
+      "sha256": "dfb3b2c356413ec0736eac20c93c0b2c4d1f43962b62cdc3209351ff6489f2cc",
+      "scope": "Symbol-bound interpreter for a synchronous imperative source fragment, with explicit heap identities and resumable requests. Migration correspondence only; not permission to author impure application code."
+    },
+    "progress": {
+      "path": "experiments/progress-state-report.json",
+      "sha256": "73f0408373cfff78584359dfa16d0d2977ba3191b2a8fcec5c1e017762a8f62e",
+      "scope": "Selected SWR progress arithmetic, shared state and reporting translated to pure source and composed with bounded Promise scheduling. Declared receiver/result projections and downstream listener limits remain explicit."
+    },
+    "typing": {
+      "path": "experiments/source-typing-obligations-report.json",
+      "sha256": "e45d3052be47396fdfb4d7bb0a4bf98538c4b8822caa2f37860a343b43c81eaf",
+      "scope": "Eight officially checked and built source controls expose mutable-alias, product-correlation, numeric-flow and contextual-void obligations. Only two pass full lint; native results and migration host diagnostics remain distinct."
+    },
+    "sourceFacts": {
+      "path": "experiments/source-lowering-analysis-results.json",
+      "sha256": "a1ab90de6d85b06bfe943db56311955fce967f30628e5ad26702b815462a6934",
+      "scope": "Exact source/IR joins, structured types, generic binder identities and lexical capture/call metadata for the retained source programs. Prerequisite extraction only; no storage/value-flow preservation certificate or pure emitter."
+    },
+    "corpus": {
+      "path": "experiments/purity-corpus.json",
+      "sha256": "1c37f9fcac2db4002fe112cd9b6127501f0857cdd1b9fce64e0e37fd8d6a7ede",
+      "scope": "Named mechanisms and exact source spans, including mechanisms still lacking an admitted translation."
+    },
+    "inventory": {
+      "path": "experiments/purity-function-inventory.json",
+      "sha256": "ff058114f603e0f13416a2a23dc672524cf49815ec70dc09a190313244e56eba",
+      "scope": "All 497 function bodies in 76 corpus files enumerated syntactically; enumeration supplies no semantic purity or migration coverage percentage."
+    }
+  },
+  "requirements": [
+    {
+      "id": "R01",
+      "requirement": "The application grammar shall admit only computations whose execution is pure under the declared observation model.",
+      "status": "partial",
+      "supportingEvidence": [
+        "scalar",
+        "adt",
+        "attacks",
+        "generator",
+        "dispatch",
+        "scheduling",
+        "number",
+        "progress"
+      ],
+      "observed": "Pure execution is checked for the admitted source fragment and retained mechanisms.",
+      "unresolved": [
+        "Production admission still accepts the two retained impurity attacks.",
+        "A unified application grammar and sealed driver with a general correspondence argument are not established."
+      ],
+      "remainingCorpusExamples": []
+    },
+    {
+      "id": "R02",
+      "requirement": "The checker shall apply the application grammar to program builders, ordinary helpers, captured code, and continuations alike.",
+      "status": "partial",
+      "supportingEvidence": [
+        "scalar",
+        "adt",
+        "specialization",
+        "dispatch",
+        "scheduling",
+        "number",
+        "migration",
+        "progress",
+        "typing",
+        "sourceFacts"
+      ],
+      "observed": "Owned helpers and branches are checked under the same restrictions; descriptions exclude arbitrary callables. The additional source analysis retains lexical captures and call/type metadata without certifying execution targets or storage invariants.",
+      "unresolved": [
+        "The migration interpreter extracts code identities and captured heap references for its fragment; general compilation of source closures to admitted pure implementations is absent.",
+        "The newly modelled callback sets are selected source mechanisms, not coverage of every corpus callback."
+      ],
+      "remainingCorpusExamples": []
+    },
+    {
+      "id": "R03",
+      "requirement": "The checker shall reject an implementation that widens the effects or resource authority fixed by its specification.",
+      "status": "partial",
+      "supportingEvidence": [
+        "core",
+        "protocol",
+        "fifo"
+      ],
+      "observed": "Independent permissions and one required protocol constrain chosen descriptions; relational insertion obligations address a distinct behavioural property.",
+      "unresolved": [
+        "General resource provenance, capability confinement and failure/concurrency protocols remain unproved.",
+        "Permission and FIFO insertion do not establish necessity of every requested effect."
+      ],
+      "remainingCorpusExamples": []
+    },
+    {
+      "id": "R04",
+      "requirement": "The representation shall preserve the correlation between an operation, its arguments, its response, and its continuation.",
+      "status": "partial",
+      "supportingEvidence": [
+        "operations",
+        "core",
+        "specialization",
+        "typing",
+        "sourceFacts"
+      ],
+      "observed": "The experiments expose and check specific operation, response and generic-domain correlations. Source metadata retains generic binder identities and distinguishes contextual void from the actual owned implementation's return type.",
+      "unresolved": [
+        "A general source-certified continuation registry and argument-indexed response family remain unimplemented.",
+        "The operation-family encoding still has recorded current-linter crashes; the specialized certificates are not a universal parametricity theorem."
+      ],
+      "remainingCorpusExamples": []
+    },
+    {
+      "id": "R05",
+      "requirement": "The representation shall express state shared through aliases, closures, callbacks, and suspended computations without replacing shared references with stale snapshots.",
+      "status": "partial",
+      "supportingEvidence": [
+        "ownership",
+        "generator",
+        "dispatch",
+        "scheduling",
+        "migration",
+        "progress",
+        "typing",
+        "sourceFacts"
+      ],
+      "observed": "Explicit owner state, suspended phases and selected task states avoid stale snapshots in the measured paths; the progress translation retains shared locations and resumes after reentry with the current world.",
+      "unresolved": [
+        "Arbitrary escaping aliases, fresh/generational locations and invariant storage schemas lack a common checked representation; the numeric heap-flow control passes full lint while violating its declared result type.",
+        "Replayable immutable states do not provide globally authoritative ownership."
+      ],
+      "remainingCorpusExamples": [
+        "collector-region-alias",
+        "escaped-health-cell",
+        "parallel-batch-publication"
+      ]
+    },
+    {
+      "id": "R06",
+      "requirement": "The interpretation shall retain state changes on exceptional paths unless an explicit transactional operation specifies rollback.",
+      "status": "partial",
+      "supportingEvidence": [
+        "ownership",
+        "generator",
+        "composition",
+        "scheduling",
+        "migration",
+        "progress"
+      ],
+      "observed": "Selected failure and cancellation paths retain state and completion reasons with measured cleanup precedence, including progress writes before clock or listener failure.",
+      "unresolved": [
+        "General imperative lowering and acquire/use/release with failing or suspending cleanup are incomplete.",
+        "Transaction/rollback semantics and interactions between mechanisms are not jointly established."
+      ],
+      "remainingCorpusExamples": [
+        "serial-transfer-finally",
+        "generator-control-exceptions"
+      ]
+    },
+    {
+      "id": "R07",
+      "requirement": "The interpretation shall distinguish inert construction, synchronous execution, scheduled work, suspension, and later resumption.",
+      "status": "partial",
+      "supportingEvidence": [
+        "generator",
+        "scheduling",
+        "progress"
+      ],
+      "observed": "Selected inert, synchronous, queued and suspended observations are compared with native execution; the subsequent progress experiment implements the earlier scheduler's selected internal arithmetic/reporting boundary.",
+      "unresolved": [
+        "A complete native job, await, adoption, host-callback and rejection-observation model remains open.",
+        "Downstream owned web and collection listener bodies, delivered FTP progress callbacks and a generally correlated Promise payload store remain unresolved; the single count register is a closed-pipeline lowering only."
+      ],
+      "remainingCorpusExamples": [
+        "detached-promise",
+        "entry-eager-initiation",
+        "sse-heartbeat-cleanup",
+        "web-request-startup"
+      ]
+    },
+    {
+      "id": "R08",
+      "requirement": "The representation shall support consumer-driven generators, nested delegation, early close, and suspended finalizers.",
+      "status": "partial",
+      "supportingEvidence": [
+        "generator",
+        "composition"
+      ],
+      "observed": "One queued generator and a composed child support demand, delegation, early close and suspended finalization in their declared observations.",
+      "unresolved": [
+        "Queued outer composition, arbitrary recursively nested children and general awaited resource finalizers remain unsupported.",
+        "Missing iterator methods, thenables and a common scheduler are outside the composition evidence."
+      ],
+      "remainingCorpusExamples": [
+        "generator-control-exceptions"
+      ]
+    },
+    {
+      "id": "R09",
+      "requirement": "The interpretation shall preserve synchronous callback reentrancy and the specified iteration behaviour of mutable collections.",
+      "status": "partial",
+      "supportingEvidence": [
+        "dispatch",
+        "migration",
+        "progress"
+      ],
+      "observed": "The retained dispatch scenarios exercise synchronous reentry and live collection iteration; progress scenarios additionally compare reentrant clock/listener updates and throws against current shared state.",
+      "unresolved": [
+        "Arbitrary listener bodies, thrown callbacks, asynchronous interleavings and SWR transport arbitration are not thereby established."
+      ],
+      "remainingCorpusExamples": []
+    },
+    {
+      "id": "R10",
+      "requirement": "The checker shall retain the existing small named stages, explicit domains, controlled captures, and complexity bound without granting effect-shaped exemptions.",
+      "status": "partial",
+      "supportingEvidence": [
+        "generator",
+        "lowering",
+        "dispatch",
+        "scheduling",
+        "attacks",
+        "number",
+        "progress",
+        "typing"
+      ],
+      "observed": "Some ordinary pure implementations pass full current lint as well as the research source gate; the gates remain distinct for every model.",
+      "unresolved": [
+        "Several research-admitted representations still fail production lint.",
+        "Existing effect-shaped exemptions and the complete application grammar have not been integrated with the new purity policy."
+      ],
+      "remainingCorpusExamples": []
+    },
+    {
+      "id": "R11",
+      "requirement": "When all effects of a finite computation are discharged by pure handlers, the normalizer shall produce ordinary pure code rather than retain a gratuitous effect wrapper.",
+      "status": "partial",
+      "supportingEvidence": [
+        "lowering",
+        "fifo",
+        "scheduling",
+        "progress"
+      ],
+      "observed": "One actual-source private-state equation removes discharged effects; progress skips a discarded pure snapshot on the unreported branch, while source relations and scheduling controls constrain further rewrites.",
+      "unresolved": [
+        "General handler elimination and extraction of canonical ordinary source remain unimplemented.",
+        "Convergence, completeness and minimum complexity under a declared cost/observation model are not proved."
+      ],
+      "remainingCorpusExamples": []
+    },
+    {
+      "id": "R12",
+      "requirement": "The checker shall distinguish a conservative admission failure from a proof that the rejected program is semantically impure.",
+      "status": "maintained-process",
+      "supportingEvidence": [
+        "adt",
+        "scalar",
+        "operations",
+        "fifo",
+        "number",
+        "migration",
+        "typing",
+        "sourceFacts"
+      ],
+      "observed": "Measured results distinguish unsupported/resource-limited analysis, ordinary rejection, crashes, concrete refutation and metadata-only obligations. Migration host diagnostics are not source throwing completions.",
+      "unresolved": [
+        "A conservative source rejection is not a theorem that the rejected program is semantically impure."
+      ],
+      "remainingCorpusExamples": []
+    },
+    {
+      "id": "R13",
+      "requirement": "The evidence shall run concrete TypeScript representations and adversarial examples through the relevant checker and retain the observed outcomes.",
+      "status": "maintained-process",
+      "supportingEvidence": [
+        "attacks",
+        "scalar",
+        "adt",
+        "core",
+        "operations",
+        "lowering",
+        "protocol",
+        "generator",
+        "specialization",
+        "ownership",
+        "composition",
+        "dispatch",
+        "scheduling",
+        "fifo",
+        "number",
+        "migration",
+        "progress",
+        "typing",
+        "sourceFacts",
+        "corpus",
+        "inventory"
+      ],
+      "observed": "Concrete sources and compiler/linter/runtime or proof-obligation evidence are retained for the scoped experiments.",
+      "unresolved": [
+        "Evidence integrity and finite comparisons do not establish semantic coverage of all inventoried functions."
+      ],
+      "remainingCorpusExamples": []
+    },
+    {
+      "id": "R14",
+      "requirement": "A proof used as implementation evidence shall identify the actual checked representation, translation, primitive semantics, and implementation correspondence that it covers.",
+      "status": "partial",
+      "supportingEvidence": [
+        "scalar",
+        "adt",
+        "specialization",
+        "fifo",
+        "generator",
+        "dispatch",
+        "scheduling",
+        "number",
+        "migration",
+        "progress",
+        "typing",
+        "sourceFacts"
+      ],
+      "observed": "The credited evidence identifies actual TypeScript sources, extraction, schemas, compiler outputs and declared observations.",
+      "unresolved": [
+        "No general compiler/checker correctness theorem connects every admitted source program to the model; the new source joins do not establish transition preservation or generation readiness.",
+        "TypeScript 5.9.3 API analysis versus the pinned tsgo 7 compiler remains an explicit trust premise."
+      ],
+      "remainingCorpusExamples": []
+    },
+    {
+      "id": "R15",
+      "requirement": "The design shall identify unsupported source mechanisms and unresolved semantic obligations explicitly rather than silently shrinking the objective to the executable prototype.",
+      "status": "maintained-process",
+      "supportingEvidence": [
+        "inventory",
+        "operations",
+        "ownership",
+        "composition",
+        "dispatch",
+        "scheduling",
+        "fifo",
+        "number",
+        "migration",
+        "progress",
+        "typing",
+        "sourceFacts"
+      ],
+      "observed": "Unsupported scope is recorded by requirement and by case, with corpus syntax inventory kept separate from semantic validation.",
+      "unresolved": [
+        "The ledger documents incomplete work; it is not additional semantic evidence or a reduced definition of the objective."
+      ],
+      "remainingCorpusExamples": []
+    }
+  ],
+  "completion": {
+    "status": "not-established",
+    "criterion": "The full objective remains intact. Every broad semantic requirement needs implementation-linked evidence at its stated scope.",
+    "exclusions": [
+      "No completion percentage is computed from case counts.",
+      "No corpus function is marked translated or pure merely because it is inventoried.",
+      "Hash consistency does not prove the semantic assessments.",
+      "Process-scoped distinctions do not compensate for missing semantic mechanisms."
+    ]
+  }
+}
