@@ -15,6 +15,13 @@ let read_back (c:sentence) : bool =
   | Deferred _ -> Readback.recover t = None
   | _ -> Readback.recover t = Some c
 
+let elaborate_readback (c:sentence) : Lemma (read_back c) = ()
+
+let readback_elaborate (t:obligation)
+  : Lemma (match Readback.recover t with
+           | None -> True
+           | Some c -> Elaborate.interpret c == t) = ()
+
 let check_source () : Lemma True =
   assert_norm (for_all read_back TaggedSource.clauses)
 

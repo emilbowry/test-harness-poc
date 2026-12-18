@@ -4,15 +4,20 @@ open FStar.List.Tot
 type definition = {
   role:string;
   phrase:string;
+  bound:option Domain.limit;
   needs:list string;
   binds:list string;
   uses:list (string & string);
   owners:list string
 }
 
+let define_bounded (id role phrase:string) (bound:option Domain.limit) (needs binds:list string)
+  (uses:list (string & string)) (owners:list string) =
+  id, {role; phrase; bound; needs; binds; uses; owners}
+
 let define (id role phrase:string) (needs binds:list string)
   (uses:list (string & string)) (owners:list string) =
-  id, {role; phrase; needs; binds; uses; owners}
+  define_bounded id role phrase None needs binds uses owners
 
 let shared = [
   define "form" "object" "submission form"
@@ -31,8 +36,8 @@ let shared = [
     [] ["export"] [] [];
   define "decision" "action" "determine whether the edited draft is eligible for submission"
     ["edit"] ["decision"] [] ["form"];
-  define "gate" "action" "classify this draft as eligible exactly when the trimmed spelling of this edit contains one to five Unicode scalar values"
-    ["edit"; "decision"] [] [("clean","strip")] ["form"];
+  define_bounded "gate" "action" "classify this draft as eligible exactly when the trimmed spelling of this edit contains one to five Unicode scalar values"
+    (Some 5) ["edit"; "decision"] [] [("clean","strip")] ["form"];
   define "strip" "action" "remove only the leading and trailing U+0020 spaces from the supplied text"
     ["argument"] [] [] ["form"; "sanitiser"];
   define "no-extra" "action" "issue no additional request in response to that attempt"

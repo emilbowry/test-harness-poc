@@ -49,15 +49,23 @@ let report dest (r:receipt) =
   print ("Receipt " ^ dest ^ " " ^ encode summary);
   r.status
 
+let code_of (v:Judge.verdict) : nat & string =
+  match v with
+  | Judge.Pass -> 0, ""
+  | Judge.Fail -> 10, "observations contradict the trial"
+  | Judge.Unresolved | Judge.Outside -> 12, "observations leave the trial unresolved"
+
 let judge spec route capture =
   let calls,samples = Evidence.decode capture in
-  let checks = [LiveJudge.check_calls spec calls,L.length calls;
-                LiveJudge.check_trace spec samples,L.length samples;
-                LiveJudge.controls spec calls samples,6] in
+  let checks = [LiveJudge.judge_calls spec calls, L.length calls;
+                LiveJudge.judge_scheduled spec samples, L.length samples;
+                (if LiveJudge.controls spec calls samples then Judge.Pass else Judge.Fail), 6] in
   let count = L.fold_left (fun n (s:LiveJudge.sample) -> n + L.length s.posts) 0 samples in
   print (route ^ " received " ^ show count ^ " requests");
-  M.map2 (fun sel (p:bool & nat) -> let ok,n = p in Verdict.observe sel (if ok then 0 else 10)
-    (if ok then "checked " ^ show n ^ " cases" else "observations contradict the trial"))
+  M.map2 (fun sel (p:Judge.verdict & nat) ->
+    let v,n = p in
+    let code,msg = code_of v in
+    Verdict.observe sel code (if code = 0 then "checked " ^ show n ^ " cases" else msg))
     (selections route) checks
 
 let run_all live dir =

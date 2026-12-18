@@ -23,9 +23,10 @@ let tagged_checks () =
   write (path proof_dir "TaggedSource.fst") (R.data "TaggedSource" base);
   write (path proof_dir "TrialSource.fst") (R.data "TrialSource" trial);
   verify (foundations @ ["engine/domain/Tagged";path proof_dir "TaggedSource";path proof_dir "TrialSource";
-    "engine/judge/Judge";"engine/requirement-to-type/Elaborate";"engine/type-to-requirement/Readback";
-    "engine/variables/Submission";"engine/variables/Variables";"engine/test-generation/Contrast";
-    "engine/native/LivePlan";"checks/TaggedChecks"])
+    "engine/judge/Judge";"engine/judge/Comparison";"engine/requirement-to-type/Elaborate";
+    "engine/type-to-requirement/Readback";"engine/variables/Submission";"engine/variables/Variables";
+    "engine/test-generation/Contrast";"engine/native/LivePlan";"engine/native/LiveJudge";
+    "checks/TaggedChecks";"checks/Mutations"])
 
 let xml_checks file =
   let data = if file=X.example then Regression.xml () else X.data (X.resolve file) in

@@ -41,9 +41,9 @@
         };
         modules = [
           "Model" "Text" "TreeCheck" "Verdict" "Coverage" "Proofs" "OperatingSystem" "Runtime"
-          "Generate" "Domain" "Tagged" "Judge" "Elaborate" "Readback" "Submission" "Variables"
+          "Generate" "Domain" "Tagged" "Judge" "Comparison" "Elaborate" "Readback" "Submission" "Variables"
           "Contrast" "Interpret" "Recover" "Plan" "LivePlan" "LiveJudge" "Host" "Vocabulary"
-          "Ears" "TaggedReader" "XmlReader" "Regression" "Evidence" "Fixture" "Devices"
+          "Ears" "TaggedReader" "XmlReader" "Evidence" "Regression" "Fixture" "Devices"
           "Interactions" "Capture" "Receipts" "Pocket"
         ];
         pocket = pkgs.runCommandCC "pocket" {

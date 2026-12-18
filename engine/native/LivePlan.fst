@@ -19,10 +19,15 @@ let examples : list text = [
   abcde@[0x301]; [a;b;99;100;0xe9]
 ]
 
+// A standalone sanitiser is an optional Where clause. Direct inputs remain
+// derivable whenever either the form's length gate or the standalone export exists.
 let inputs (spec:list obligation) : list text =
-  match gate spec, named ObserveTrim spec with
-  | Some n, Some _ -> Variables.stimuli n @ examples
-  | _ -> []
+  match gate spec with
+  | Some n -> Variables.stimuli n @ examples
+  | None ->
+    match named ObserveTrim spec with
+    | Some _ -> Variables.stimuli 5 @ examples
+    | None -> []
 
 type answer = | Ok | Unavailable | Reject | Broken | WrongShape
 type step =
@@ -32,12 +37,15 @@ let open_form (s:text) = [Launch; Append s; Send]
 let recover_and_retry (s:text) =
   open_form s @ [Look; Again; Release Unavailable; Retry; Release Ok; Look]
 
+let overlong (n:limit) : text =
+  if n <= 5 then abcde @ [102] else Variables.copies (n + 1) a
+
 // This is a finite schedule selection. The oracle below independently derives
 // availability from the input prefix, including for blocked activations.
 let schedule (spec:list obligation) : list step =
-  match pairs spec [[a]; [b]], named PendingCue spec, named NoAddedRequest spec with
-  | (x,y) :: _, Some _, Some _ ->
-    [Launch; Append blanks; Again; Append (abcde@[102]); Again] @
+  match gate spec, pairs spec [[a]; [b]], named PendingCue spec, named NoAddedRequest spec with
+  | Some n, (x,y) :: _, Some _, Some _ ->
+    [Launch; Append blanks; Again; Append (overlong n); Again] @
     recover_and_retry x @ recover_and_retry y @
     open_form (padded (padded hi)) @ [Append [b]; Release Ok; Send; Release Reject] @
     open_form [a] @ [Release Broken; Send; Release WrongShape; Append [b]; Send; Release Ok] @
@@ -69,4 +77,4 @@ let bound (spec:list obligation) (pair:string & string) =
   | None -> false
 
 let ready (spec:list obligation) =
-  for_all (bound spec) profile && inputs spec <> [] && schedule spec <> []
+  for_all (bound spec) profile && Some? (gate spec) && schedule spec <> []

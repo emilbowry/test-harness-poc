@@ -27,6 +27,54 @@ let rec insert (item:node) (xs:list node) : Tot (list (list node)) (decreases xs
 let rec permutations (xs:list node) : Tot (list (list node)) =
   match xs with | [] -> [[]] | h::t -> L.concatMap (insert h) (permutations t)
 
+let replace_nth (#a:Type0) (target:nat) (f:a -> ML a) (xs:list a) : ML (list a) =
+  let rec go (i:nat) (ys:list a) : ML (list a) =
+    match ys with
+    | [] -> failwith "Index out of range"
+    | h::t -> if i = target then f h :: t else h :: go (i + 1) t in
+  go 1 xs
+
+let replay_mutations (trial_clauses:list sentence) : ML unit =
+  let trial_raw = read R.trial_path in
+  let base_defs = Vocabulary.names true in
+  let clear_defs =
+    Vocabulary.define "clear-completed" "action" "clear any completed submission status"
+      ["edit"] [] [] ["form"] :: base_defs in
+  let six_defs =
+    Vocabulary.define_bounded "gate" "action"
+      "classify this draft as eligible exactly when the trimmed spelling of this edit contains one to six Unicode scalar values"
+      (Some 6) ["edit"; "decision"] [] [("clean","strip")] ["form"] ::
+    L.filter (fun (k,_) -> k <> "gate") base_defs in
+  let clear_clause =
+    "<requirement id=\"clear-status\" variable_1=\"form\" variable_2=\"clear-completed\">\n\n" ^
+    "- **1.3.** The submission form shall clear any completed submission status.\n\n" ^
+    "</requirement>\n</requirement>\n<requirement id=\"pending\"" in
+  let clear_doc = change trial_raw "</requirement>\n<requirement id=\"pending\"" clear_clause in
+  let six_doc = change trial_raw "one to five Unicode" "one to six Unicode" in
+  let spec_base = Elaborate.compile trial_clauses in
+  let spec_clear = Elaborate.compile (R.resolve_with clear_defs clear_doc) in
+  let spec_six = Elaborate.compile (R.resolve_with six_defs six_doc) in
+  demand (Contrast.gate spec_six = Some 6) "Updated bound failed to elaborate";
+  let routes = ["react"; "keyboard"; "android"; "swift"] in
+  let keep_error (o:LiveJudge.sample) : ML LiveJudge.sample = { o with status = LiveJudge.Failed } in
+  let keep_retry (o:LiveJudge.sample) : ML LiveJudge.sample = { o with retry = true } in
+  M.iter (fun route ->
+    let _, samples = Evidence.decode (parse (read (path "evidence" (route ^ ".json")))) in
+    let retained = replace_nth 37 keep_error samples in
+    demand (LiveJudge.judge_scheduled spec_base samples = Judge.Pass &&
+            LiveJudge.judge_scheduled spec_clear samples = Judge.Pass)
+      ("Clean capture failed on " ^ route);
+    demand (LiveJudge.judge_scheduled spec_base retained = Judge.Pass &&
+            LiveJudge.judge_scheduled spec_clear retained = Judge.Fail)
+      ("Row-37 retained error mismatch on " ^ route);
+    if route = "react" then (
+      let stale = replace_nth 37 keep_retry samples in
+      demand (LiveJudge.judge_scheduled spec_base stale = Judge.Fail &&
+              LiveJudge.judge_scheduled spec_clear stale = Judge.Fail)
+        "Stale Retry at row 37 was not rejected")
+    else ()) routes;
+  print "Checked Markdown requirement mutations and Row-37 replay matrix across all four routes."
+
 let markdown () =
   let small = read R.short_path in
   let base = R.resolve false small in
@@ -78,6 +126,7 @@ let markdown () =
   bad (replace "**5.** The" "**6.** The" (replace "**4.** Where" "**5.** Where"
       (replace "**3.** If" "**4.** If" (replace "**2.1.**" "**3.**" orphan))));
   print "Checked 240 sibling permutations, two vocabularies and 13 negative cases.";
+  replay_mutations trial;
   base,trial
 
 let xml () =

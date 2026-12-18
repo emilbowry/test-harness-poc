@@ -10,7 +10,7 @@ type site = {
   links : list (string & string)
 }
 
-type sentence = { site : site; verb : string }
+type sentence = { site : site; verb : string; bound : option Domain.limit }
 
 // Distinguish a definition from its application to an observed value.
 type relation =
@@ -24,6 +24,8 @@ type relation =
   | RetainSubmitted
   | CountDeliveries
   | ExactPayload
+  | ClearCompleted
+  | PreserveEdit
   | Deferred : string -> relation
 
 type obligation = { context : site; law : relation }

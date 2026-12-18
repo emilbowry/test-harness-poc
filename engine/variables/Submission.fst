@@ -19,9 +19,9 @@ let evidence (r:relation) : Type0 =
   match r with
   | RequireDecision | CountClean _ -> option decision
   | ObserveTrim -> option text
-  | PendingCue -> bool
+  | PendingCue | ClearCompleted -> bool
   | NoAddedRequest -> nat
-  | RetainSubmitted -> text
+  | RetainSubmitted | PreserveEdit -> text
   | CountDeliveries -> bool & nat
   | ExactPayload -> field
   | ScalarSequence | DefineClean | Deferred _ -> unit
@@ -41,9 +41,9 @@ let accept (e:revision) (r:relation) : (evidence r -> Tot Judge.verdict) =
     | None -> Judge.Fail
     | Some d -> decide (same_edit e d && d.eligible = valid n e.spelling))
   | ObserveTrim -> (fun actual -> decide (actual = Some (spelling_of e)))
-  | PendingCue -> decide
+  | PendingCue | ClearCompleted -> decide
   | NoAddedRequest -> (fun actual -> decide (actual = 0))
-  | RetainSubmitted -> (fun actual -> decide (actual = e.spelling))
+  | RetainSubmitted | PreserveEdit -> (fun actual -> decide (actual = e.spelling))
   | CountDeliveries -> (fun (admitted,count) -> decide (count = (if admitted then 1 else 0)))
   | ExactPayload -> (fun actual ->
     match actual with
