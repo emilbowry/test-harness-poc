@@ -42,3 +42,22 @@ $$S \equiv T_1 \land T_2 \land \dots \land T_n$$
 
 A fact $T$ sits **above** the lower bound if it can be factored as $T \equiv A \land B$ where $A$ and $B$ can **hold, fail, or change independently**. It hits the **atomic floor** when no further conjunctive split produces independently varying observable pieces.
 
+
+***
+
+I think this is particularly useful, especially due to me thinking, that requirements and variables might ultimately be instances of the same underlying mathematical construction, with the grammar providing a small set of operations for composing them. A trait provides a nice catch all term, i found "variable" missleading for something at the type level.
+Consider the distinction between these two things:
+```
+Requirement
+    id
+    modifier
+    variable references
+    children
+
+Variable
+    id
+    type
+    invariant
+    dependencies
+```
+Fairly sure they're equivalent
