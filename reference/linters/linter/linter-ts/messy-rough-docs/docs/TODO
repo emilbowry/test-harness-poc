@@ -1,0 +1,97 @@
+# 1. Bootstrapping 2.0
+1. [] **Creating references**
+    1. [] The linter will currently compute across all ts and tsx files. Meaning it is hard to see the wood from the trees. In order to re-implement a compliant linter we shall:
+        1. [] Create a folder called references
+        2. [] Move the lints folder in, adding a .md suffix to the files to ensure they are not caught
+        3. [] Same process with engine
+    - Why this is safe: the *enforcing* linter is the pinned flake build, not the working tree. The hook runs `direnv exec . linter-ts` (frozen on main), so `src/` can be gutted and the new files are still linted against the current rule set. Enforcement survives the rebuild — that is the whole reason this bootstrap works. New behaviour goes live only when the pin is bumped.
+2. [] **Linter migration**
+    1. [] **lint directory migration**
+        1. [] Pick a couple of characteristic forms of the lints.
+        2. [] One at a time attempt to produce compliant code, noting any short comings in `linter-ts/local-post-mortems`
+        3. [] Once happy with the processes migrate all lints.
+        - A hook fires on each write, edit, multiedit or update that blocks all non-compliant writes. The lint is scoped to a file and doesnt compute cross codebase lints. After each stage or collection of files please run the linter from linter-ts root to correct any cross file errors.
+        - Dependency direction is engine -> lints: rules are leaves (they import only `lints/core/*` and their own `*.interfaces.ts`); the engine imports the rules. So `lints/core/` migrates first within this stage, and this stage validates compliance only — a migrated lint cannot be executed until the engine core is rebuilt (stage 2.2). Behavioural validation belongs to that next stage.
+    2. **engine directory migration**
+        1. [] Conduct a similar process for engine.
+        2. [] Core code is **referentially transparent**: a function's result is determined by its arguments alone.
+            1. [] Allowed: non-mutating array/tuple transforms (`map`, `filter`, `flatMap`, `slice`, spread) — these are not mutations — and in-place `push` into a private array created in-scope and never aliased out.
+            2. [] Banned: `Set`, `Map`, and any aggregate that hides structure from the form laws.
+            3. [] **No function we author is impure.** "It must be effectful" is not an exit: by the monadic/Kleisli translation an effectful `A -> B` is always expressible as a pure `A -> T B` (Moggi 1991; Plotkin-Power 2003; Filinski 1994). An impure reference function is therefore *reimplemented* as pure — at most its effect surfaces in the signature — never relocated into an "impure shell." The only thing left un-rewritten is the host runtime / third-party operation itself, which we do not author and do not catalogue.
+
+> [NOTE: `relPath`'s `process.cwd()` read (`canonicalise.ts:38`, `graph.ts:13`, made to work by `chdir` in `cli.ts:47`) is an authored impurity under the RT rule — the rebuild must thread the root in as an argument (`relPath(root, file)`), not read ambient cwd. It is the first concrete pure-rewrite the migration forces, and a good canary that the discipline is real.]
+
+> [NOTE: mutation law is STRICTER than 2.2.2.2.1 — flagged contradiction. Per `local-post-mortems/2026-06-16-compliant-engine-design.md`, the org linter flags `push`/`pop`/`shift`/`unshift`/`splice`/`sort`/`reverse`/`fill`/`delete` as F-E. The ONLY in-place mutation it permits is the cell form: `cell[0] = value` where `const c: [T] = [init]` is a one-tuple. So multi-element arrays must be built immutably (map/filter/spread/cons-recursion) — the "in-place `push` into a private array … allowed" clause in 2.2.2.2.1 is NOT compliant and should be tightened to "cell form only". Corroborates the Set/Map ban: `Record`/`Readonly`/`Map` are banned vocab (F-T) → use an `Array` of literal-union pairs (the pair KEY must itself be a literal union or its keys are wide-constant E1).]
+
+<!-- 
+> [NOTE: verification — whole-project `direnv exec . lint` is the only source of truth. Scoped `lint <file>` (which is exactly what the per-file write hook runs) UNDER-REPORTS: cross-file graph rules are limited to the scope, and per the prior post-mortem some checker-dependent rules (cell-form E6, parametric-flow, mutation-form) misfire scoped — a scoped run can call a file clean that whole-project lint flags. So the write hook is necessary but not sufficient; reconcile each stage with a full `lint`. Always run via `direnv exec .` — bare PATH tools go stale after a pin-rev change and report a false `0 findings`.]
+
+This is wrong, it doesnt fucking misfire
+ -->
+
+> [NOTE: migration mechanics (per `local-post-mortems/2026-06-16-hermetic-env-and-hooks.md`; re-verify on this branch). The PreToolUse hooks block `git mv` — use plain `mv`, git detects the rename on `add`. Reads/writes outside `linter-ts/` are sealed, so post-mortems and new files must live in-repo, and a path containing `../../` can trip the seal. The Bash cwd persists across calls, so a stale relative path can silently no-op a `mv`/`rm` — use absolute paths for the references move. `tsconfig.json`/`tsconfig.build.json` are re-rendered every command run → keep lint verification single-flight (or give each agent its own worktree).]
+
+> [NOTE: a compliant engine is already proven achievable — see `local-post-mortems/2026-06-16-compliant-engine-design.md` before stage 2.2.2 for the hard-won idioms: thread `<TPath extends string>` through every stage, floor the codomain to avoid T8, never return bare `string` from an alias/binding, build cyclic structures via named cons-recursion (NOT `.map(curriedCall)`, which is P4), multi-field construction via setter-fold, arrow complexity ≤ 2, ts-morph (typed) not typescript-estree (forces `unknown`). That doc's status framing (`engine-ref`, "Phase 1/2 done") is from the prior branch and is superseded by the `references` plan above.]
+
+> [NOTE: valid mapped-pi (Π-type) forms — a mapped type is a dependent product Π(k : T). V(k), accepted when: (1) the key domain is a **named literal-union alias** (`type TKeys = "a" | "b"; { [k in TKeys]: … }`) — not an inline union or `keyof X` (else T7); (2) it has a value and no `-?` strip modifier; (3) **V(k) is mandatory** — the value must reference the key: `{ [k in TKeys]: V<k> }`, where the value mentions `k` (a tuple `[k]`, a template-literal family `` `id_${k}` ``, a conditional on `k`, …). A value constant in `k` is the degenerate `Record<T, V>` dictionary and is F-T. **R(k) is optional** — the key remap `{ [k in TKeys as R<k>]: V<k> }` is permitted but not required, and a remap does not rescue a constant value. This is the record dual of `parametric-flow`: V(k) relevance ↔ the parameter flowing domain→codomain (see `MERGE-SPLIT-THEORY.md` §2/§8).]
+
+> [NOTE: valid mapped-pi (Π-type) forms — a mapped type is a dependent product Π(k : T). V(k), accepted when: (1) the key domain is a **named literal-union alias** (`type TKeys = "a" | "b"; { [k in TKeys]: … }`) — not an inline union or `keyof X` (else T7); (2) it has a value and no `-?` strip modifier; (3) **V(k) is mandatory** — the value must reference the key: `{ [k in TKeys]: V<k> }`, where the value mentions `k` (a tuple `[k]`, a template-literal family `` `id_${k}` ``, a conditional on `k`, …). A value constant in `k` is the degenerate `Record<T, V>` dictionary and is F-T. **R(k) is optional** — the key remap `{ [k in TKeys as R<k>]: V<k> }` is permitted but not required, and a remap does not rescue a constant value. This is the record dual of `parametric-flow`: V(k) relevance ↔ the parameter flowing domain→codomain (see `MERGE-SPLIT-THEORY.md` §2/§8).]
+
+# Lints To (Re)implement
+
+- **max-indentation:** — potentially RESTORE; an earlier iteration had this lint. The maximum indentation level **in all code** is **3** — equivalently, there shall never be an indentation of more than **12 spaces**, full stop. There are no exceptions. The depth is counted absolutely from the start of the file; JSX does **not** reset it.
+    > [NOTE:] Surfaced 2026-06-16: a 4-level nested-array arm structure (`types-in-type-files.ts` and the other multi-arm rules) passed `lint` uncaught. The pinned linter has no max-depth rule today — `references/engine/style.ts.md` only sets `@stylistic/indent` (width 4), not depth. Existing multi-arm rules exceed 12 spaces and must be flattened (separate arm consts + `.concat`, not nested-array `.flat()`) when this lint lands.
+- **optional-chaining:**  Banning optional chaining (`something?.someFn()`). This arbitrarily loosened the bound of expresssability
+---
+# Bugs in oracle/pinned linter (anonymous functions and closures)
+Not all closures are flagged.
+I notice some functions could get passed like:
+```ts
+const stylePairs: Array<TMsgPair<string>> = results
+    .flatMap((...r: TLintResultArg): Array<TMsgPair<string>> => {
+        const at: ReturnType<typeof relative> = relative(root, r[0].filePath);
+        return foldMessages(r[0].messages, at)[0];
+    });
+```
+A robust catch here is just to flat out ban anonymous functions. Instead of modifying the oracle, since even when removing anonymous functions the old oracle would pass anyway (it is a subset of the passing programs) we will modify it in `bootstrap-v2`
+---
+# Final Lint
+## Intention
+In a perfect world, I would like for all $\Pi\textrm{-types}$ to be have a unique type signature. That is, every function type has a single, unique inhabitant - in principle we can enforce this by *parameterisation* to unify the type definitions of function families that are *natural-transformations* (See [my initial ponderings](./docs/MERGE-SPLIT-THEORY.md)). The issue I identified was I thought this necessiated increased cyclomatic complexity of function definitions, however with appropriate parameterisation this is not actually true. Unique function type definitions provide several benefits:
+1. **Codebase Comprehension:** Code can evolve, and comments can stay fixed - leading to confusion in the codebase. Further, nothing prevents a comment to from being completely inaccurate. I prefer this distinction, the codebase should be effectively fully documented by the `*.types.ts` and `*.interfaces.ts` files. Comments should be used only for semantic thoughts, not implementation details. (A good idea would be to add a comment lint enforcing that comments should all have a CODETAG, similar to our markdown-grammar callout constraint).
+2. **Prevented Repeated Implementation:** Our lints so far prevent type reuse, and anonymous functions, this heavily decreases reimplementation. Churn is the most common failure mode for agentic coding this prevents on axis. If we enforce unique type inhabitants of functions, we completely span the space for repeated implementation.
+3. **Complexity Artefacts:** The reason why we chose the limit of complexity (2) is because assigning arbitrarily higher values causes poor decomposition by agents. For a complexity of 5, agents will decompose functions to exactly 5 for no principled reason - just to pass the lint. However a similar problem still occur - agents use logical operators (usually intersections) to decompose into a binary set of compositions. This is bad because the binary set of compositions do not have a defined order (unions commute), so we can still create multiple distinct programs that do the same thing. Forcing a stricter boundary between infinite $\Pi\textrm{-types}$ (functions families), and finite $\Pi\textrm{-types}$ (dictionary dispatch) would mitigate most of these issues.
+
+    Consider the `TIsNodeStep` (`type TIsNodeStep = (...args: TNodeArg<INode>) => boolean`) functions, for this example we will look at `linter-ts/src/lints/rules/term-anf/term-anf.ts`. The terminal atomic functions, e.g.:
+
+    ```ts
+    const isBarBar: TIsNodeStep = (...args) =>
+        args[0].getKindName() === "BarBarToken";
+    ```
+
+    Can actually all be parametised over the literal strings they asses (in this case `"BarBarToken"`). This opens the door for us to identify the unique type for each function (for isBarBar it would look something like `const isBarBar:TIsNodeStep<"BarBarToken">`). The issue now moves to how to annonote the composite  `TIsNodeStep` functions. This can be done in two distinct ways (corresponding to finite and infinite $\Pi\textrm{-types}$).
+
+    1. **Union form:** `TIsNodeStep<"BarBarToken”|...>`. Tentatively this may require type predicate definitions (convenient since the functions in this case are all boolean evaluations anyway so this is trivial with the allowable `is` keyword - which can be used in type-aliases). This would also solve the unique program form since each composite definition is now also unique.
+    2. **Mapped form:** `{[k in T]:TIsNodeStep<k>}` 
+
+    The final problem comes into differentiating where we use finite and infinite $\Pi\textrm{-types}$. Instead of a top down approach (I haven't yet quantified whether this is possible, yet alone how). Initially we will use a bottom up approach since typescript provides some useful constraints - primarily to do with where we can assume the *axiom of choice* (**AoC**). We cannot trivially (we can with function overloaded types) **chose** an arbitrary element of a union or an arbitrary key of some mapped type. However tuples and arrays, by being ordered, do provide us a principled way to pick items with no context of the contained terms. Further by now relaxing our containement assumptions (previously we restrict conditional types to not assume LEM by rejecting any *falsy* evaluations, or being evaluated with respect to the union or intersection operators), if we allow spanning conditional evaluations on tuple and array parameters we can provide a loose bound on when we need a finite $\Pi\textrm{-type}$ - where the corresponding mapped value neccistates a complete (can define the false branch) conditional type. The cases where this can occur include: 
+        - **Using nested array type definitions:** e.g. to infer information refine numeric type information or evaluating boolean returns of generic functions to collapse to a define true or false type.
+    
+    > [NOTE: ]I conjecture that all function signatures that need a complete conditional type are necessarily finite $\Pi\textrm{-types}$.
+
+    Fortunately this only requires 1 additional lint - and 1 modification.
+        1. **Additional Lint:** Enforce uniqueness of function type aliases.
+        2. **Modified Lint:** Relax the conditional type restraint over (generic) tuple and and array type parameters.
+
+
+    Finally, accepting that our mapped types then must be of form `{[k in T (? as R<k>)]:V<k>}` where T is defined wrt to a tuple/array. It allows us to practically compute evaluations over the whole family. Since by our defined literals, the tuple/array term is effectively free. We can then use it to iterate over the array (these will be the types `k in T`). As such we dont need to chain them explictly together at the function definition term. We just map/reduce over the array of keys.
+    
+## Why this is tractable
+We have restricted the bound of possible programs significantly - I doubt this is fully currently decideable in the current state but it is nearly there. I imagine the edge cases often will not come up and I will refine it when they do. We are at a feasible state to implement the uniqueness lint.
+
+---
+<out-of-scope>
+1. Move the current Post Tool Use: Write|Edit|MultiEdit are non-blocking, the post write lint gets executed after the file gets created. Realistically to efficiently inject into the agentic loop this needs to somehow be moved to a Pre Tool Use hook. Potentially, temporarily creating/updating the file. Run linter, if err block the actual write (else allow)
+2. Hook to ensure that if a *.<$class>.ts file exists and a *.ts or *.tsx file is being created it is blocked unless it is located in an equivalent name */ directory
+3. Potential new/plug in linter for React/tsx files. Bans *.css and *.**.css files, forces all constants of type CSSProperties/CSS.Properties (from csstypes), and any function/currying form that returns these are in CSSProperties
+</out-of-scope>

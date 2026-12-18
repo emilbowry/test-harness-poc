@@ -1,0 +1,26 @@
+{
+  "downloadLocation": "./downloads",
+  "devices": [
+    {
+      "title": "Production SFTP device",
+      "connection": {
+        "protocol": "sftp",
+        "ip": "192.0.2.10",
+        "port": 22,
+        "user": "replace-me",
+        "password": "replace-me",
+        "secure": true
+      },
+      "paths": [
+        {
+          "path": "/var/log/device",
+          "kind": "directory"
+        },
+        {
+          "path": "/etc/device/version.txt",
+          "kind": "file"
+        }
+      ]
+    }
+  ]
+}

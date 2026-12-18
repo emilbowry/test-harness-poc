@@ -1,0 +1,5 @@
+amends "modulepath:/CONFIG.types.pkl"
+
+name = "linter-ts"
+version = "1.0.0"
+`project-type` = "node"

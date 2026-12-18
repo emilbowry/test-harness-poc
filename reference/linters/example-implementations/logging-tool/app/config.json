@@ -1,0 +1,45 @@
+{
+  "downloadLocation": "./test-data/output",
+  "devices": [
+    {
+      "title": "Loopback SFTP device",
+      "connection": {
+        "protocol": "sftp",
+        "ip": "127.0.0.1",
+        "port": 2222,
+        "credentialId": "loopback-collector",
+        "secure": true
+      },
+      "paths": [
+        {
+          "path": "/source-one",
+          "kind": "directory"
+        },
+        {
+          "path": "/source-two/archive",
+          "kind": "directory"
+        }
+      ]
+    },
+    {
+      "title": "Loopback FTP device",
+      "connection": {
+        "protocol": "ftp",
+        "ip": "127.0.0.1",
+        "port": 2121,
+        "credentialId": "loopback-collector",
+        "secure": false
+      },
+      "paths": [
+        {
+          "path": "/source-one",
+          "kind": "directory"
+        },
+        {
+          "path": "/source-two/archive",
+          "kind": "directory"
+        }
+      ]
+    }
+  ]
+}
