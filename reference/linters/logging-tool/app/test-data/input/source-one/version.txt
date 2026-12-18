@@ -1,2 +1,0 @@
-alpha-firmware=7.4.1
-schema=3
