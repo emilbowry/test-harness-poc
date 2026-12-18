@@ -1,0 +1,24 @@
+import "../../../CONFIG.pkl" as platform
+import "../../../targets/testing-javascript.pkl" as testing
+
+targets {
+  node = (testing.relational) {
+    expectedFail {
+      revision = platform.baseline
+      reason = "Earlier draft promoted then excluded from the next packet. See ../COMMENTARY.md"
+      count = 1
+      digest = "5fa86a3e368d7fd8412c77f143398ab6ddeb34822b0df619543915015df20d90"
+    }
+    adapter = "Bindings.mjs"
+    bindings {
+      decisionAtCommit { file = "Bindings.mjs"; export = "decisionAtCommit" }
+      outbound { file = "Bindings.mjs"; export = "outbound" }
+      retry { file = "Bindings.mjs"; export = "retry" }
+      packet { file = "Bindings.mjs"; export = "packet" }
+    }
+    mutations = new Listing {
+      new { file = "libraries/data-model/applied/local-data/src/relational/emission.ts"; export = "emissionFrom"; includeHelpers = true; operations = new Listing { "outbound"; "packet"; "decisionAtCommit" } }
+      new { file = "libraries/data-model/applied/local-data/src/relational/outbound.ts"; export = "outboundFrom"; includeHelpers = true; operations = new Listing { "outbound"; "packet"; "decisionAtCommit"; "retry" } }
+    }
+  }
+}

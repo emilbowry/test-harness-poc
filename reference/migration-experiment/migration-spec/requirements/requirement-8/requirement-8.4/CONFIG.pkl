@@ -1,0 +1,25 @@
+amends "../CONFIG.pkl"
+id = "8.4"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Libraries"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/reportdata/phaseSheet.mts"
+        operations {
+          ["identify"] { source = "libraries/data-model/core/configuration/src/index.ts"; export = "configurationIdentity" }
+          ["workflow"] { source = "libraries/data-model/core/ontology/src/index.ts"; export = "deriveWorkflowId" }
+          ["dataset"] { source = "libraries/data-model/applied/reporting/src/dataset.ts"; export = "reportDataset" }
+          ["model"] { source = "libraries/data-model/applied/reporting/src/archive.ts"; export = "archiveModel" }
+          ["tables"] { source = "libraries/data-model/applied/reporting/src/archive.ts"; export = "archiveWorkbookTables" }
+          ["workbook"] { source = "libraries/data-model/applied/reporting/src/workbook.ts"; export = "reportWorkbook" }
+        }
+      }
+    }
+  }
+}

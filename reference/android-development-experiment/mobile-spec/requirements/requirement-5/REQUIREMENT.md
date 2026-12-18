@@ -1,0 +1,138 @@
+# Contributions and photo evidence
+
+<requirements>
+- 5. The mobile client shall let a worker prepare evidence for a finding in the selected inspection.
+    - 5.1. The editor shall bind the draft to the selected vehicle and item or creation point.
+        - 5.1.1. When new work opens, the editor shall start with an unchanged empty draft.
+        - 5.1.2. When an editable item opens with a directly attached private draft, the editor shall restore that saved draft.
+        - 5.1.3. The editor shall exclude submitted contributions from editable draft content.
+        - 5.1.4. While the item is read-only, the editor shall restrict the worker to viewing it.
+        - 5.1.5. While a join is required for an existing item, the editor shall keep its contribution history readable.
+        - 5.1.6. When the worker attempts to edit or take a photo before a required join, the editor shall request confirmation to join that workflow.
+        - 5.1.7. While the required workflow join is outstanding, the editor shall prevent changes to the item.
+        - 5.1.8. If the join fails, the editor shall offer another attempt with the same draft.
+        - 5.1.9. When the worker cancels the join, the editor shall retain the draft unchanged.
+        - 5.1.10. When a required join succeeds, the editor shall resume a requested photo capture without applying unconfirmed edits.
+        - 5.1.11. When the item refreshes, the editor shall retain unsaved field values.
+        - 5.1.12. When the item refreshes, the editor shall update the actions available to the worker.
+        - 5.1.13. If a refresh fails, the editor shall show the error alongside the retained item.
+        - 5.1.14. When an earlier editor's operation finishes after another editor has opened for the same item, the editor shall retain the current draft and available actions without dismissing it.
+    - 5.2. The editor shall guide the worker through the inspection's permitted catalogue paths.
+        - 5.2.1. The editor shall offer only the next choices allowed by the pinned catalogue for the current views and selected branch.
+        - 5.2.2. The editor shall display those choices in configured order.
+        - 5.2.3. Where a choice lacks a display name, the editor shall show its configured identifier.
+        - 5.2.4. When a level has only one option, the editor shall still require an explicit selection.
+        - 5.2.5. When the worker searches a level, the picker shall retain options containing the trimmed query in their label or identifier without regard to case.
+        - 5.2.6. When the worker backs out of a picker, the editor shall preserve the path.
+        - 5.2.7. When the worker selects or reselects a choice, the editor shall replace the path after the preceding level with that choice alone.
+        - 5.2.8. While the chosen path has permitted children, the editor shall require a further choice.
+        - 5.2.9. While a required choice is missing, the editor shall disable Save and all decision actions.
+        - 5.2.10. Where a finding already carries submitted evidence, the editor shall protect its recorded catalogue path from revision.
+        - 5.2.11. The editor shall reject free-text additions to the catalogue.
+        - 5.2.12. When the worker selects a complete path for new work, the editor shall enable the authorised actions without requiring notes or photos.
+        - 5.2.13. If a required catalogue choice is no longer valid when the worker submits an edit, the editor shall preserve the saved evidence and let the worker correct the selection.
+        - 5.2.14. When the worker submits a catalogue search with exactly one result, the picker shall select that result.
+        - 5.2.15. When the worker submits a catalogue search with zero or multiple results, the picker shall stay open without choosing a value.
+        - 5.2.16. When the selected catalogue path changes, the editor shall identify any newly required choices without losing valid earlier selections.
+    - 5.3. The editor shall apply configured severity and quantity rules consistently with the active view.
+        - 5.3.1. When a new severity-enabled finding opens, the editor shall default its severity to Medium.
+        - 5.3.2. Where a severity-enabled finding permits structural changes, the editor shall offer Low or Medium or High as the severity.
+        - 5.3.3. Where a severity-enabled finding has fixed structure and recorded severity, the editor shall show that severity read-only.
+        - 5.3.4. The editor shall offer an optional quantity only during creation of a severity-enabled finding.
+        - 5.3.5. When the worker enters a non-positive quantity, the editor shall retain the previous effective quantity.
+        - 5.3.6. When a finding is created with quantity omitted or cleared, the editor shall create one occurrence at the selected point.
+        - 5.3.7. When the worker creates a finding with an explicit positive integer quantity, the editor shall create exactly that many occurrences.
+        - 5.3.8. When a group is created, the editor shall attach the same initial contribution to every occurrence.
+        - 5.3.9. When the worker reopens a saved group, the editor shall retain its count without offering a quantity change.
+        - 5.3.10. When the worker revises the catalogue or severity of a saved finding, the editor shall preserve each occurrence's placement.
+        - 5.3.11. While an inspection does not activate the configured severity view, the editor shall omit severity and quantity controls.
+        - 5.3.12. When the worker saves a severity-enabled finding, the editor shall retain the selected severity on every occurrence.
+        - 5.3.13. Where a finding already carries submitted evidence, the editor shall protect its recorded severity from revision.
+        - 5.3.14. When the worker requests a decrease from a quantity of one, the editor shall keep the quantity at one.
+    - 5.4. The editor shall keep optional notes and cost details with the draft.
+        - 5.4.1. When the worker enters a note, the editor shall preserve its spaces and line breaks.
+        - 5.4.2. When the worker clears a note, the editor shall remove only the prose from the draft.
+        - 5.4.3. The editor shall offer Add Breakdown exactly when the draft is editable with Options and Offer Costs enabled at entry and Complete as the applicable node's sole decision.
+        - 5.4.4. When the worker adds a material, the editor shall append a blank material and cost pair.
+        - 5.4.5. When the worker removes a material, the editor shall remove only the selected pair.
+        - 5.4.6. When the worker closes Breakdown, the editor shall retain its edits in the unsaved draft.
+        - 5.4.7. When the worker reopens a saved breakdown, the editor shall restore nonblank material names and finite nonnegative costs in entry order.
+        - 5.4.8. When the worker reopens a saved breakdown with finite nonnegative hours, the editor shall restore the hours independently of material entries.
+        - 5.4.9. If a cost or hours entry is negative or non-finite, the editor shall identify the invalid entry and keep the draft available for correction without changing saved work.
+        - 5.4.10. When a material name consists only of whitespace, the editor shall exclude that entry from the saved breakdown.
+    - 5.5. The editor shall limit photo additions per worker and item within each phase occurrence.
+        - 5.5.1. The editor shall use the inspection's pinned photo allowance with zero as the default for a missing or null limit.
+        - 5.5.2. The editor shall count available photos attached directly to this item by this worker at or after the latest witnessed opening.
+        - 5.5.3. When calculating the allowance for a new finding, the editor shall exclude other findings under the same parent.
+        - 5.5.4. While the worker edits a saved draft, the editor shall include its edited photos once in the worker's used allowance.
+        - 5.5.5. The editor shall count each current draft entry once regardless of quantity or matching image content.
+        - 5.5.6. When the same phase opens again, the editor shall exclude earlier visits from the allowance calculation.
+        - 5.5.7. While the draft is editable, the editor shall show the remaining allowance against the configured limit.
+        - 5.5.8. While the remaining allowance is zero or less, the editor shall prevent further photo additions.
+        - 5.5.9. When the worker removes an eligible photo from a draft, the editor shall make the released allowance available immediately.
+    - 5.6. The editor shall let the worker add one photo at a time to an editable draft with remaining allowance.
+        - 5.6.1. When the worker cancels capture or selection, the editor shall return to the unchanged draft.
+        - 5.6.2. When the requested image is ready and the originating draft remains eligible, the editor shall add that image exactly once.
+        - 5.6.3. If image preparation fails, the editor shall report the failure without altering the draft.
+        - 5.6.4. If the originating draft has been dismissed or replaced before a photo arrives, the app shall leave every current draft unchanged.
+        - 5.6.5. If editing authority or the last available photo slot has been lost before a photo arrives, the editor shall leave the draft photos unchanged.
+        - 5.6.6. When the worker requests a photo for an eligible draft with an available authorised camera, the editor shall offer direct capture.
+        - 5.6.7. When the worker requests a photo for an eligible draft on a device without a camera, the editor shall offer selection of one existing image.
+    - 5.7. The editor shall let the worker inspect earlier evidence separately from the draft.
+        - 5.7.1. The editor shall provide one card per submitted contribution at each item or descendant holding it.
+        - 5.7.2. The editor shall include local completions awaiting a witness in that history.
+        - 5.7.3. The editor shall exclude private drafts from that history.
+        - 5.7.4. When history is available, the editor shall show the newest contribution first by creation time.
+        - 5.7.5. When the worker opens a card, the report shall identify the selected contribution by its report identifier and creation time.
+        - 5.7.6. The report shall show the contribution's phase label and available attribution.
+        - 5.7.7. The report shall show the selected contribution's full note and available photos.
+        - 5.7.8. The report shall show the item's resolved catalogue path in its inspection views.
+        - 5.7.9. Where the item has a position, the report shall show its grid number.
+        - 5.7.10. Where the configured severity view is active, the report shall show the item's recorded severity.
+        - 5.7.11. The editor shall leave the item's decision unchanged during history review.
+        - 5.7.12. When a phase repeats, the editor shall retain the photos of earlier visits in their original contributions.
+        - 5.7.13. When the worker expands earlier contributions, the editor shall reveal the remaining evidence in descending creation order and allow the worker to collapse it again.
+        - 5.7.14. When the worker closes a contribution report, the editor shall restore its preceding history expansion.
+        - 5.7.15. The contribution card shall show the contribution's attributed phase label without opening the full report.
+    - 5.8. The photo viewer shall restrict edits to the editable draft's photo field.
+        - 5.8.1. When opened from a card or report, the viewer shall include only that contribution's photos.
+        - 5.8.2. When opened from a work row, the viewer shall show saved images before those from cards in card order.
+        - 5.8.3. When the worker requests deletion from the draft field, the viewer shall ask for confirmation for the currently displayed photo.
+        - 5.8.4. When the worker cancels deletion, the editor shall keep the photo.
+        - 5.8.5. When deletion is confirmed for a present photo in an idle editable draft, the editor shall remove only that draft entry.
+        - 5.8.6. If the deletion target is absent or the draft is no longer editable, the editor shall leave the photos unchanged.
+        - 5.8.7. When the worker saves a draft after confirmed photo deletion, the saved contribution shall omit the deleted entry.
+        - 5.8.8. When the worker opens a particular photograph, the viewer shall begin at that image in the originating collection.
+        - 5.8.9. When the worker opens the remaining photographs from a shortened preview, the viewer shall begin at the first photograph omitted from that preview.
+        - 5.8.10. When a collection contains several photographs, the viewer shall identify the current position starting at one and the total count.
+        - 5.8.11. When the worker reaches either end of a collection, the viewer shall stop navigation in that direction without wrapping.
+        - 5.8.12. If a selected photograph cannot be displayed, the viewer shall identify that photograph as unavailable.
+        - 5.8.13. When the worker closes the viewer, the app shall return to the originating view.
+        - 5.8.14. The viewer shall offer deletion only for photographs in the editable draft field.
+        - 5.8.15. The viewer shall allow enlargement of the selected photograph without modifying the stored image.
+        - 5.8.16. While a photograph preview collection is presented before opening the viewer, the app shall convey the collection's total photograph count including through assistive technology.
+        - 5.8.17. Where a photograph preview omits additional photographs before opening the viewer, the app shall indicate the remaining photograph count on a separate control for the omitted photographs.
+    - 5.9. The editor shall save a private contribution locally without requiring a network connection.
+        - 5.9.1. While the worker lacks current save authority, the editor shall prevent draft writes.
+        - 5.9.2. When the worker saves a valid new finding without notes or photos, the editor shall retain the finding as Saved.
+        - 5.9.3. When the worker saves changed content over a private draft, the editor shall replace that draft across all its linked occurrences.
+        - 5.9.4. When the worker saves new content on an established item without a private draft, the editor shall add one private contribution to the item and its directly linked occurrences.
+        - 5.9.5. When the worker saves a structural revision to a private draft, the editor shall apply the revision to every linked occurrence.
+        - 5.9.6. When the worker saves an unchanged existing item, the editor shall close without creating a contribution.
+        - 5.9.7. When the worker makes an authorised decision with valid unsaved edits, the resulting contribution shall contain those edits on the final selected finding.
+        - 5.9.8. While a write is in progress, the editor shall block further edits and submissions.
+        - 5.9.9. While a write is in progress, the editor shall prevent dismissal.
+        - 5.9.10. When the worker completes an edited draft offline, the editor shall return to the Work Surface without waiting for the service.
+        - 5.9.11. If the device cannot save the worker's input, the editor shall remain open with the input and an error.
+        - 5.9.12. When the Save action succeeds locally, the editor shall return to the Work Surface without awaiting remote admission.
+        - 5.9.13. When a worker reopens their saved contribution, the editor shall restore its saved choices and available evidence.
+        - 5.9.14. While a contribution remains Saved, the client shall withhold it from other workers.
+        - 5.9.15. When the worker saves an initial finding after changing the selected path, the editor shall create occurrences only for the final path.
+    - 5.10. The editor shall distinguish discarding unsaved changes from clearing saved work.
+        - 5.10.1. When connectivity changes, the editor shall leave the draft uncommitted.
+        - 5.10.2. When the worker chooses Close on an idle unchanged form, the editor shall dismiss immediately.
+        - 5.10.3. When the worker chooses Close after any edit including a catalogue selection alone, the editor shall request confirmation to discard the draft.
+        - 5.10.4. When the worker keeps editing or dismisses the confirmation, the editor shall retain all draft values.
+        - 5.10.5. When the worker confirms Discard, the editor shall abandon all unsaved changes without altering previously saved work.
+        - 5.10.6. While unsaved changes exist, the editor shall prevent dismissal that bypasses the discard decision.
+</requirements>

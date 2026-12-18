@@ -1,0 +1,39 @@
+amends "../CONFIG.pkl"
+id = "1.10.4"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/session/byline.mts"
+        operations {
+          ["surface"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; kind = "command" }
+          ["directory"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Remote/ProjectMemberLabels.swift"; export = "ProjectMemberLabels"; kind = "command" }
+          ["author"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Runtime/WorkerAuthorLabels.swift"; export = "WorkerAuthorLabels"; kind = "command" }
+          ["present"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorPresentationMapping.swift"; export = "EditorPresentationMapping"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        accountFormat = module.targets[t].accountFormat
+        adapter = "support/adapters/session/byline.mts"
+        operations {
+          ["surface"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; kind = "command" }
+          ["directory"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Platform/Remote/ProjectMemberLabels.swift"; export = "ProjectMemberLabels"; kind = "command" }
+          ["present"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorPresentationMapping.swift"; export = "EditorPresentationMapping"; kind = "command" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+amends "../CONFIG.pkl"
+id = "9.5.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/placement/latePin.mts"
+        operations {
+          ["surface"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; kind = "command" }
+          ["resolvePin"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "pinLookupFinished"; kind = "command" }
+          ["screen"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfacePresentationMapping.swift"; export = "WorkSurfacePresentationMapping"; kind = "command" }
+          ["projection"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "workSurface"; kind = "command" }
+          ["editor"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/placement/latePin.mts"
+        operations {
+          ["surface"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; kind = "command" }
+          ["screen"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/WorkSurfacePresentationMapping.swift"; export = "snapshot"; kind = "command" }
+          ["projection"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "workSurface"; kind = "command" }
+          ["create"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "editorCreate"; kind = "command" }
+          ["filters"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/SurfaceEvent.swift"; export = "filterSelectionChanged"; kind = "command" }
+          ["prepare"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/WorkSurfaceEffects.swift"; export = "prepare"; kind = "command" }
+          ["editor"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+          ["selectPin"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/SurfaceEvent.swift"; export = "pinSelected"; kind = "command" }
+          ["resolvePin"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/WorkSurfaceEffects.swift"; export = "project"; kind = "command" }
+          ["selectRow"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/SurfaceEvent.swift"; export = "rowSelected"; kind = "command" }
+        }
+      }
+    }
+  }
+}

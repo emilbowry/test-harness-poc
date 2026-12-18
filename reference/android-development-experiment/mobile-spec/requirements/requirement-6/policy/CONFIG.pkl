@@ -1,0 +1,28 @@
+import "../../../targets/testing-javascript.pkl" as testing
+
+local query = new Listing { "configuration"; "position" }
+
+targets {
+  node = (testing.localData) {
+    bindings {
+      configuredRole = (testing.binding("@visaris/configuration", "configuredRole")) {
+        arguments = query
+      }
+      phasePresentation = (testing.binding("@visaris/local-data", "phasePresentation")) {
+        arguments = query
+      }
+    }
+    mutations = new Listing {
+      new {
+        file = "libraries/data-model/core/configuration/src/policy.ts"
+        includeHelpers = true
+        export = "configuredRole"
+      }
+      new {
+        file = "libraries/data-model/applied/local-data/src/labels.ts"
+        includeHelpers = true
+        export = "phasePresentation"
+      }
+    }
+  }
+}

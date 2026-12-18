@@ -1,0 +1,7045 @@
+[
+  {
+    "cases": [
+      {
+        "active": [
+          "7.2.9"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-a"
+              ],
+              "joined": [],
+              "requests": [
+                "vehicle-a"
+              ]
+            }
+          }
+        ],
+        "id": "provisional",
+        "input": {
+          "interrupted": false,
+          "observations": 0,
+          "retry": false
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-a"
+              ],
+              "joined": [],
+              "requests": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.2.14"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-b"
+              ],
+              "joined": [],
+              "requests": [
+                "vehicle-b"
+              ]
+            }
+          }
+        ],
+        "id": "abort",
+        "input": {
+          "interrupted": true,
+          "observations": 0,
+          "retry": false
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-b"
+              ],
+              "joined": [],
+              "requests": [
+                "vehicle-b",
+                "vehicle-a"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.2.9",
+          "7.2.15"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-a",
+                "vehicle-b"
+              ],
+              "joined": [],
+              "requests": [
+                "vehicle-a",
+                "vehicle-b"
+              ]
+            }
+          }
+        ],
+        "id": "retry",
+        "input": {
+          "interrupted": true,
+          "observations": 0,
+          "retry": true
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-a",
+                "vehicle-b"
+              ],
+              "joined": [],
+              "requests": [
+                "vehicle-a",
+                "vehicle-a",
+                "vehicle-b"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-a",
+                "vehicle-a",
+                "vehicle-b"
+              ],
+              "joined": [],
+              "requests": [
+                "vehicle-a",
+                "vehicle-b"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.2.9",
+          "7.2.15"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-a",
+                "vehicle-b"
+              ],
+              "joined": [
+                "vehicle-a"
+              ],
+              "requests": [
+                "vehicle-b"
+              ]
+            }
+          }
+        ],
+        "id": "joined",
+        "input": {
+          "interrupted": true,
+          "observations": 1,
+          "retry": true
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-a",
+                "vehicle-b"
+              ],
+              "joined": [
+                "vehicle-a"
+              ],
+              "requests": [
+                "vehicle-a",
+                "vehicle-b"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-a",
+                "vehicle-a",
+                "vehicle-b"
+              ],
+              "joined": [
+                "vehicle-a"
+              ],
+              "requests": [
+                "vehicle-b"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.2.9",
+          "7.2.15"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-a",
+                "vehicle-b"
+              ],
+              "joined": [
+                "vehicle-a"
+              ],
+              "requests": [
+                "vehicle-b"
+              ]
+            }
+          }
+        ],
+        "id": "replay",
+        "input": {
+          "interrupted": true,
+          "observations": 2,
+          "retry": true
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-a",
+                "vehicle-b"
+              ],
+              "joined": [
+                "vehicle-a"
+              ],
+              "requests": [
+                "vehicle-a",
+                "vehicle-b"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "inspections": [
+                "vehicle-a",
+                "vehicle-a",
+                "vehicle-b"
+              ],
+              "joined": [
+                "vehicle-a"
+              ],
+              "requests": [
+                "vehicle-b"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "optional": [],
+      "record": {
+        "inspections": {
+          "array": "string"
+        },
+        "joined": {
+          "array": "string"
+        },
+        "requests": {
+          "array": "string"
+        }
+      }
+    },
+    "coverage": "Provisional membership across rollback, retry, duplicate membership observations and reopen",
+    "domain": {
+      "optional": [],
+      "record": {
+        "interrupted": "bool",
+        "observations": "int",
+        "retry": "bool"
+      }
+    },
+    "laws": [
+      "7.2.9",
+      "7.2.14",
+      "7.2.15"
+    ],
+    "name": "checkout",
+    "oracle": "finite",
+    "properties": {
+      "no orphan request": true,
+      "preserve unrelated work": true,
+      "retry retains one copy": true
+    }
+  },
+  {
+    "cases": [
+      {
+        "active": [
+          "7.7.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                1000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "due",
+        "input": {
+          "failure": false,
+          "offlineMS": 6000,
+          "reports": [],
+          "resumeFirst": false
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "offers": [
+                -1,
+                0,
+                1000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.7.4"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                1000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "duplicate",
+        "input": {
+          "failure": false,
+          "offlineMS": 6000,
+          "reports": [
+            "online",
+            "online"
+          ],
+          "resumeFirst": false
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                -1,
+                0,
+                1000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.7.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                1000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "tabs",
+        "input": {
+          "failure": false,
+          "offlineMS": 6000,
+          "reports": [
+            "changeTab"
+          ],
+          "resumeFirst": false
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "offers": [
+                -1,
+                0,
+                1000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.7.1",
+          "7.7.2",
+          "7.7.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                250
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "early-reconnect",
+        "input": {
+          "failure": false,
+          "offlineMS": 250,
+          "reports": [
+            "offline",
+            "online"
+          ],
+          "resumeFirst": false
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                250
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": [
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                250
+              ],
+              "retained": [],
+              "suspendedAttempts": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                -1,
+                0,
+                250
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.7.1",
+          "7.7.2",
+          "7.7.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                6000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "reconnect",
+        "input": {
+          "failure": false,
+          "offlineMS": 6000,
+          "reports": [
+            "offline",
+            "online"
+          ],
+          "resumeFirst": false
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                6000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": [
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                6000
+              ],
+              "retained": [],
+              "suspendedAttempts": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                -1,
+                0,
+                6000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.7.1",
+          "7.7.2",
+          "7.7.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                6000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "duplicate-offline",
+        "input": {
+          "failure": false,
+          "offlineMS": 6000,
+          "reports": [
+            "offline",
+            "offline",
+            "online"
+          ],
+          "resumeFirst": false
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                6000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": [
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                6000
+              ],
+              "retained": [],
+              "suspendedAttempts": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                -1,
+                0,
+                6000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.7.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                5000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "planFailure",
+        "input": {
+          "failure": true,
+          "offlineMS": 6000,
+          "reports": [],
+          "resumeFirst": false
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                -1,
+                5000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.7.1",
+          "7.7.2",
+          "7.7.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                6000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "wake",
+        "input": {
+          "failure": true,
+          "offlineMS": 6000,
+          "reports": [
+            "offline",
+            "online"
+          ],
+          "resumeFirst": false
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                6000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": [
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                6000
+              ],
+              "retained": [],
+              "suspendedAttempts": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                -1,
+                6000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.7.1",
+          "7.7.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "suspended",
+        "input": {
+          "failure": false,
+          "offlineMS": 6000,
+          "reports": [
+            "online",
+            "offline"
+          ],
+          "resumeFirst": false
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": [
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0
+              ],
+              "retained": [],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.7.1",
+          "7.7.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "still-offline",
+        "input": {
+          "failure": false,
+          "offlineMS": 6000,
+          "reports": [
+            "offline",
+            "offline"
+          ],
+          "resumeFirst": false
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": [
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0
+              ],
+              "retained": [],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.7.1",
+          "7.7.2",
+          "7.7.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                6000,
+                12000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "twice",
+        "input": {
+          "failure": false,
+          "offlineMS": 6000,
+          "reports": [
+            "offline",
+            "online",
+            "offline",
+            "online"
+          ],
+          "resumeFirst": false
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                6000,
+                12000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": [
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                6000,
+                12000
+              ],
+              "retained": [],
+              "suspendedAttempts": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                -1,
+                0,
+                6000,
+                12000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.7.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                0,
+                1000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "resume-before-start",
+        "input": {
+          "failure": false,
+          "offlineMS": 6000,
+          "reports": [],
+          "resumeFirst": true
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "offers": [
+                -1,
+                0,
+                1000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.7.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                5000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ],
+        "id": "resume-before-failure",
+        "input": {
+          "failure": true,
+          "offlineMS": 6000,
+          "reports": [],
+          "resumeFirst": true
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "offers": [
+                -1,
+                5000
+              ],
+              "retained": [
+                "vehicle-a"
+              ],
+              "suspendedAttempts": []
+            }
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "optional": [],
+      "record": {
+        "offers": {
+          "array": "int"
+        },
+        "retained": {
+          "array": "string"
+        },
+        "suspendedAttempts": {
+          "array": "string"
+        }
+      }
+    },
+    "coverage": "Unanswered membership offers at controlled times across ordered path edges, tab switches, start order and preparation errors",
+    "domain": {
+      "optional": [],
+      "record": {
+        "failure": "bool",
+        "offlineMS": "int",
+        "reports": {
+          "array": "string"
+        },
+        "resumeFirst": "bool"
+      }
+    },
+    "laws": [
+      "7.7.1",
+      "7.7.2",
+      "7.7.3",
+      "7.7.4",
+      "7.7.6",
+      "7.7.7",
+      "7.7.8"
+    ],
+    "name": "delivery",
+    "oracle": "finite",
+    "properties": {
+      "a retry cannot lose its inspection": true,
+      "do not postpone reconnect": true,
+      "do not reset on duplicate": true,
+      "remaining offline is not a reconnect": true,
+      "suspension excludes offers": true,
+      "two real recoveries": true
+    }
+  },
+  {
+    "cases": [
+      {
+        "active": [
+          "7.9.5",
+          "7.7.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:01:00.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:01:00.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-b"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-b",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000012",
+                      "parent": "vehicle-b"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000012",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000012",
+                    "class",
+                    "unit",
+                    "vehicle-b"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:02.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true,
+                true
+              ],
+              "times": [
+                0,
+                0
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-b"
+              ]
+            }
+          }
+        ],
+        "id": "both",
+        "input": {
+          "age": 0,
+          "failFirst": false,
+          "vehicles": [
+            "vehicle-a",
+            "vehicle-b"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:01:00.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:01:00.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-b"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-b",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000012",
+                      "parent": "vehicle-b"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000012",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000012",
+                    "class",
+                    "unit",
+                    "vehicle-b"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:02.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                false,
+                true,
+                true
+              ],
+              "times": [
+                0,
+                0
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-b"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:01:00.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:01:00.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-b"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-b",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000012",
+                      "parent": "vehicle-b"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000012",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000012",
+                    "class",
+                    "unit",
+                    "vehicle-b"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:02.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true,
+                true
+              ],
+              "times": [
+                0,
+                0
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a",
+                "vehicle-b"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.9.5",
+          "7.7.9"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:30.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:30.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true
+              ],
+              "times": [
+                0,
+                150000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ],
+        "id": "lost",
+        "input": {
+          "age": 30,
+          "failFirst": true,
+          "vehicles": [
+            "vehicle-a"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:30.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:30.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                false,
+                true
+              ],
+              "times": [
+                0,
+                150000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:30.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:30.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true
+              ],
+              "times": [
+                0,
+                0,
+                150000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.9.5",
+          "7.7.9"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:01:00.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:01:00.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true
+              ],
+              "times": [
+                0,
+                150000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ],
+        "id": "fresh",
+        "input": {
+          "age": 0,
+          "failFirst": true,
+          "vehicles": [
+            "vehicle-a"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:01:00.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:01:00.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                false,
+                true
+              ],
+              "times": [
+                0,
+                150000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:01:00.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:01:00.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true
+              ],
+              "times": [
+                0,
+                0,
+                150000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.9.5",
+          "7.7.9"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:48.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:48.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true
+              ],
+              "times": [
+                0,
+                15000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ],
+        "id": "before-horizon",
+        "input": {
+          "age": 12,
+          "failFirst": true,
+          "vehicles": [
+            "vehicle-a"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:48.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:48.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                false,
+                true
+              ],
+              "times": [
+                0,
+                15000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:48.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:48.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true
+              ],
+              "times": [
+                0,
+                0,
+                15000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.9.5",
+          "7.7.9"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:45.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:45.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true
+              ],
+              "times": [
+                0,
+                150000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ],
+        "id": "at-horizon",
+        "input": {
+          "age": 15,
+          "failFirst": true,
+          "vehicles": [
+            "vehicle-a"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:45.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:45.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                false,
+                true
+              ],
+              "times": [
+                0,
+                150000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:45.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:45.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true
+              ],
+              "times": [
+                0,
+                0,
+                150000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.9.5",
+          "7.7.9"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:38.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:38.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true
+              ],
+              "times": [
+                0,
+                7000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ],
+        "id": "short-window",
+        "input": {
+          "age": 22,
+          "failFirst": true,
+          "vehicles": [
+            "vehicle-a"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:38.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:38.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                false,
+                true
+              ],
+              "times": [
+                0,
+                7000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:38.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:38.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true
+              ],
+              "times": [
+                0,
+                0,
+                7000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.9.5",
+          "7.7.9"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:29.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:29.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true
+              ],
+              "times": [
+                0,
+                150000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ],
+        "id": "overdue",
+        "input": {
+          "age": 31,
+          "failFirst": true,
+          "vehicles": [
+            "vehicle-a"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:29.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:29.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                false,
+                true
+              ],
+              "times": [
+                0,
+                150000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "packets": [
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:29.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                },
+                {
+                  "datums": [
+                    {
+                      "author": "worker",
+                      "date": "2026-01-03T00:00:29.000Z",
+                      "delta": 1,
+                      "invalidIDs": [],
+                      "note": [
+                        "Loose door vehicle-a"
+                      ],
+                      "photos": [],
+                      "witness": []
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "child": "unit",
+                      "parent": "class"
+                    },
+                    {
+                      "child": "vehicle-a",
+                      "parent": "unit"
+                    },
+                    {
+                      "child": "00000000-0000-4000-8000-000000000011",
+                      "parent": "vehicle-a"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "node": "00000000-0000-4000-8000-000000000011",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "nodes": [
+                    "00000000-0000-4000-8000-000000000011",
+                    "class",
+                    "unit",
+                    "vehicle-a"
+                  ],
+                  "openings": [
+                    {
+                      "author": "workflow",
+                      "date": "2026-01-01T00:00:01.000Z",
+                      "delta": 0,
+                      "invalidIDs": [],
+                      "note": [],
+                      "photos": [],
+                      "witness": [
+                        "workflow@example.invalid"
+                      ]
+                    }
+                  ],
+                  "origins": [
+                    {
+                      "node": "class",
+                      "references": [
+                        0
+                      ],
+                      "unresolved": []
+                    }
+                  ],
+                  "recovery": true
+                }
+              ],
+              "pending": [
+                true
+              ],
+              "times": [
+                0,
+                0,
+                150000
+              ],
+              "vehicles": [
+                "vehicle-a",
+                "vehicle-a"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "optional": [],
+      "record": {
+        "packets": {
+          "array": {
+            "optional": [],
+            "record": {
+              "datums": {
+                "array": {
+                  "optional": [],
+                  "record": {
+                    "author": "string",
+                    "date": "string",
+                    "delta": "int",
+                    "invalidIDs": {
+                      "array": "string"
+                    },
+                    "note": {
+                      "array": "string"
+                    },
+                    "photos": {
+                      "array": "string"
+                    },
+                    "witness": {
+                      "array": "string"
+                    }
+                  }
+                }
+              },
+              "edges": {
+                "array": {
+                  "optional": [],
+                  "record": {
+                    "child": "string",
+                    "parent": "string"
+                  }
+                }
+              },
+              "holdings": {
+                "array": {
+                  "optional": [],
+                  "record": {
+                    "node": "string",
+                    "references": {
+                      "array": "int"
+                    },
+                    "unresolved": {
+                      "array": "string"
+                    }
+                  }
+                }
+              },
+              "nodes": {
+                "array": "string"
+              },
+              "openings": {
+                "array": {
+                  "optional": [],
+                  "record": {
+                    "author": "string",
+                    "date": "string",
+                    "delta": "int",
+                    "invalidIDs": {
+                      "array": "string"
+                    },
+                    "note": {
+                      "array": "string"
+                    },
+                    "photos": {
+                      "array": "string"
+                    },
+                    "witness": {
+                      "array": "string"
+                    }
+                  }
+                }
+              },
+              "origins": {
+                "array": {
+                  "optional": [],
+                  "record": {
+                    "node": "string",
+                    "references": {
+                      "array": "int"
+                    },
+                    "unresolved": {
+                      "array": "string"
+                    }
+                  }
+                }
+              },
+              "recovery": "bool"
+            }
+          }
+        },
+        "pending": {
+          "array": "bool"
+        },
+        "times": {
+          "array": "int"
+        },
+        "vehicles": {
+          "array": "string"
+        }
+      }
+    },
+    "coverage": "Saved and completed work while delivery is busy. Lost responses on one small contribution, one missing unit on a four-node path",
+    "domain": {
+      "optional": [],
+      "record": {
+        "age": "int",
+        "failFirst": "bool",
+        "vehicles": {
+          "array": "string"
+        }
+      }
+    },
+    "laws": [
+      "7.9.5",
+      "7.7.5",
+      "7.7.9"
+    ],
+    "name": "uploads",
+    "oracle": "finite",
+    "properties": {
+      "a transport acknowledgement is not a witness": true,
+      "both due submissions must leave": true,
+      "distinct opportunities": true,
+      "refuse an early resend": true,
+      "the retry must offer the original placement": true,
+      "two copies of A cannot stand in for A and B": true
+    }
+  },
+  {
+    "cases": [
+      {
+        "active": [
+          "6.3.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": {
+              "activeVehicle": "vehicle-a",
+              "editors": 0,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 1
+            }
+          }
+        ],
+        "id": "once",
+        "input": {
+          "switchVehicle": false,
+          "taps": 1,
+          "vehicle": "vehicle-a"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": {
+              "activeVehicle": "vehicle-a",
+              "editors": 1,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 1
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.3.6",
+          "6.3.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": {
+              "activeVehicle": "vehicle-a",
+              "editors": 0,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 1
+            }
+          }
+        ],
+        "id": "twice",
+        "input": {
+          "switchVehicle": false,
+          "taps": 2,
+          "vehicle": "vehicle-a"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": {
+              "activeVehicle": "vehicle-a",
+              "editors": 1,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 1
+            }
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "value": {
+              "activeVehicle": "vehicle-a",
+              "editors": 0,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 2
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.3.6",
+          "6.3.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": {
+              "activeVehicle": "vehicle-b",
+              "editors": 0,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 1
+            }
+          }
+        ],
+        "id": "three",
+        "input": {
+          "switchVehicle": false,
+          "taps": 3,
+          "vehicle": "vehicle-b"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": {
+              "activeVehicle": "vehicle-b",
+              "editors": 1,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 1
+            }
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "value": {
+              "activeVehicle": "vehicle-b",
+              "editors": 0,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 2
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.3.6",
+          "6.3.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": {
+              "activeVehicle": "vehicle-b",
+              "editors": 0,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 1
+            }
+          }
+        ],
+        "id": "switch-after-write",
+        "input": {
+          "switchVehicle": true,
+          "taps": 2,
+          "vehicle": "vehicle-a"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": {
+              "activeVehicle": "vehicle-b",
+              "editors": 1,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 1
+            }
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "value": {
+              "activeVehicle": "vehicle-b",
+              "editors": 0,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 2
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.3.6",
+          "6.3.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": {
+              "activeVehicle": "vehicle-a",
+              "editors": 0,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 1
+            }
+          }
+        ],
+        "id": "switch-other-vehicle",
+        "input": {
+          "switchVehicle": true,
+          "taps": 2,
+          "vehicle": "vehicle-b"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": {
+              "activeVehicle": "vehicle-a",
+              "editors": 1,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 1
+            }
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "value": {
+              "activeVehicle": "vehicle-a",
+              "editors": 0,
+              "lateIssue": false,
+              "otherStatuses": [
+                "Saved"
+              ],
+              "statuses": [
+                "Pending Sync"
+              ],
+              "switchedDuring": false,
+              "writes": 2
+            }
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "optional": [],
+      "record": {
+        "activeVehicle": "string",
+        "editors": "int",
+        "lateIssue": "bool",
+        "otherStatuses": {
+          "array": "string"
+        },
+        "statuses": {
+          "array": "string"
+        },
+        "switchedDuring": "bool",
+        "writes": "int"
+      }
+    },
+    "coverage": "Offered Complete on a saved row, including repeated taps, in-flight switch suppression, post-completion vehicle switches and late effect suppression",
+    "domain": {
+      "optional": [],
+      "record": {
+        "switchVehicle": "bool",
+        "taps": "int",
+        "vehicle": "string"
+      }
+    },
+    "laws": [
+      "6.3.6",
+      "6.3.7"
+    ],
+    "name": "rowDecision",
+    "oracle": "finite",
+    "properties": {
+      "a late failure from the previous vehicle cannot leak onto the switched vehicle": true,
+      "a matching final row does not excuse a repeated write": true,
+      "completing a row cannot alter the sibling vehicle": true,
+      "one decision cannot open an editor": true
+    }
+  },
+  {
+    "cases": [
+      {
+        "active": [
+          "6.6.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              }
+            ]
+          }
+        ],
+        "id": "request",
+        "input": {
+          "actions": [
+            "open",
+            "request"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.6.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              }
+            ]
+          }
+        ],
+        "id": "dismiss",
+        "input": {
+          "actions": [
+            "open",
+            "close"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 0,
+                "saved": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.6.3",
+          "6.6.4"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              }
+            ]
+          }
+        ],
+        "id": "cancel",
+        "input": {
+          "actions": [
+            "open",
+            "request",
+            "cancel"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.6.3",
+          "6.6.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          }
+        ],
+        "id": "confirm",
+        "input": {
+          "actions": [
+            "open",
+            "request",
+            "confirm"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": true,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.6.3",
+          "6.6.4",
+          "6.6.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          }
+        ],
+        "id": "cancel-retry",
+        "input": {
+          "actions": [
+            "open",
+            "request",
+            "cancel",
+            "request",
+            "confirm"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": true,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.6.3",
+          "6.6.5",
+          "6.6.14"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              }
+            ]
+          }
+        ],
+        "id": "return",
+        "input": {
+          "actions": [
+            "open",
+            "close",
+            "reopen",
+            "open",
+            "request"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.6.3",
+          "6.6.4",
+          "6.6.5",
+          "6.6.14",
+          "6.6.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          }
+        ],
+        "id": "cancel-leave-return",
+        "input": {
+          "actions": [
+            "open",
+            "request",
+            "cancel",
+            "close",
+            "reopen",
+            "open",
+            "request",
+            "confirm"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": true,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.6.3",
+          "6.6.14",
+          "6.6.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          }
+        ],
+        "id": "leave-while-asking",
+        "input": {
+          "actions": [
+            "open",
+            "request",
+            "reopen",
+            "open",
+            "request",
+            "confirm"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 0,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": true,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.6.3",
+          "6.6.14",
+          "6.6.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          }
+        ],
+        "id": "reopen-after-confirm",
+        "input": {
+          "actions": [
+            "open",
+            "request",
+            "confirm",
+            "reopen"
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": true,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": [
+              {
+                "available": true,
+                "pending": 0,
+                "question": false,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": true,
+                "pending": 0,
+                "question": true,
+                "rows": 1,
+                "saved": 1
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": true,
+                "rows": 0,
+                "saved": 0
+              },
+              {
+                "available": false,
+                "pending": 1,
+                "question": false,
+                "rows": 0,
+                "saved": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "array": {
+        "optional": [],
+        "record": {
+          "available": "bool",
+          "pending": "int",
+          "question": "bool",
+          "rows": "int",
+          "saved": "int"
+        }
+      }
+    },
+    "coverage": "One group-review draft. Compare actual offline eligibility, the saved list, confirmation and contribution after every user action",
+    "domain": {
+      "optional": [],
+      "record": {
+        "actions": {
+          "array": "string"
+        }
+      }
+    },
+    "laws": [
+      "6.6.3",
+      "6.6.4",
+      "6.6.5",
+      "6.6.14",
+      "6.6.8"
+    ],
+    "name": "batchReview",
+    "oracle": "finite",
+    "properties": {
+      "cancel restores the saved list": true,
+      "reopen closes an open confirmation sheet without promoting": true,
+      "request cannot promote": true
+    }
+  }
+]

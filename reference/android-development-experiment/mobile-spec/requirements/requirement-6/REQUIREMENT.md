@@ -1,0 +1,145 @@
+# Completion and handover
+
+<requirements>
+- 6. The platform shall support handover of an inspection between successive stage visits.
+    - 6.1. The application shall determine decision authority for the current visit.
+        - 6.1.1. The application shall identify the visit by the workflow and its latest live witnessed root contribution.
+        - 6.1.2. The application shall derive the current stage from the sum of the deltas of distinct live witnessed root contributions.
+        - 6.1.3. The application shall resolve the supplied role position in the inspection's pinned configuration.
+            - 6.1.3.1. When the position identifies an active role, the role lookup shall return the exact configured key at that position.
+            - 6.1.3.2. When the position equals the role count, the role lookup shall return no role.
+            - 6.1.3.3. When the position is negative or exceeds the role count, the role lookup shall return no role.
+        - 6.1.4. While the surface lacks an editable live opening at the worker's configured stage, the application shall withhold item decisions.
+        - 6.1.5. While the local membership list excludes the worker, the application shall withhold item decisions.
+        - 6.1.6. While the worker belongs to the local cohort at an editable matching opening, the application shall permit applicable item decisions even offline.
+        - 6.1.7. While the worker lacks decision authority, the application shall hide Sign Off.
+        - 6.1.8. While the worker has decision authority, the application shall show Sign Off exactly when that worker has not already signed off locally for the current visit.
+        - 6.1.9. When a different opening begins at the same stage, the application shall allow an otherwise eligible worker to sign off for the new visit independently of the previous one.
+        - 6.1.10. The phase calculation shall count each contribution's numeric delta once at each holding node regardless of repeated delivery.
+        - 6.1.11. When any selected placement has a numeric delta, the phase calculation shall return the lowest sum among nodes with numeric deltas.
+            - 6.1.11.1. The phase calculation shall return a value no greater than the sum of any node with a numeric delta.
+            - 6.1.11.2. When any selected placement has a numeric delta, the phase calculation shall return a sum attained by a node with a numeric delta.
+        - 6.1.12. The application shall include live witnessed contributions created at or before the opening time in the opening phase calculation.
+        - 6.1.13. The application shall count a contribution towards a later response only if its creation time strictly exceeds the opening time.
+        - 6.1.14. When no selected placement has a numeric delta, the phase calculation shall return zero.
+        - 6.1.15. The creation time comparison shall order two supplied UTC timestamps by instant for both chronology and contribution presentation.
+            - 6.1.15.1. When the first instant precedes the second, the time comparison shall identify the first contribution as earlier.
+            - 6.1.15.2. When two creation times denote the same instant, the time comparison shall treat them as equal regardless of supplied precision.
+            - 6.1.15.3. When the first instant follows the second, the time comparison shall identify the first contribution as later.
+        - 6.1.16. The occurrence index shall identify the zero-based last visit in a supplied sequence of root boundary identities.
+            - 6.1.16.1. When no opening has been supplied, the visit history shall identify no visit.
+            - 6.1.16.2. When openings have been supplied, the visit history shall count one visit per distinct opening identity regardless of replay.
+        - 6.1.17. When the same inspection is reopened with unchanged evidence, the application shall preserve the active visit and authority even for contributions less than a second apart.
+    - 6.2. The application shall apply the first matching item status rule in the following order to the displayed node and its descendants.
+        - 6.2.1. When the subtree holds no contributions, the application shall omit the item.
+        - 6.2.2. When a nonempty subtree holds only closed contributions, the application shall label the item Closed.
+        - 6.2.3. When any contribution is saved, the application shall label the item Saved even if another contribution is pending or witnessed.
+        - 6.2.4. When a subtree has pending work without any saved contribution, the application shall label the item Pending Sync.
+        - 6.2.5. When an item with live evidence and no saved or pending work belongs to a workflow at a different stage from the worker's index, the application shall show the workflow stage label.
+            - 6.2.5.1. When the position identifies an active role, the workflow stage label shall use the role at that position in the inspection's pinned policy independently of membership chooser aliases.
+            - 6.2.5.2. When the position equals the role count, the phase presentation shall use Closed.
+            - 6.2.5.3. When the position is negative or exceeds the role count, the phase presentation shall use Unknown phase.
+            - 6.2.5.4. When the active role permits committing and forbids propagation, the phase presentation shall mark remediation as required.
+            - 6.2.5.5. When the active role forbids committing or permits propagation, the phase presentation shall leave remediation off.
+            - 6.2.5.6. When the position has no active role, the phase presentation shall leave remediation off.
+        - 6.2.6. When a matching-stage item has live evidence but no saved or pending work and its opening phase was below the worker's stage with no subsequent witness on the item, the application shall exclude the item from rows, pins, filter choices and totals.
+        - 6.2.7. When an inherited item at a matching workflow stage has no saved or pending work, the application shall label the item Open.
+        - 6.2.8. When a visible matching-stage item has live evidence but no inherited obligation, saved draft or pending submission, the application shall label the item Completed.
+        - 6.2.9. When a pending contribution receives a witness while a draft remains on the same item, the application shall continue to show Saved.
+    - 6.3. The application shall offer the same item decisions on an existing row and in its editor.
+        - 6.3.1. The application shall classify an item as inherited work exactly when its live witnessed evidence is nonempty and entirely predates the opening and its current phase equals the worker's index.
+        - 6.3.2. If the node has no status, the application shall withhold item decisions.
+        - 6.3.3. When an authorised worker has propagate capability on inherited work with a status, the application shall offer only Pass and Fail as decisions.
+        - 6.3.4. When an authorised worker has commit capability on an item with a status and no verdict option, the application shall offer Complete.
+        - 6.3.5. When a node has a status and neither decision rule applies, the application shall withhold item decisions.
+        - 6.3.6. When the application accepts a row decision, the application shall apply it without opening the editor.
+        - 6.3.7. While a row write or vehicle switch is in progress, the application shall ignore further row decisions.
+        - 6.3.8. If authority for an item decision is lost before the decision takes effect, the application shall leave the evidence and outstanding submissions unchanged.
+        - 6.3.9. When the same stage opens again, the application shall determine the available decisions from the new visit even if the worker has already responded in a previous visit.
+    - 6.4. The application shall record each accepted decision as pending evidence for the selected finding.
+        - 6.4.1. When a decision is accepted on a finding with saved evidence, the application shall include every draft on that finding in the submitted evidence.
+        - 6.4.2. When the target holds no saved contribution, the application shall create a contribution for the acting worker at decision time without requiring a note or photograph.
+        - 6.4.3. When the worker chooses Complete, the application shall add no verdict.
+        - 6.4.4. When Complete acts on a node without an existing delta, the application shall assign each affected contribution a local delta of one.
+        - 6.4.5. When Complete acts on a node with any existing delta including zero, the application shall assign each affected contribution a local delta of zero.
+        - 6.4.6. When Complete promotes an unchanged contribution, the application shall retain its identity.
+        - 6.4.7. When the worker chooses Pass, the application shall record a pass verdict with a local delta of one.
+        - 6.4.8. When the worker chooses Fail, the application shall record a fail verdict with a local delta of minus one.
+        - 6.4.9. When a verdict changes saved content, the application shall replace the private version with the new identified submission at every linked placement.
+        - 6.4.10. When recording a verdict on saved evidence, the application shall preserve its original text and photographs with their authorship and time.
+        - 6.4.11. When recording a new decision without a draft, the application shall place it on the target and all directly linked quantity copies.
+        - 6.4.12. When a worker decides one finding, the application shall leave independent findings unchanged.
+        - 6.4.13. When an online worker completes a returned repair with service exchange confirmed and no other outstanding changes, the application shall show Completed on the current Work Surface without requiring navigation.
+        - 6.4.14. When a locally accepted decision is reopened offline before service confirmation and no private draft remains on the item, the app shall show Pending Sync with the original evidence and placements.
+    - 6.5. The application shall evaluate sign-off readiness against the entire locally held dispatch subtree irrespective of visible rows.
+        - 6.5.1. Where individual review is not required, the application shall require a response for each immediate quantity group with nonempty opening evidence at the worker's phase.
+        - 6.5.2. When any worker has a later contribution anywhere in a due group, the application shall count that group as answered even if the contribution is saved or pending.
+        - 6.5.3. While a due group remains unanswered under group review, the application shall disable the visible Sign Off control.
+        - 6.5.4. While individual verdict review applies to this visit, the application shall prevent sign-off if any private draft remains in the inspection.
+        - 6.5.5. Where individual review applies, the application shall require a verdict for each pre-existing node whose nonempty opening evidence places it at the worker's stage, including the dispatch node when applicable.
+        - 6.5.6. Where individual review is required, the application shall require a later contribution with a delta on the same node for each individual review.
+        - 6.5.7. Where a node requires individual review, the application shall count a later contribution only if it carries a recognised Pass or Fail verdict.
+        - 6.5.8. When a colleague's qualifying review arrives, the application shall credit it towards readiness for that visit.
+        - 6.5.9. When a qualifying review is pending locally, the application shall count it towards readiness.
+        - 6.5.10. When a worker subject to individual review taps Sign Off with an unmet condition, the application shall refuse sign-off and indicate that review is incomplete.
+        - 6.5.11. When all applicable obligations are met, the application shall allow the eligible worker to sign off even on an inspection without findings.
+        - 6.5.12. The application shall apply individual verdict review exactly when the active role permits propagation and at least one pre-existing finding is open at that role's stage at the visit boundary.
+    - 6.6. The application shall record sign-off locally for the selected visit.
+        - 6.6.1. When a ready worker taps Sign Off without saved work, the application shall record sign-off without confirmation.
+        - 6.6.2. When a ready worker under group review taps Sign Off with drafts, the application shall list each distinct saved contribution in that workflow once including hidden items.
+            - 6.6.2.1. Where a path below dispatch is available, the application shall identify the saved entry by that path.
+            - 6.6.2.2. Where the configured severity view is active, the application shall include available severity with the entry.
+        - 6.6.3. When the worker chooses Complete All, the application shall request confirmation before changing any evidence.
+        - 6.6.4. When the worker cancels confirmation, the application shall return to the current saved list without completing any draft.
+        - 6.6.5. When the worker dismisses the saved list before confirming, the application shall leave the workflow unchanged.
+        - 6.6.6. If the worker loses eligibility or the visit changes before confirmation, the application shall leave both visits unsigned by that action.
+        - 6.6.7. While a vehicle switch is in progress, the application shall ignore sign-off actions.
+        - 6.6.8. When an eligible worker confirms Complete All, the application shall complete every current draft and record sign-off for the selected visit as one indivisible change.
+        - 6.6.9. When an interrupted Complete All is reopened offline, the app shall show either all the original drafts with sign-off still available or all the completed contributions with sign-off recorded.
+        - 6.6.10. When local sign-off succeeds, the application shall stop requesting membership of that visit.
+        - 6.6.11. When local sign-off succeeds, the application shall keep the Work Surface open with Sign Off hidden.
+        - 6.6.12. When the same worker reopens the signed-off visit in that project on the same device, the application shall keep Sign Off hidden.
+        - 6.6.13. When the worker repeats a sign-off already recorded locally for that visit, the application shall leave the local work unchanged.
+        - 6.6.14. When the worker leaves before confirming Complete All, the application shall preserve the drafts and require fresh confirmation to complete them later.
+    - 6.7. The application shall distinguish local sign-off from observed departure.
+        - 6.7.1. While the subject has outstanding current-generation submissions including zero deltas, the application shall defer delivery of sign-off.
+        - 6.7.2. If a departure belongs to another opening or a worker no longer in the cohort, the application shall withhold that departure from delivery.
+        - 6.7.3. When an eligible delivery pass runs with no outstanding submissions for that subject, the application shall send the matching sign-off.
+        - 6.7.4. When the worker records sign-off locally, the application shall preserve item decision authority until the underlying authority changes.
+        - 6.7.5. When the device observes the worker's departure, the application shall withdraw item decision authority.
+    - 6.8. The shared workflow shall reconcile contributions from the departing cohort.
+        - 6.8.1. When one account joins on multiple devices, the workflow shall count it as one member.
+        - 6.8.2. While another member remains after a departure, the workflow shall keep the current visit open.
+        - 6.8.3. When an admitted contribution is replayed, the workflow shall count that identity once at each holding node.
+        - 6.8.4. When two workers independently repair the same due finding during one visit, the workflow shall advance it by one step in total.
+        - 6.8.5. When two workers pass the same due finding during one visit, the workflow shall advance it by one step in total.
+        - 6.8.6. When one worker passes and another fails the same due finding in one visit, the workflow shall return it one step in either arrival order.
+        - 6.8.7. When the workflow reconciles concurrent decisions on the same finding, the workflow shall retain each distinct contribution with its attribution.
+        - 6.8.8. When the service admits the first non-failing decision on a due finding in the current visit, the service shall credit one step to that finding even when the submitted delta was zero.
+        - 6.8.9. When a failure overtakes an earlier positive decision on the same finding in a visit, the service shall retain the earlier decision and attribution with zero effective advance.
+    - 6.9. The shared workflow shall settle an ordinary visit on departure of its last member under the pinned configuration.
+        - 6.9.1. When already advanced work receives another positive step, the workflow shall leave its settled phase unchanged.
+        - 6.9.2. When already advanced work receives a single effective failure, the workflow shall return that item to the stage preceding the departing stage.
+        - 6.9.3. When calculating the next stage for a zero-delta opening, the workflow shall take the minimum of the next root stage and all reconciled item node phases with deltas.
+        - 6.9.4. When the inspection has no findings, the workflow shall advance the candidate stage by one without creating a finding.
+        - 6.9.5. When the candidate reaches the number of configured roles, the workflow shall close the inspection.
+        - 6.9.6. Where the pinned publication specifies a shorter lifecycle for the applicable owner, the workflow shall close on reaching that shorter limit.
+        - 6.9.7. When settlement leaves the inspection active, the workflow shall open the resulting stage with a fresh boundary and no members.
+        - 6.9.8. When a successor obtains the settled evidence, the application shall show each repair separately from the original finding.
+        - 6.9.9. When settlement returns a failed item to the preceding stage, the application shall exclude previously advanced work from the new stage's obligations.
+        - 6.9.10. When a repaired item returns to a verdict stage, the application shall require a fresh verdict from the new visit.
+        - 6.9.11. When a new finding first completed at a later propagating stage is the least advanced item at settlement, the workflow shall return to stage one.
+        - 6.9.12. When an inspection closes, the workflow shall archive its cumulative evidence under that completion.
+        - 6.9.13. When a worker opens closed history, the application shall present it read-only.
+        - 6.9.14. When a fresh inspection starts at the same location and view, the application shall exclude the earlier inspection's findings from the new active work.
+        - 6.9.15. When a second inspection closes at the same location and view, the workflow shall retain the earlier archive separately by completion time.
+        - 6.9.16. When a later stage receives a contribution with separate photo evidence, the application shall associate each photograph with its own contributor.
+        - 6.9.17. When an individual finding with a recorded position passes through an ordinary handover, the workflow shall preserve its identity and recorded location.
+        - 6.9.18. The settlement time selector shall select a creation time from a nonempty sequence of boundaries.
+            - 6.9.18.1. The workflow shall preserve the original timestamp of the selected opening.
+            - 6.9.18.2. When a single opening is latest, the workflow shall use that opening's instant as the settlement boundary.
+            - 6.9.18.3. When several openings share the latest instant, the workflow shall use the same settlement instant regardless of their order or timestamp precision.
+        - 6.9.19. If a published path under the provisional project lifecycle profile has no project or subproject owner, the settlement service shall reject settlement.
+</requirements>
+
+The stage label in 6.2.5.1 is distinct from a membership label. Review follows FORGE-265 and shorter lifecycle ownership follows the provisional FORGE-250 profile. See the [scope notes](COMMENTARY.md#scope-and-terms).

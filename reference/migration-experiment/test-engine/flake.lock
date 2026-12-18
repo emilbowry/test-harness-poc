@@ -1,0 +1,98 @@
+{
+  "nodes": {
+    "fstar": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796589186,
+        "narHash": "sha256-8ubdkipWZ7Qhc2q2zVH4HsJdLWdECKI3EcDYqycA7qc=",
+        "owner": "FStarLang",
+        "repo": "FStar",
+        "rev": "0d8280a1334fbb451565ec9936b718e430631d51",
+        "type": "github"
+      },
+      "original": {
+        "owner": "FStarLang",
+        "ref": "v2026.12.06",
+        "repo": "FStar",
+        "type": "github"
+      }
+    },
+    "intelDarwin": {
+      "locked": {
+        "lastModified": 1797259494,
+        "narHash": "sha256-+Vz0eBlz+xyA0uRWqQpkycl7ojWKWRnFVnaoaXmCE6g=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "ec62a4a1d82c8354aa61aaa377d4d513e51e466f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "ec62a4a1d82c8354aa61aaa377d4d513e51e466f",
+        "type": "github"
+      }
+    },
+    "karamel": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796238122,
+        "narHash": "sha256-tv+5Ll+A/DvYDfWdllbAmwQRlhFmzeRg4Hz8EaW3JKQ=",
+        "owner": "FStarLang",
+        "repo": "karamel",
+        "rev": "ba78ac75e32735a87aa9979e375b8da9a5357903",
+        "type": "github"
+      },
+      "original": {
+        "owner": "FStarLang",
+        "repo": "karamel",
+        "rev": "ba78ac75e32735a87aa9979e375b8da9a5357903",
+        "type": "github"
+      }
+    },
+    "mimalloc": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793385165,
+        "narHash": "sha256-9ojjdV48VSWQ6Wiycmr7Dw44cNAV5doie6oWlMe7i00=",
+        "owner": "microsoft",
+        "repo": "mimalloc",
+        "rev": "56dc5eb80145f9a3ba7ca23d47c6a248b9d8586c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "microsoft",
+        "repo": "mimalloc",
+        "rev": "56dc5eb80145f9a3ba7ca23d47c6a248b9d8586c",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797314405,
+        "narHash": "sha256-2VVwU8LVi3pCaTKz7EF8w75z/H5ATOS0bn8xeiRgv70=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "082643466abda56ec087bdb1279e1e1777d9c5ca",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "082643466abda56ec087bdb1279e1e1777d9c5ca",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "fstar": "fstar",
+        "intelDarwin": "intelDarwin",
+        "karamel": "karamel",
+        "mimalloc": "mimalloc",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

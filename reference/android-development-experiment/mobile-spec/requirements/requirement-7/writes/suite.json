@@ -1,0 +1,149 @@
+{
+  "requirements": [
+    "4.2.2",
+    "4.2.3",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "6.4.8",
+    "6.4.9",
+    "6.4.10",
+    "6.4.11",
+    "6.4.12",
+    "6.4.14",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.5",
+    "7.3.6",
+    "7.3.7",
+    "7.3.8",
+    "7.3.9",
+    "7.3.10",
+    "7.3.11",
+    "7.3.12",
+    "7.3.13",
+    "7.3.14",
+    "7.3.15",
+    "7.4.1",
+    "7.4.2",
+    "7.4.3",
+    "7.4.4",
+    "7.4.5",
+    "7.4.6",
+    "7.6.7",
+    "6.1.1",
+    "6.1.12"
+  ],
+  "wording": "0f08fa3f60474e83df5f4ac45df3514ce31b09e0fabaeb687c926a9205b8181c",
+  "modules": [
+    "Policy",
+    "Visits",
+    "Writes",
+    "Durability",
+    "Precision",
+    "Suite"
+  ],
+  "counts": {
+    "writeContribution": 22,
+    "availableWrites": 4,
+    "localCommit": 12,
+    "visitTime": 6,
+    "phaseAtInstant": 7
+  },
+  "specMutations": [
+    {
+      "module": "Writes",
+      "definition": "offered",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Writes",
+      "definition": "sent",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Writes",
+      "definition": "submitted",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Writes",
+      "definition": "content_law",
+      "layer": "law"
+    },
+    {
+      "module": "Writes",
+      "definition": "decision_law",
+      "layer": "law"
+    },
+    {
+      "module": "Writes",
+      "definition": "valid",
+      "layer": "law"
+    },
+    {
+      "module": "Writes",
+      "definition": "permissions",
+      "layer": "law"
+    },
+    {
+      "module": "Writes",
+      "definition": "outcome",
+      "layer": "witness"
+    },
+    {
+      "module": "Writes",
+      "definition": "controls",
+      "layer": "witness"
+    },
+    {
+      "module": "Durability",
+      "definition": "preserved",
+      "layer": "law"
+    },
+    {
+      "module": "Durability",
+      "definition": "belongs",
+      "layer": "law"
+    },
+    {
+      "module": "Durability",
+      "definition": "snapshot",
+      "layer": "witness"
+    },
+    {
+      "module": "Durability",
+      "definition": "timely",
+      "layer": "witness"
+    },
+    {
+      "module": "Precision",
+      "definition": "nanos",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Precision",
+      "definition": "latest",
+      "layer": "law"
+    },
+    {
+      "module": "Precision",
+      "definition": "through",
+      "layer": "law"
+    },
+    {
+      "module": "Precision",
+      "definition": "answer",
+      "layer": "witness"
+    }
+  ],
+  "imports": {
+    "Policy": "../../requirement-6/policy/Policy.fst",
+    "Visits": "../relational/Visits.fst"
+  }
+}

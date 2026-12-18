@@ -1,0 +1,42 @@
+{
+  "administerCohort": {
+    "export": "administerCohort",
+    "file": "Bindings.mjs"
+  },
+  "chronologyCompare": {
+    "export": "chronologyCompare",
+    "file": "Bindings.mjs"
+  },
+  "decodeProposal": {
+    "export": "decodeProposal",
+    "file": "Bindings.mjs"
+  },
+  "deriveIdentities": {
+    "export": "deriveIdentities",
+    "file": "Bindings.mjs"
+  },
+  "initialiseAndAdmit": {
+    "export": "initialiseAndAdmit",
+    "file": "Bindings.mjs"
+  },
+  "noteCodec": {
+    "export": "noteCodec",
+    "file": "Bindings.mjs"
+  },
+  "openWorkflow": {
+    "export": "openWorkflow",
+    "file": "Bindings.mjs"
+  },
+  "packetAlgebra": {
+    "export": "packetAlgebra",
+    "file": "Bindings.mjs"
+  },
+  "recoverCheckout": {
+    "export": "recoverCheckout",
+    "file": "Bindings.mjs"
+  },
+  "storeEvidence": {
+    "export": "storeEvidence",
+    "file": "Bindings.mjs"
+  }
+}

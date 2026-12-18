@@ -1,0 +1,52 @@
+import "../CONFIG.pkl" as platform
+
+// The runner resolves source relative to each suite's CONFIG.pkl.
+ontology = new {
+  backend = "javascript"
+  source = "../../../../../development/core/testing"
+  revision = platform.baseline
+  packages = new Listing {
+    "libraries/canonical-bytes"
+    "libraries/sha256"
+    "libraries/data-model/core/ontology"
+  }
+  dependencies = new Mapping {
+    ["@noble/hashes"] = "CONFORMANCE_HASHES"
+  }
+}
+
+localData = (ontology) {
+  compiler = "tsgo"
+  packages {
+    "libraries/data-model/core/configuration"
+    "libraries/contracts"
+    "libraries/data-model/applied/workflow/descendent-packet"
+    "libraries/emission-scheduling"
+    "libraries/data-model/applied/workflow/necessary-root-prefix-packet"
+    "libraries/data-model/applied/workflow/initialisation"
+    "libraries/data-model/applied/local-data"
+  }
+  dependencies {
+    ["@types/node"] = "NODE_TYPES"
+    ["undici-types"] = "UNDICI_TYPES"
+  }
+}
+
+function binding(packageName: String, symbol: String) = new Dynamic {
+  `module` = packageName
+  export = symbol
+}
+
+function phaseMutation(symbol: String) = new Dynamic {
+  file = "libraries/data-model/core/ontology/src/phase.ts"
+        includeHelpers = true
+  export = symbol
+}
+
+// Test-owned Node ports for the real frozen local data operations.
+relational = (localData) {
+  resources = new Listing {
+    "requirements/requirement-7/relational/Ports.mjs"
+    "requirements/requirement-7/relational/sample.json"
+  }
+}

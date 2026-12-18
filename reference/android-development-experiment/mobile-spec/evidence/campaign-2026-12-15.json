@@ -1,0 +1,4239 @@
+{
+  "manifestDigest": "1b4f7467cb2ef8fbe46d8fe2b24671e5708bf9b58628787281160f8feae1dcf9",
+  "spec": "ccda75690b5fc7f91bd33686ccc750b9f630eda8",
+  "suites": {
+    "access": {
+      "campaign": {
+        "adequate": true,
+        "counts": {
+          "detected": 11
+        },
+        "duplicates": 0,
+        "gaps": [],
+        "scope": {
+          "extent": "declared first-order sites only",
+          "selected": [
+            {
+              "definition": "allow_create",
+              "discovered": 5,
+              "file": "Access.fst",
+              "layer": "law",
+              "module": "Access",
+              "target": "specification",
+              "trialIds": [
+                "98c821b6fe46d32acd907e2a",
+                "7aa5728fa1a25a20f7dcc98e",
+                "b0c081e207ea1a80ded47e07",
+                "257bc82241a4774c73ee01b0",
+                "0c611761a71e7d68425788be"
+              ],
+              "version": "fst-ast-v1"
+            },
+            {
+              "definition": "inherited",
+              "discovered": 2,
+              "file": "Access.fst",
+              "layer": "vocabulary",
+              "module": "Access",
+              "target": "specification",
+              "trialIds": [
+                "bf9488bbda6fd3045563ee98",
+                "979c137200329e9e0aad7cad"
+              ],
+              "version": "fst-ast-v1"
+            },
+            {
+              "discovered": 4,
+              "export": "actionAffordances",
+              "file": "libraries/data-model/applied/local-data/src/action.ts",
+              "layer": "production",
+              "target": "node",
+              "trialIds": [
+                "8307f034853a2e46e98a12ce",
+                "d5fafa2bd29eb139f5876045",
+                "5b57d175e7afaf3e11e7173e",
+                "2a244f39287eba5d74c64493"
+              ],
+              "version": "ts-ast-v1"
+            }
+          ],
+          "unselectedExports": {},
+          "unselectedSpecificationLayers": [
+            "witness"
+          ]
+        },
+        "trials": [
+          {
+            "after": " ",
+            "baseline": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "before": "not",
+            "case": "both",
+            "changed": {},
+            "column": 3,
+            "definition": "allow_create",
+            "file": "Access.fst",
+            "id": "98c821b6fe46d32acd907e2a",
+            "input": {
+              "actor": {
+                "actor": "worker",
+                "roleIndex": 1
+              },
+              "node": "item",
+              "state": {
+                "configuration": {
+                  "capabilities": {
+                    "first": {
+                      "commit": true,
+                      "propagate": true
+                    },
+                    "second": {
+                      "commit": true,
+                      "propagate": true
+                    }
+                  },
+                  "configuration_id": "both",
+                  "roles": [
+                    "first",
+                    "second"
+                  ]
+                },
+                "dispatchNode": "root",
+                "localData": {
+                  "configuration_id": "both",
+                  "datums": [
+                    {
+                      "createdAt": "2026-01-01T02:00:00Z",
+                      "delta": 1,
+                      "id": "opening",
+                      "witness": "worker@example.invalid"
+                    },
+                    {
+                      "createdAt": "2026-01-01T01:00:00Z",
+                      "delta": 1,
+                      "id": "holding",
+                      "witness": "worker@example.invalid"
+                    }
+                  ],
+                  "entityTree": [
+                    {
+                      "child": "item",
+                      "parent": "root"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "datum": "opening",
+                      "node": "root"
+                    },
+                    {
+                      "datum": "holding",
+                      "node": "item"
+                    }
+                  ],
+                  "members": [
+                    "worker"
+                  ],
+                  "workflow_id": "inspection"
+                },
+                "phaseScope": {
+                  "localData": {
+                    "configuration_id": "both",
+                    "datums": [
+                      {
+                        "createdAt": "2026-01-01T02:00:00Z",
+                        "delta": 1,
+                        "id": "opening",
+                        "witness": "worker@example.invalid"
+                      },
+                      {
+                        "createdAt": "2026-01-01T01:00:00Z",
+                        "delta": 1,
+                        "id": "holding",
+                        "witness": "worker@example.invalid"
+                      }
+                    ],
+                    "entityTree": [
+                      {
+                        "child": "item",
+                        "parent": "root"
+                      }
+                    ],
+                    "holdings": [
+                      {
+                        "datum": "opening",
+                        "node": "root"
+                      },
+                      {
+                        "datum": "holding",
+                        "node": "item"
+                      }
+                    ],
+                    "members": [
+                      "worker"
+                    ],
+                    "workflow_id": "inspection"
+                  }
+                }
+              }
+            },
+            "layer": "law",
+            "line": 25,
+            "module": "Access",
+            "operation": "actionAffordances",
+            "operator": "remove-negation",
+            "proofDiagnostic": "* Error 19 at AccessProof.fst(9,2-18,11):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also AccessProof.fst(8,10-8,55)\n\n1 error was reported (see above)\n",
+            "sourceDigest": "25f73e4b940b0e18ff5720134e402f6e3dcc6d644c9805eec93ae93a9a060e3d",
+            "status": "detected",
+            "target": "specification",
+            "value": {
+              "controls": [
+                "pass",
+                "fail"
+              ],
+              "createEdit": false
+            },
+            "variant": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "((saving s) || true)",
+            "baseline": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "before": "saving s",
+            "case": "no-root",
+            "changed": {},
+            "column": 8,
+            "definition": "allow_create",
+            "file": "Access.fst",
+            "id": "7aa5728fa1a25a20f7dcc98e",
+            "input": {
+              "actor": {
+                "actor": "worker",
+                "roleIndex": 0
+              },
+              "node": "item",
+              "state": {
+                "configuration": {
+                  "capabilities": {
+                    "first": {
+                      "commit": true,
+                      "propagate": true
+                    },
+                    "second": {
+                      "commit": true,
+                      "propagate": true
+                    }
+                  },
+                  "configuration_id": "both",
+                  "roles": [
+                    "first",
+                    "second"
+                  ]
+                },
+                "dispatchNode": "root",
+                "localData": {
+                  "configuration_id": "both",
+                  "datums": [],
+                  "entityTree": [
+                    {
+                      "child": "item",
+                      "parent": "root"
+                    }
+                  ],
+                  "holdings": [],
+                  "members": [
+                    "worker"
+                  ],
+                  "workflow_id": "inspection"
+                },
+                "phaseScope": {
+                  "localData": {
+                    "configuration_id": "both",
+                    "datums": [],
+                    "entityTree": [
+                      {
+                        "child": "item",
+                        "parent": "root"
+                      }
+                    ],
+                    "holdings": [],
+                    "members": [
+                      "worker"
+                    ],
+                    "workflow_id": "inspection"
+                  }
+                }
+              }
+            },
+            "layer": "law",
+            "line": 25,
+            "module": "Access",
+            "operation": "actionAffordances",
+            "operator": "weaken-conjunct",
+            "proofDiagnostic": "* Error 19 at AccessProof.fst(9,2-18,11):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also AccessProof.fst(8,10-8,55)\n\n1 error was reported (see above)\n",
+            "sourceDigest": "25f73e4b940b0e18ff5720134e402f6e3dcc6d644c9805eec93ae93a9a060e3d",
+            "status": "detected",
+            "target": "specification",
+            "value": {
+              "controls": [],
+              "createEdit": false
+            },
+            "variant": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "||",
+            "baseline": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "before": "&&",
+            "case": "commit",
+            "changed": {},
+            "column": 17,
+            "definition": "allow_create",
+            "file": "Access.fst",
+            "id": "b0c081e207ea1a80ded47e07",
+            "input": {
+              "actor": {
+                "actor": "worker",
+                "roleIndex": 1
+              },
+              "node": "item",
+              "state": {
+                "configuration": {
+                  "capabilities": {
+                    "first": {
+                      "commit": true,
+                      "propagate": true
+                    },
+                    "second": {
+                      "commit": true,
+                      "propagate": false
+                    }
+                  },
+                  "configuration_id": "commit",
+                  "roles": [
+                    "first",
+                    "second"
+                  ]
+                },
+                "dispatchNode": "root",
+                "localData": {
+                  "configuration_id": "commit",
+                  "datums": [
+                    {
+                      "createdAt": "2026-01-01T02:00:00Z",
+                      "delta": 1,
+                      "id": "opening",
+                      "witness": "worker@example.invalid"
+                    },
+                    {
+                      "createdAt": "2026-01-01T01:00:00Z",
+                      "delta": 1,
+                      "id": "holding",
+                      "witness": "worker@example.invalid"
+                    }
+                  ],
+                  "entityTree": [
+                    {
+                      "child": "item",
+                      "parent": "root"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "datum": "opening",
+                      "node": "root"
+                    },
+                    {
+                      "datum": "holding",
+                      "node": "item"
+                    }
+                  ],
+                  "members": [
+                    "worker"
+                  ],
+                  "workflow_id": "inspection"
+                },
+                "phaseScope": {
+                  "localData": {
+                    "configuration_id": "commit",
+                    "datums": [
+                      {
+                        "createdAt": "2026-01-01T02:00:00Z",
+                        "delta": 1,
+                        "id": "opening",
+                        "witness": "worker@example.invalid"
+                      },
+                      {
+                        "createdAt": "2026-01-01T01:00:00Z",
+                        "delta": 1,
+                        "id": "holding",
+                        "witness": "worker@example.invalid"
+                      }
+                    ],
+                    "entityTree": [
+                      {
+                        "child": "item",
+                        "parent": "root"
+                      }
+                    ],
+                    "holdings": [
+                      {
+                        "datum": "opening",
+                        "node": "root"
+                      },
+                      {
+                        "datum": "holding",
+                        "node": "item"
+                      }
+                    ],
+                    "members": [
+                      "worker"
+                    ],
+                    "workflow_id": "inspection"
+                  }
+                }
+              }
+            },
+            "layer": "law",
+            "line": 25,
+            "module": "Access",
+            "operation": "actionAffordances",
+            "operator": "connective",
+            "proofDiagnostic": "* Error 19 at AccessProof.fst(9,2-18,11):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also AccessProof.fst(8,10-8,55)\n\n1 error was reported (see above)\n",
+            "sourceDigest": "25f73e4b940b0e18ff5720134e402f6e3dcc6d644c9805eec93ae93a9a060e3d",
+            "status": "detected",
+            "target": "specification",
+            "value": {
+              "controls": [
+                "complete"
+              ],
+              "createEdit": false
+            },
+            "variant": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "((propagates s) || true)",
+            "baseline": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "before": "propagates s",
+            "case": "commit",
+            "changed": {},
+            "column": 20,
+            "definition": "allow_create",
+            "file": "Access.fst",
+            "id": "257bc82241a4774c73ee01b0",
+            "input": {
+              "actor": {
+                "actor": "worker",
+                "roleIndex": 1
+              },
+              "node": "item",
+              "state": {
+                "configuration": {
+                  "capabilities": {
+                    "first": {
+                      "commit": true,
+                      "propagate": true
+                    },
+                    "second": {
+                      "commit": true,
+                      "propagate": false
+                    }
+                  },
+                  "configuration_id": "commit",
+                  "roles": [
+                    "first",
+                    "second"
+                  ]
+                },
+                "dispatchNode": "root",
+                "localData": {
+                  "configuration_id": "commit",
+                  "datums": [
+                    {
+                      "createdAt": "2026-01-01T02:00:00Z",
+                      "delta": 1,
+                      "id": "opening",
+                      "witness": "worker@example.invalid"
+                    },
+                    {
+                      "createdAt": "2026-01-01T01:00:00Z",
+                      "delta": 1,
+                      "id": "holding",
+                      "witness": "worker@example.invalid"
+                    }
+                  ],
+                  "entityTree": [
+                    {
+                      "child": "item",
+                      "parent": "root"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "datum": "opening",
+                      "node": "root"
+                    },
+                    {
+                      "datum": "holding",
+                      "node": "item"
+                    }
+                  ],
+                  "members": [
+                    "worker"
+                  ],
+                  "workflow_id": "inspection"
+                },
+                "phaseScope": {
+                  "localData": {
+                    "configuration_id": "commit",
+                    "datums": [
+                      {
+                        "createdAt": "2026-01-01T02:00:00Z",
+                        "delta": 1,
+                        "id": "opening",
+                        "witness": "worker@example.invalid"
+                      },
+                      {
+                        "createdAt": "2026-01-01T01:00:00Z",
+                        "delta": 1,
+                        "id": "holding",
+                        "witness": "worker@example.invalid"
+                      }
+                    ],
+                    "entityTree": [
+                      {
+                        "child": "item",
+                        "parent": "root"
+                      }
+                    ],
+                    "holdings": [
+                      {
+                        "datum": "opening",
+                        "node": "root"
+                      },
+                      {
+                        "datum": "holding",
+                        "node": "item"
+                      }
+                    ],
+                    "members": [
+                      "worker"
+                    ],
+                    "workflow_id": "inspection"
+                  }
+                }
+              }
+            },
+            "layer": "law",
+            "line": 25,
+            "module": "Access",
+            "operation": "actionAffordances",
+            "operator": "weaken-conjunct",
+            "proofDiagnostic": "* Error 19 at AccessProof.fst(9,2-18,11):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also AccessProof.fst(8,10-8,55)\n\n1 error was reported (see above)\n",
+            "sourceDigest": "25f73e4b940b0e18ff5720134e402f6e3dcc6d644c9805eec93ae93a9a060e3d",
+            "status": "detected",
+            "target": "specification",
+            "value": {
+              "controls": [
+                "complete"
+              ],
+              "createEdit": false
+            },
+            "variant": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "&&",
+            "baseline": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "before": "||",
+            "case": "both",
+            "changed": {},
+            "column": 34,
+            "definition": "allow_create",
+            "file": "Access.fst",
+            "id": "0c611761a71e7d68425788be",
+            "input": {
+              "actor": {
+                "actor": "worker",
+                "roleIndex": 1
+              },
+              "node": "item",
+              "state": {
+                "configuration": {
+                  "capabilities": {
+                    "first": {
+                      "commit": true,
+                      "propagate": true
+                    },
+                    "second": {
+                      "commit": true,
+                      "propagate": true
+                    }
+                  },
+                  "configuration_id": "both",
+                  "roles": [
+                    "first",
+                    "second"
+                  ]
+                },
+                "dispatchNode": "root",
+                "localData": {
+                  "configuration_id": "both",
+                  "datums": [
+                    {
+                      "createdAt": "2026-01-01T02:00:00Z",
+                      "delta": 1,
+                      "id": "opening",
+                      "witness": "worker@example.invalid"
+                    },
+                    {
+                      "createdAt": "2026-01-01T01:00:00Z",
+                      "delta": 1,
+                      "id": "holding",
+                      "witness": "worker@example.invalid"
+                    }
+                  ],
+                  "entityTree": [
+                    {
+                      "child": "item",
+                      "parent": "root"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "datum": "opening",
+                      "node": "root"
+                    },
+                    {
+                      "datum": "holding",
+                      "node": "item"
+                    }
+                  ],
+                  "members": [
+                    "worker"
+                  ],
+                  "workflow_id": "inspection"
+                },
+                "phaseScope": {
+                  "localData": {
+                    "configuration_id": "both",
+                    "datums": [
+                      {
+                        "createdAt": "2026-01-01T02:00:00Z",
+                        "delta": 1,
+                        "id": "opening",
+                        "witness": "worker@example.invalid"
+                      },
+                      {
+                        "createdAt": "2026-01-01T01:00:00Z",
+                        "delta": 1,
+                        "id": "holding",
+                        "witness": "worker@example.invalid"
+                      }
+                    ],
+                    "entityTree": [
+                      {
+                        "child": "item",
+                        "parent": "root"
+                      }
+                    ],
+                    "holdings": [
+                      {
+                        "datum": "opening",
+                        "node": "root"
+                      },
+                      {
+                        "datum": "holding",
+                        "node": "item"
+                      }
+                    ],
+                    "members": [
+                      "worker"
+                    ],
+                    "workflow_id": "inspection"
+                  }
+                }
+              }
+            },
+            "layer": "law",
+            "line": 25,
+            "module": "Access",
+            "operation": "actionAffordances",
+            "operator": "connective",
+            "proofDiagnostic": "* Error 19 at AccessProof.fst(9,2-18,11):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also AccessProof.fst(8,10-8,55)\n\n1 error was reported (see above)\n",
+            "sourceDigest": "25f73e4b940b0e18ff5720134e402f6e3dcc6d644c9805eec93ae93a9a060e3d",
+            "status": "detected",
+            "target": "specification",
+            "value": {
+              "controls": [
+                "pass",
+                "fail"
+              ],
+              "createEdit": true
+            },
+            "variant": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "<>",
+            "baseline": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "before": "=",
+            "case": "both",
+            "changed": {},
+            "column": 46,
+            "definition": "inherited",
+            "file": "Access.fst",
+            "id": "bf9488bbda6fd3045563ee98",
+            "input": {
+              "actor": {
+                "actor": "worker",
+                "roleIndex": 1
+              },
+              "node": "item",
+              "state": {
+                "configuration": {
+                  "capabilities": {
+                    "first": {
+                      "commit": true,
+                      "propagate": true
+                    },
+                    "second": {
+                      "commit": true,
+                      "propagate": true
+                    }
+                  },
+                  "configuration_id": "both",
+                  "roles": [
+                    "first",
+                    "second"
+                  ]
+                },
+                "dispatchNode": "root",
+                "localData": {
+                  "configuration_id": "both",
+                  "datums": [
+                    {
+                      "createdAt": "2026-01-01T02:00:00Z",
+                      "delta": 1,
+                      "id": "opening",
+                      "witness": "worker@example.invalid"
+                    },
+                    {
+                      "createdAt": "2026-01-01T01:00:00Z",
+                      "delta": 1,
+                      "id": "holding",
+                      "witness": "worker@example.invalid"
+                    }
+                  ],
+                  "entityTree": [
+                    {
+                      "child": "item",
+                      "parent": "root"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "datum": "opening",
+                      "node": "root"
+                    },
+                    {
+                      "datum": "holding",
+                      "node": "item"
+                    }
+                  ],
+                  "members": [
+                    "worker"
+                  ],
+                  "workflow_id": "inspection"
+                },
+                "phaseScope": {
+                  "localData": {
+                    "configuration_id": "both",
+                    "datums": [
+                      {
+                        "createdAt": "2026-01-01T02:00:00Z",
+                        "delta": 1,
+                        "id": "opening",
+                        "witness": "worker@example.invalid"
+                      },
+                      {
+                        "createdAt": "2026-01-01T01:00:00Z",
+                        "delta": 1,
+                        "id": "holding",
+                        "witness": "worker@example.invalid"
+                      }
+                    ],
+                    "entityTree": [
+                      {
+                        "child": "item",
+                        "parent": "root"
+                      }
+                    ],
+                    "holdings": [
+                      {
+                        "datum": "opening",
+                        "node": "root"
+                      },
+                      {
+                        "datum": "holding",
+                        "node": "item"
+                      }
+                    ],
+                    "members": [
+                      "worker"
+                    ],
+                    "workflow_id": "inspection"
+                  }
+                }
+              }
+            },
+            "layer": "vocabulary",
+            "line": 36,
+            "module": "Access",
+            "operation": "actionAffordances",
+            "operator": "equality",
+            "proofDiagnostic": "* Error 19 at AccessProof.fst(9,2-18,11):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also AccessProof.fst(8,10-8,55)\n\n1 error was reported (see above)\n",
+            "sourceDigest": "25f73e4b940b0e18ff5720134e402f6e3dcc6d644c9805eec93ae93a9a060e3d",
+            "status": "detected",
+            "target": "specification",
+            "value": {
+              "controls": [
+                "pass",
+                "fail"
+              ],
+              "createEdit": true
+            },
+            "variant": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "true",
+            "baseline": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "before": "false",
+            "case": "draft",
+            "changed": {},
+            "column": 71,
+            "definition": "inherited",
+            "file": "Access.fst",
+            "id": "979c137200329e9e0aad7cad",
+            "input": {
+              "actor": {
+                "actor": "worker",
+                "roleIndex": 1
+              },
+              "node": "item",
+              "state": {
+                "configuration": {
+                  "capabilities": {
+                    "first": {
+                      "commit": true,
+                      "propagate": true
+                    },
+                    "second": {
+                      "commit": true,
+                      "propagate": true
+                    }
+                  },
+                  "configuration_id": "both",
+                  "roles": [
+                    "first",
+                    "second"
+                  ]
+                },
+                "dispatchNode": "root",
+                "localData": {
+                  "configuration_id": "both",
+                  "datums": [
+                    {
+                      "createdAt": "2026-01-01T02:00:00Z",
+                      "delta": 1,
+                      "id": "opening",
+                      "witness": "worker@example.invalid"
+                    },
+                    {
+                      "createdAt": "2026-01-01T03:00:00Z",
+                      "id": "holding"
+                    }
+                  ],
+                  "entityTree": [
+                    {
+                      "child": "item",
+                      "parent": "root"
+                    }
+                  ],
+                  "holdings": [
+                    {
+                      "datum": "opening",
+                      "node": "root"
+                    },
+                    {
+                      "datum": "holding",
+                      "node": "item"
+                    }
+                  ],
+                  "members": [
+                    "worker"
+                  ],
+                  "workflow_id": "inspection"
+                },
+                "phaseScope": {
+                  "localData": {
+                    "configuration_id": "both",
+                    "datums": [
+                      {
+                        "createdAt": "2026-01-01T02:00:00Z",
+                        "delta": 1,
+                        "id": "opening",
+                        "witness": "worker@example.invalid"
+                      },
+                      {
+                        "createdAt": "2026-01-01T03:00:00Z",
+                        "id": "holding"
+                      }
+                    ],
+                    "entityTree": [
+                      {
+                        "child": "item",
+                        "parent": "root"
+                      }
+                    ],
+                    "holdings": [
+                      {
+                        "datum": "opening",
+                        "node": "root"
+                      },
+                      {
+                        "datum": "holding",
+                        "node": "item"
+                      }
+                    ],
+                    "members": [
+                      "worker"
+                    ],
+                    "workflow_id": "inspection"
+                  }
+                }
+              }
+            },
+            "layer": "vocabulary",
+            "line": 36,
+            "module": "Access",
+            "operation": "actionAffordances",
+            "operator": "boolean",
+            "proofDiagnostic": "* Error 19 at AccessProof.fst(9,2-18,11):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also AccessProof.fst(8,10-8,55)\n\n1 error was reported (see above)\n",
+            "sourceDigest": "25f73e4b940b0e18ff5720134e402f6e3dcc6d644c9805eec93ae93a9a060e3d",
+            "status": "detected",
+            "target": "specification",
+            "value": {
+              "controls": [
+                "complete"
+              ],
+              "createEdit": true
+            },
+            "variant": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "((!project(state, actor).readOnly) || (capability(state.configuration, actor.roleIndex)?.propagate === true))",
+            "before": "!project(state, actor).readOnly &&\n            capability(state.configuration, actor.roleIndex)?.propagate === true",
+            "column": 13,
+            "counterexample": {
+              "actual": {
+                "controls": [
+                  "complete"
+                ],
+                "createEdit": true
+              },
+              "allowed": [
+                {
+                  "controls": [
+                    "complete"
+                  ],
+                  "createEdit": false
+                }
+              ],
+              "id": "actionAffordances/commit",
+              "inCodomain": true,
+              "input": {
+                "actor": {
+                  "actor": "worker",
+                  "roleIndex": 1
+                },
+                "node": "item",
+                "state": {
+                  "configuration": {
+                    "capabilities": {
+                      "first": {
+                        "commit": true,
+                        "propagate": true
+                      },
+                      "second": {
+                        "commit": true,
+                        "propagate": false
+                      }
+                    },
+                    "configuration_id": "commit",
+                    "roles": [
+                      "first",
+                      "second"
+                    ]
+                  },
+                  "dispatchNode": "root",
+                  "localData": {
+                    "configuration_id": "commit",
+                    "datums": [
+                      {
+                        "createdAt": "2026-01-01T02:00:00Z",
+                        "delta": 1,
+                        "id": "opening",
+                        "witness": "worker@example.invalid"
+                      },
+                      {
+                        "createdAt": "2026-01-01T01:00:00Z",
+                        "delta": 1,
+                        "id": "holding",
+                        "witness": "worker@example.invalid"
+                      }
+                    ],
+                    "entityTree": [
+                      {
+                        "child": "item",
+                        "parent": "root"
+                      }
+                    ],
+                    "holdings": [
+                      {
+                        "datum": "opening",
+                        "node": "root"
+                      },
+                      {
+                        "datum": "holding",
+                        "node": "item"
+                      }
+                    ],
+                    "members": [
+                      "worker"
+                    ],
+                    "workflow_id": "inspection"
+                  },
+                  "phaseScope": {
+                    "localData": {
+                      "configuration_id": "commit",
+                      "datums": [
+                        {
+                          "createdAt": "2026-01-01T02:00:00Z",
+                          "delta": 1,
+                          "id": "opening",
+                          "witness": "worker@example.invalid"
+                        },
+                        {
+                          "createdAt": "2026-01-01T01:00:00Z",
+                          "delta": 1,
+                          "id": "holding",
+                          "witness": "worker@example.invalid"
+                        }
+                      ],
+                      "entityTree": [
+                        {
+                          "child": "item",
+                          "parent": "root"
+                        }
+                      ],
+                      "holdings": [
+                        {
+                          "datum": "opening",
+                          "node": "root"
+                        },
+                        {
+                          "datum": "holding",
+                          "node": "item"
+                        }
+                      ],
+                      "members": [
+                        "worker"
+                      ],
+                      "workflow_id": "inspection"
+                    }
+                  }
+                }
+              },
+              "operation": "actionAffordances"
+            },
+            "export": "actionAffordances",
+            "file": "libraries/data-model/applied/local-data/src/action.ts",
+            "id": "8307f034853a2e46e98a12ce",
+            "layer": "production",
+            "line": 59,
+            "observedDigest": "0d3d2f2b5ebef8b292beedaaf69f841e8334dd5622ed120446aa21b1d80998a2",
+            "operator": "connective",
+            "sourceDigest": "eb0ebe5ec706a28d3658c46fda33c6203079e1a5cfb158c50f08f63069e0a733",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "(project(state, actor).readOnly)",
+            "before": "!project(state, actor).readOnly",
+            "column": 13,
+            "counterexample": {
+              "actual": {
+                "controls": [
+                  "pass",
+                  "fail"
+                ],
+                "createEdit": false
+              },
+              "allowed": [
+                {
+                  "controls": [
+                    "pass",
+                    "fail"
+                  ],
+                  "createEdit": true
+                },
+                {
+                  "controls": [
+                    "fail",
+                    "pass"
+                  ],
+                  "createEdit": true
+                }
+              ],
+              "id": "actionAffordances/both",
+              "inCodomain": true,
+              "input": {
+                "actor": {
+                  "actor": "worker",
+                  "roleIndex": 1
+                },
+                "node": "item",
+                "state": {
+                  "configuration": {
+                    "capabilities": {
+                      "first": {
+                        "commit": true,
+                        "propagate": true
+                      },
+                      "second": {
+                        "commit": true,
+                        "propagate": true
+                      }
+                    },
+                    "configuration_id": "both",
+                    "roles": [
+                      "first",
+                      "second"
+                    ]
+                  },
+                  "dispatchNode": "root",
+                  "localData": {
+                    "configuration_id": "both",
+                    "datums": [
+                      {
+                        "createdAt": "2026-01-01T02:00:00Z",
+                        "delta": 1,
+                        "id": "opening",
+                        "witness": "worker@example.invalid"
+                      },
+                      {
+                        "createdAt": "2026-01-01T01:00:00Z",
+                        "delta": 1,
+                        "id": "holding",
+                        "witness": "worker@example.invalid"
+                      }
+                    ],
+                    "entityTree": [
+                      {
+                        "child": "item",
+                        "parent": "root"
+                      }
+                    ],
+                    "holdings": [
+                      {
+                        "datum": "opening",
+                        "node": "root"
+                      },
+                      {
+                        "datum": "holding",
+                        "node": "item"
+                      }
+                    ],
+                    "members": [
+                      "worker"
+                    ],
+                    "workflow_id": "inspection"
+                  },
+                  "phaseScope": {
+                    "localData": {
+                      "configuration_id": "both",
+                      "datums": [
+                        {
+                          "createdAt": "2026-01-01T02:00:00Z",
+                          "delta": 1,
+                          "id": "opening",
+                          "witness": "worker@example.invalid"
+                        },
+                        {
+                          "createdAt": "2026-01-01T01:00:00Z",
+                          "delta": 1,
+                          "id": "holding",
+                          "witness": "worker@example.invalid"
+                        }
+                      ],
+                      "entityTree": [
+                        {
+                          "child": "item",
+                          "parent": "root"
+                        }
+                      ],
+                      "holdings": [
+                        {
+                          "datum": "opening",
+                          "node": "root"
+                        },
+                        {
+                          "datum": "holding",
+                          "node": "item"
+                        }
+                      ],
+                      "members": [
+                        "worker"
+                      ],
+                      "workflow_id": "inspection"
+                    }
+                  }
+                }
+              },
+              "operation": "actionAffordances"
+            },
+            "export": "actionAffordances",
+            "file": "libraries/data-model/applied/local-data/src/action.ts",
+            "id": "d5fafa2bd29eb139f5876045",
+            "layer": "production",
+            "line": 59,
+            "observedDigest": "1779921b964023768c01fa431ccae59e77c7f6eff370208132dd800227f93ddf",
+            "operator": "omit-not",
+            "sourceDigest": "eb0ebe5ec706a28d3658c46fda33c6203079e1a5cfb158c50f08f63069e0a733",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "!==",
+            "before": "===",
+            "column": 73,
+            "counterexample": {
+              "actual": {
+                "controls": [
+                  "pass",
+                  "fail"
+                ],
+                "createEdit": false
+              },
+              "allowed": [
+                {
+                  "controls": [
+                    "pass",
+                    "fail"
+                  ],
+                  "createEdit": true
+                },
+                {
+                  "controls": [
+                    "fail",
+                    "pass"
+                  ],
+                  "createEdit": true
+                }
+              ],
+              "id": "actionAffordances/both",
+              "inCodomain": true,
+              "input": {
+                "actor": {
+                  "actor": "worker",
+                  "roleIndex": 1
+                },
+                "node": "item",
+                "state": {
+                  "configuration": {
+                    "capabilities": {
+                      "first": {
+                        "commit": true,
+                        "propagate": true
+                      },
+                      "second": {
+                        "commit": true,
+                        "propagate": true
+                      }
+                    },
+                    "configuration_id": "both",
+                    "roles": [
+                      "first",
+                      "second"
+                    ]
+                  },
+                  "dispatchNode": "root",
+                  "localData": {
+                    "configuration_id": "both",
+                    "datums": [
+                      {
+                        "createdAt": "2026-01-01T02:00:00Z",
+                        "delta": 1,
+                        "id": "opening",
+                        "witness": "worker@example.invalid"
+                      },
+                      {
+                        "createdAt": "2026-01-01T01:00:00Z",
+                        "delta": 1,
+                        "id": "holding",
+                        "witness": "worker@example.invalid"
+                      }
+                    ],
+                    "entityTree": [
+                      {
+                        "child": "item",
+                        "parent": "root"
+                      }
+                    ],
+                    "holdings": [
+                      {
+                        "datum": "opening",
+                        "node": "root"
+                      },
+                      {
+                        "datum": "holding",
+                        "node": "item"
+                      }
+                    ],
+                    "members": [
+                      "worker"
+                    ],
+                    "workflow_id": "inspection"
+                  },
+                  "phaseScope": {
+                    "localData": {
+                      "configuration_id": "both",
+                      "datums": [
+                        {
+                          "createdAt": "2026-01-01T02:00:00Z",
+                          "delta": 1,
+                          "id": "opening",
+                          "witness": "worker@example.invalid"
+                        },
+                        {
+                          "createdAt": "2026-01-01T01:00:00Z",
+                          "delta": 1,
+                          "id": "holding",
+                          "witness": "worker@example.invalid"
+                        }
+                      ],
+                      "entityTree": [
+                        {
+                          "child": "item",
+                          "parent": "root"
+                        }
+                      ],
+                      "holdings": [
+                        {
+                          "datum": "opening",
+                          "node": "root"
+                        },
+                        {
+                          "datum": "holding",
+                          "node": "item"
+                        }
+                      ],
+                      "members": [
+                        "worker"
+                      ],
+                      "workflow_id": "inspection"
+                    }
+                  }
+                }
+              },
+              "operation": "actionAffordances"
+            },
+            "export": "actionAffordances",
+            "file": "libraries/data-model/applied/local-data/src/action.ts",
+            "id": "5b57d175e7afaf3e11e7173e",
+            "layer": "production",
+            "line": 60,
+            "observedDigest": "af0ddcdd0409ac3dc9ba7f4eb886e2212138c816870d4e73f2c5d5f160f9bead",
+            "operator": "relation",
+            "sourceDigest": "eb0ebe5ec706a28d3658c46fda33c6203079e1a5cfb158c50f08f63069e0a733",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "false",
+            "before": "true",
+            "column": 77,
+            "counterexample": {
+              "actual": {
+                "controls": [
+                  "pass",
+                  "fail"
+                ],
+                "createEdit": false
+              },
+              "allowed": [
+                {
+                  "controls": [
+                    "pass",
+                    "fail"
+                  ],
+                  "createEdit": true
+                },
+                {
+                  "controls": [
+                    "fail",
+                    "pass"
+                  ],
+                  "createEdit": true
+                }
+              ],
+              "id": "actionAffordances/both",
+              "inCodomain": true,
+              "input": {
+                "actor": {
+                  "actor": "worker",
+                  "roleIndex": 1
+                },
+                "node": "item",
+                "state": {
+                  "configuration": {
+                    "capabilities": {
+                      "first": {
+                        "commit": true,
+                        "propagate": true
+                      },
+                      "second": {
+                        "commit": true,
+                        "propagate": true
+                      }
+                    },
+                    "configuration_id": "both",
+                    "roles": [
+                      "first",
+                      "second"
+                    ]
+                  },
+                  "dispatchNode": "root",
+                  "localData": {
+                    "configuration_id": "both",
+                    "datums": [
+                      {
+                        "createdAt": "2026-01-01T02:00:00Z",
+                        "delta": 1,
+                        "id": "opening",
+                        "witness": "worker@example.invalid"
+                      },
+                      {
+                        "createdAt": "2026-01-01T01:00:00Z",
+                        "delta": 1,
+                        "id": "holding",
+                        "witness": "worker@example.invalid"
+                      }
+                    ],
+                    "entityTree": [
+                      {
+                        "child": "item",
+                        "parent": "root"
+                      }
+                    ],
+                    "holdings": [
+                      {
+                        "datum": "opening",
+                        "node": "root"
+                      },
+                      {
+                        "datum": "holding",
+                        "node": "item"
+                      }
+                    ],
+                    "members": [
+                      "worker"
+                    ],
+                    "workflow_id": "inspection"
+                  },
+                  "phaseScope": {
+                    "localData": {
+                      "configuration_id": "both",
+                      "datums": [
+                        {
+                          "createdAt": "2026-01-01T02:00:00Z",
+                          "delta": 1,
+                          "id": "opening",
+                          "witness": "worker@example.invalid"
+                        },
+                        {
+                          "createdAt": "2026-01-01T01:00:00Z",
+                          "delta": 1,
+                          "id": "holding",
+                          "witness": "worker@example.invalid"
+                        }
+                      ],
+                      "entityTree": [
+                        {
+                          "child": "item",
+                          "parent": "root"
+                        }
+                      ],
+                      "holdings": [
+                        {
+                          "datum": "opening",
+                          "node": "root"
+                        },
+                        {
+                          "datum": "holding",
+                          "node": "item"
+                        }
+                      ],
+                      "members": [
+                        "worker"
+                      ],
+                      "workflow_id": "inspection"
+                    }
+                  }
+                }
+              },
+              "operation": "actionAffordances"
+            },
+            "export": "actionAffordances",
+            "file": "libraries/data-model/applied/local-data/src/action.ts",
+            "id": "2a244f39287eba5d74c64493",
+            "layer": "production",
+            "line": 60,
+            "observedDigest": "af0ddcdd0409ac3dc9ba7f4eb886e2212138c816870d4e73f2c5d5f160f9bead",
+            "operator": "boolean",
+            "sourceDigest": "eb0ebe5ec706a28d3658c46fda33c6203079e1a5cfb158c50f08f63069e0a733",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          }
+        ],
+        "undecidedLaws": {}
+      },
+      "loadedFiles": [
+        "libraries/canonical-bytes/dist/src/index.js",
+        "libraries/contracts/dist/src/api-contract.js",
+        "libraries/contracts/dist/src/configuration-operations.js",
+        "libraries/contracts/dist/src/feedback.js",
+        "libraries/data-model/applied/local-data/dist/src/access.js",
+        "libraries/data-model/applied/local-data/dist/src/action.js",
+        "libraries/data-model/applied/local-data/dist/src/availability.js",
+        "libraries/data-model/applied/local-data/dist/src/configuration-documents.js",
+        "libraries/data-model/applied/local-data/dist/src/contract.js",
+        "libraries/data-model/applied/local-data/dist/src/datum.js",
+        "libraries/data-model/applied/local-data/dist/src/derivation.js",
+        "libraries/data-model/applied/local-data/dist/src/editor-presentation.js",
+        "libraries/data-model/applied/local-data/dist/src/fork.js",
+        "libraries/data-model/applied/local-data/dist/src/index.js",
+        "libraries/data-model/applied/local-data/dist/src/labels.js",
+        "libraries/data-model/applied/local-data/dist/src/local-data.js",
+        "libraries/data-model/applied/local-data/dist/src/phase.js",
+        "libraries/data-model/applied/local-data/dist/src/photo.js",
+        "libraries/data-model/applied/local-data/dist/src/quantity.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/acquisition-statements.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/actualised-projections.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/datum-statements.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/emission-policy.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/emission.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/fork-requests.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/information.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/mutation-statements.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/observation.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/online-availability.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/photos.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/projection-data.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/read-model.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/read-statements.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/remote-write.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/repository.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/rows.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/sql.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/state-change-statements.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/work-projection.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/workflow-coordinate.js",
+        "libraries/data-model/applied/local-data/dist/src/sign-off-presentation.js",
+        "libraries/data-model/applied/local-data/dist/src/sign-off.js",
+        "libraries/data-model/applied/local-data/dist/src/state.js",
+        "libraries/data-model/applied/local-data/dist/src/status.js",
+        "libraries/data-model/applied/local-data/dist/src/vehicle-navigation.js",
+        "libraries/data-model/applied/local-data/dist/src/wizard.js",
+        "libraries/data-model/applied/local-data/dist/src/work-history.js",
+        "libraries/data-model/applied/local-data/dist/src/work-surface-presentation.js",
+        "libraries/data-model/applied/workflow/descendent-packet/dist/src/index.js",
+        "libraries/data-model/applied/workflow/necessary-root-prefix-packet/dist/src/index.js",
+        "libraries/data-model/core/configuration/dist/src/configuration-index.js",
+        "libraries/data-model/core/configuration/dist/src/display-string.js",
+        "libraries/data-model/core/configuration/dist/src/entity-graph.js",
+        "libraries/data-model/core/configuration/dist/src/identity.js",
+        "libraries/data-model/core/configuration/dist/src/index.js",
+        "libraries/data-model/core/configuration/dist/src/policy.js",
+        "libraries/data-model/core/configuration/dist/src/semantic-name.js",
+        "libraries/data-model/core/configuration/dist/src/subset.js",
+        "libraries/data-model/core/configuration/dist/src/view-domain.js",
+        "libraries/data-model/core/configuration/dist/src/work-configuration.js",
+        "libraries/data-model/core/ontology/dist/src/containers.js",
+        "libraries/data-model/core/ontology/dist/src/data.js",
+        "libraries/data-model/core/ontology/dist/src/identity.js",
+        "libraries/data-model/core/ontology/dist/src/index.js",
+        "libraries/data-model/core/ontology/dist/src/merge.js",
+        "libraries/data-model/core/ontology/dist/src/note-meta.js",
+        "libraries/data-model/core/ontology/dist/src/phase.js",
+        "libraries/data-model/core/ontology/dist/src/workflow-phase.js",
+        "libraries/data-model/core/ontology/dist/src/workflow.js",
+        "libraries/emission-scheduling/dist/index.js",
+        "libraries/sha256/dist/src/index.js"
+      ],
+      "nodeImplementation": {
+        "blocks": {
+          "covered": 69,
+          "total": 87
+        },
+        "branches": {
+          "covered": 215,
+          "total": 234
+        },
+        "functions": {
+          "covered": 75,
+          "total": 704
+        },
+        "kind": "node-v8",
+        "lines": {
+          "covered": 1915,
+          "total": 6273
+        },
+        "unloadedFiles": [
+          "libraries/contracts/dist/src/canonical.js",
+          "libraries/contracts/dist/src/index.js",
+          "libraries/contracts/dist/src/json.js",
+          "libraries/contracts/dist/src/operations.js",
+          "libraries/contracts/dist/src/telemetry.js",
+          "libraries/data-model/applied/local-data/check-javascriptcore.mjs",
+          "libraries/data-model/applied/local-data/dist/src/initialisation-target.js",
+          "libraries/data-model/applied/local-data/dist/src/javascriptcore.js",
+          "libraries/data-model/applied/local-data/dist/src/native-ports.js",
+          "libraries/data-model/applied/local-data/dist/src/relational/model.js",
+          "libraries/data-model/applied/local-data/dist/src/relational/mutations.js",
+          "libraries/data-model/applied/local-data/dist/src/relational/outbound.js",
+          "libraries/data-model/applied/local-data/dist/src/relational/schema.js",
+          "libraries/data-model/applied/local-data/dist/src/vehicle-target.js",
+          "libraries/data-model/applied/workflow/initialisation/dist/src/index.js",
+          "libraries/data-model/applied/workflow/initialisation/dist/src/initialization.js",
+          "libraries/data-model/core/configuration/dist/src/model.js",
+          "libraries/data-model/core/ontology/dist/src/entity.js"
+        ]
+      },
+      "observations": {
+        "node": "1a9ac59f0587dddcf3be012740ca9199656bc785e78e6e20a5acc4cdf4e19a7f"
+      },
+      "projectionDigest": "af7ad048a2d571e43a4c2280d101c05a4b013979084947547df38ff46317dc46"
+    },
+    "history": {
+      "campaign": {
+        "adequate": true,
+        "counts": {
+          "detected": 16
+        },
+        "duplicates": 0,
+        "gaps": [],
+        "scope": {
+          "extent": "declared first-order sites only",
+          "selected": [
+            {
+              "discovered": 4,
+              "export": "phaseIndex",
+              "file": "libraries/data-model/core/ontology/src/phase.ts",
+              "layer": "production",
+              "target": "node",
+              "trialIds": [
+                "676105520db10352ccb108b3",
+                "f06e9d70df8fc74052cf5f57",
+                "072fdb3eac1228eabf6290e5",
+                "ceb94cb81b51227bb7961258"
+              ],
+              "version": "ts-ast-v1"
+            },
+            {
+              "discovered": 8,
+              "export": "compareCreatedAt",
+              "file": "libraries/data-model/core/ontology/src/phase.ts",
+              "layer": "production",
+              "target": "node",
+              "trialIds": [
+                "07fa29dd2ba8d4ed8daa9ac5",
+                "a1a96319fd9213af60dcb0c5",
+                "07eacb14c87585c9beb8b210",
+                "45f2c3a73b8250f24dfa5718",
+                "2339670acfa7c0f6ec75ef50",
+                "7d8157f06685517276e4ca3e",
+                "9e5755b9d50dec7fa4ab1af9",
+                "f68dc09cf1c5aec2f9004032"
+              ],
+              "version": "ts-ast-v1"
+            },
+            {
+              "discovered": 4,
+              "export": "settledAt",
+              "file": "libraries/data-model/core/ontology/src/phase.ts",
+              "layer": "production",
+              "target": "node",
+              "trialIds": [
+                "ae1f5911346a01a124f02769",
+                "53a48ace9d65683d94c9b7e7",
+                "d03b61cd642ee7cf993db8ba",
+                "e1fff25e1a973da73028658f"
+              ],
+              "version": "ts-ast-v1"
+            }
+          ],
+          "unselectedExports": {
+            "node": {
+              "compareDatumPresentationOrder": "compareDatumPresentationOrder"
+            }
+          },
+          "unselectedSpecificationLayers": [
+            "law",
+            "vocabulary",
+            "witness"
+          ]
+        },
+        "trials": [
+          {
+            "after": "(occurrences).slice(1)",
+            "before": "occurrences",
+            "column": 13,
+            "counterexample": {
+              "actual": -1,
+              "allowed": [
+                0
+              ],
+              "id": "phaseIndex/first",
+              "inCodomain": true,
+              "input": [
+                "a"
+              ],
+              "operation": "phaseIndex"
+            },
+            "export": "phaseIndex",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "676105520db10352ccb108b3",
+            "layer": "production",
+            "line": 48,
+            "observedDigest": "eb1210d54553adae61702d9ce6ce0c552c5a1bf0aa756a9765c3585ed30b7f9d",
+            "operator": "omit-first",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "+",
+            "before": "-",
+            "column": 31,
+            "counterexample": {
+              "actual": 1,
+              "allowed": [
+                -1
+              ],
+              "id": "phaseIndex/empty",
+              "inCodomain": true,
+              "input": [],
+              "operation": "phaseIndex"
+            },
+            "export": "phaseIndex",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "f06e9d70df8fc74052cf5f57",
+            "layer": "production",
+            "line": 48,
+            "observedDigest": "42ef233561aba937e4039e2a5afbf396b7546039cba5c835d2b79b142a14168b",
+            "operator": "arithmetic",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "0",
+            "before": "1",
+            "column": 33,
+            "counterexample": {
+              "actual": 0,
+              "allowed": [
+                -1
+              ],
+              "id": "phaseIndex/empty",
+              "inCodomain": true,
+              "input": [],
+              "operation": "phaseIndex"
+            },
+            "export": "phaseIndex",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "072fdb3eac1228eabf6290e5",
+            "layer": "production",
+            "line": 48,
+            "observedDigest": "07ab6f8bbc2773ea8188895413723a5779b83b61efac25708d04bbab0857f624",
+            "operator": "decrement",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "2",
+            "before": "1",
+            "column": 33,
+            "counterexample": {
+              "actual": -2,
+              "allowed": [
+                -1
+              ],
+              "id": "phaseIndex/empty",
+              "inCodomain": true,
+              "input": [],
+              "operation": "phaseIndex"
+            },
+            "export": "phaseIndex",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "ceb94cb81b51227bb7961258",
+            "layer": "production",
+            "line": 48,
+            "observedDigest": "1723bff60dc801e692b39d34023f3ff419634e6c0c939d14e4fa7d449333810d",
+            "operator": "increment",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "<=",
+            "before": "<",
+            "column": 39,
+            "counterexample": {
+              "actual": -1,
+              "allowed": [
+                0
+              ],
+              "id": "compareCreatedAt/same",
+              "inCodomain": true,
+              "input": {
+                "left": {
+                  "createdAt": "2025-01-01T00:00:00Z"
+                },
+                "right": {
+                  "createdAt": "2025-01-01T00:00:00Z"
+                }
+              },
+              "operation": "compareCreatedAt"
+            },
+            "export": "compareCreatedAt",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "07fa29dd2ba8d4ed8daa9ac5",
+            "layer": "production",
+            "line": 16,
+            "observedDigest": "8ff72718683ed5f58a756eae4a3c8f86171424521d693217568707356c11ba0a",
+            "operator": "relation",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "(-2)",
+            "before": "-1",
+            "column": 11,
+            "counterexample": {
+              "actual": -2,
+              "allowed": [
+                -1
+              ],
+              "id": "compareCreatedAt/one-nanosecond",
+              "inCodomain": true,
+              "input": {
+                "left": {
+                  "createdAt": "2025-01-01T00:00:00Z"
+                },
+                "right": {
+                  "createdAt": "2025-01-01T00:00:00.000000001Z"
+                }
+              },
+              "operation": "compareCreatedAt"
+            },
+            "export": "compareCreatedAt",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "a1a96319fd9213af60dcb0c5",
+            "layer": "production",
+            "line": 17,
+            "observedDigest": "44223809f5dcc3a38ac2f693cebeb07ed42f5b11d6508e8e61600e92b52fffd0",
+            "operator": "decrement",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "0",
+            "before": "-1",
+            "column": 11,
+            "counterexample": {
+              "actual": 0,
+              "allowed": [
+                -1
+              ],
+              "id": "compareCreatedAt/one-nanosecond",
+              "inCodomain": true,
+              "input": {
+                "left": {
+                  "createdAt": "2025-01-01T00:00:00Z"
+                },
+                "right": {
+                  "createdAt": "2025-01-01T00:00:00.000000001Z"
+                }
+              },
+              "operation": "compareCreatedAt"
+            },
+            "export": "compareCreatedAt",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "07eacb14c87585c9beb8b210",
+            "layer": "production",
+            "line": 17,
+            "observedDigest": "859e1ca15b510f74a0335fdf4d498764a40af392db9eb68dc0014f266b3734b8",
+            "operator": "increment",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": ">=",
+            "before": ">",
+            "column": 45,
+            "counterexample": {
+              "actual": 1,
+              "allowed": [
+                0
+              ],
+              "id": "compareCreatedAt/same",
+              "inCodomain": true,
+              "input": {
+                "left": {
+                  "createdAt": "2025-01-01T00:00:00Z"
+                },
+                "right": {
+                  "createdAt": "2025-01-01T00:00:00Z"
+                }
+              },
+              "operation": "compareCreatedAt"
+            },
+            "export": "compareCreatedAt",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "45f2c3a73b8250f24dfa5718",
+            "layer": "production",
+            "line": 18,
+            "observedDigest": "27aecb8e38a443766220971a0a8ab89b766163d64f7f7bc245a0a778b8c6f7a0",
+            "operator": "relation",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "0",
+            "before": "1",
+            "column": 13,
+            "counterexample": {
+              "actual": 0,
+              "allowed": [
+                1
+              ],
+              "id": "compareCreatedAt/nanosecond-reversed",
+              "inCodomain": true,
+              "input": {
+                "left": {
+                  "createdAt": "2025-01-01T00:00:00.000000001Z"
+                },
+                "right": {
+                  "createdAt": "2025-01-01T00:00:00Z"
+                }
+              },
+              "operation": "compareCreatedAt"
+            },
+            "export": "compareCreatedAt",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "2339670acfa7c0f6ec75ef50",
+            "layer": "production",
+            "line": 19,
+            "observedDigest": "1680693557568215a153765b34064122ec99c4b8d909a159e5c3cde27c20b4eb",
+            "operator": "decrement",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "2",
+            "before": "1",
+            "column": 13,
+            "counterexample": {
+              "actual": 2,
+              "allowed": [
+                1
+              ],
+              "id": "compareCreatedAt/nanosecond-reversed",
+              "inCodomain": true,
+              "input": {
+                "left": {
+                  "createdAt": "2025-01-01T00:00:00.000000001Z"
+                },
+                "right": {
+                  "createdAt": "2025-01-01T00:00:00Z"
+                }
+              },
+              "operation": "compareCreatedAt"
+            },
+            "export": "compareCreatedAt",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "7d8157f06685517276e4ca3e",
+            "layer": "production",
+            "line": 19,
+            "observedDigest": "03bff0937e84a0451831402cc9a5d03a98dfedfafeae1feed607660354718d94",
+            "operator": "increment",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "(-1)",
+            "before": "0",
+            "column": 13,
+            "counterexample": {
+              "actual": -1,
+              "allowed": [
+                0
+              ],
+              "id": "compareCreatedAt/same",
+              "inCodomain": true,
+              "input": {
+                "left": {
+                  "createdAt": "2025-01-01T00:00:00Z"
+                },
+                "right": {
+                  "createdAt": "2025-01-01T00:00:00Z"
+                }
+              },
+              "operation": "compareCreatedAt"
+            },
+            "export": "compareCreatedAt",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "9e5755b9d50dec7fa4ab1af9",
+            "layer": "production",
+            "line": 20,
+            "observedDigest": "8ff72718683ed5f58a756eae4a3c8f86171424521d693217568707356c11ba0a",
+            "operator": "decrement",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "1",
+            "before": "0",
+            "column": 13,
+            "counterexample": {
+              "actual": 1,
+              "allowed": [
+                0
+              ],
+              "id": "compareCreatedAt/same",
+              "inCodomain": true,
+              "input": {
+                "left": {
+                  "createdAt": "2025-01-01T00:00:00Z"
+                },
+                "right": {
+                  "createdAt": "2025-01-01T00:00:00Z"
+                }
+              },
+              "operation": "compareCreatedAt"
+            },
+            "export": "compareCreatedAt",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "f68dc09cf1c5aec2f9004032",
+            "layer": "production",
+            "line": 20,
+            "observedDigest": "27aecb8e38a443766220971a0a8ab89b766163d64f7f7bc245a0a778b8c6f7a0",
+            "operator": "increment",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "([...boundaries]).slice(1)",
+            "before": "[...boundaries]",
+            "column": 5,
+            "counterexample": {
+              "actual": "2025-01-01T00:00:01Z",
+              "allowed": [
+                "2025-03-01T07:08:09Z"
+              ],
+              "cleanObservation": "2025-03-01T07:08:09Z",
+              "id": "settledAt/latest-first",
+              "inCodomain": true,
+              "input": [
+                {
+                  "createdAt": "2025-03-01T07:08:09Z"
+                },
+                {
+                  "createdAt": "2025-01-01T00:00:01Z"
+                },
+                {
+                  "createdAt": "2024-12-31T23:59:59.999999999Z"
+                },
+                {
+                  "createdAt": "2025-01-01T00:00:00.1Z"
+                }
+              ],
+              "isolatedReplay": true,
+              "operation": "settledAt"
+            },
+            "export": "settledAt",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "ae1f5911346a01a124f02769",
+            "layer": "production",
+            "line": 51,
+            "observedDigest": "eb632b6c2f94af5ef27fc08a0c9e57cf3b40f909e0cb241d05fc95d7494f898d",
+            "operator": "omit-first",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "([...boundaries])",
+            "before": "[...boundaries].sort(compareCreatedAt)",
+            "column": 5,
+            "counterexample": {
+              "actual": "2025-01-01T00:00:00.1Z",
+              "allowed": [
+                "2025-03-01T07:08:09Z"
+              ],
+              "id": "settledAt/latest-first",
+              "inCodomain": true,
+              "input": [
+                {
+                  "createdAt": "2025-03-01T07:08:09Z"
+                },
+                {
+                  "createdAt": "2025-01-01T00:00:01Z"
+                },
+                {
+                  "createdAt": "2024-12-31T23:59:59.999999999Z"
+                },
+                {
+                  "createdAt": "2025-01-01T00:00:00.1Z"
+                }
+              ],
+              "operation": "settledAt"
+            },
+            "export": "settledAt",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "53a48ace9d65683d94c9b7e7",
+            "layer": "production",
+            "line": 51,
+            "observedDigest": "eaa1e4f0de56a907bd27e77687853a07a2a5f28061623e97381155da2dc27ec1",
+            "operator": "omit-order",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "(-2)",
+            "before": "-1",
+            "column": 47,
+            "counterexample": {
+              "actual": "2025-01-01T00:00:01Z",
+              "allowed": [
+                "2025-03-01T07:08:09Z"
+              ],
+              "cleanObservation": "2025-03-01T07:08:09Z",
+              "id": "settledAt/latest-first",
+              "inCodomain": true,
+              "input": [
+                {
+                  "createdAt": "2025-03-01T07:08:09Z"
+                },
+                {
+                  "createdAt": "2025-01-01T00:00:01Z"
+                },
+                {
+                  "createdAt": "2024-12-31T23:59:59.999999999Z"
+                },
+                {
+                  "createdAt": "2025-01-01T00:00:00.1Z"
+                }
+              ],
+              "isolatedReplay": true,
+              "operation": "settledAt"
+            },
+            "export": "settledAt",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "d03b61cd642ee7cf993db8ba",
+            "layer": "production",
+            "line": 51,
+            "observedDigest": "eb632b6c2f94af5ef27fc08a0c9e57cf3b40f909e0cb241d05fc95d7494f898d",
+            "operator": "decrement",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "0",
+            "before": "-1",
+            "column": 47,
+            "counterexample": {
+              "actual": "2024-12-31T23:59:59.999999999Z",
+              "allowed": [
+                "2025-03-01T07:08:09Z"
+              ],
+              "id": "settledAt/latest-first",
+              "inCodomain": true,
+              "input": [
+                {
+                  "createdAt": "2025-03-01T07:08:09Z"
+                },
+                {
+                  "createdAt": "2025-01-01T00:00:01Z"
+                },
+                {
+                  "createdAt": "2024-12-31T23:59:59.999999999Z"
+                },
+                {
+                  "createdAt": "2025-01-01T00:00:00.1Z"
+                }
+              ],
+              "operation": "settledAt"
+            },
+            "export": "settledAt",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "e1fff25e1a973da73028658f",
+            "layer": "production",
+            "line": 51,
+            "observedDigest": "440a8e7768b650963817470f194c7c0cfa77760ccf12cdf8c345267ab000feff",
+            "operator": "increment",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          }
+        ],
+        "undecidedLaws": {}
+      },
+      "loadedFiles": [
+        "libraries/canonical-bytes/dist/src/index.js",
+        "libraries/data-model/core/ontology/dist/src/containers.js",
+        "libraries/data-model/core/ontology/dist/src/data.js",
+        "libraries/data-model/core/ontology/dist/src/identity.js",
+        "libraries/data-model/core/ontology/dist/src/index.js",
+        "libraries/data-model/core/ontology/dist/src/merge.js",
+        "libraries/data-model/core/ontology/dist/src/note-meta.js",
+        "libraries/data-model/core/ontology/dist/src/phase.js",
+        "libraries/data-model/core/ontology/dist/src/workflow-phase.js",
+        "libraries/data-model/core/ontology/dist/src/workflow.js",
+        "libraries/sha256/dist/src/index.js"
+      ],
+      "nodeImplementation": {
+        "blocks": {
+          "covered": 10,
+          "total": 10
+        },
+        "branches": {
+          "covered": 26,
+          "total": 26
+        },
+        "functions": {
+          "covered": 5,
+          "total": 43
+        },
+        "kind": "node-v8",
+        "lines": {
+          "covered": 110,
+          "total": 244
+        },
+        "unloadedFiles": [
+          "libraries/data-model/core/ontology/dist/src/entity.js"
+        ]
+      },
+      "observations": {
+        "node": "28e2320b12bdb1e54adfd0e893ddd714d6aba430fb7cb854513fc2efa4651860"
+      },
+      "projectionDigest": "bca107639d663e51b53aed477cfda125be8551e6a7ec2637da42ca35ab335f8c"
+    },
+    "phase": {
+      "campaign": {
+        "adequate": true,
+        "counts": {
+          "detected": 24,
+          "invalid": 1
+        },
+        "duplicates": 0,
+        "gaps": [],
+        "scope": {
+          "extent": "declared first-order sites only",
+          "selected": [
+            {
+              "definition": "amount",
+              "discovered": 1,
+              "file": "Phase.fst",
+              "layer": "vocabulary",
+              "module": "Phase",
+              "target": "specification",
+              "trialIds": [
+                "899b7b2ff1517ca3a08d4f1a"
+              ],
+              "version": "fst-ast-v1"
+            },
+            {
+              "definition": "empty_law",
+              "discovered": 3,
+              "file": "Phase.fst",
+              "layer": "law",
+              "module": "Phase",
+              "target": "specification",
+              "trialIds": [
+                "fc7745331477adf4f6c6536c",
+                "212ce7a675c71f98fbec911a",
+                "a7dae50088832ace82c3c817"
+              ],
+              "version": "fst-ast-v1"
+            },
+            {
+              "discovered": 21,
+              "export": "phase",
+              "file": "libraries/data-model/core/ontology/src/phase.ts",
+              "layer": "production",
+              "target": "node",
+              "trialIds": [
+                "246b653c43409848a8da03c2",
+                "a13894fdeec7eefeeb9a7ea9",
+                "d9cab81d71e72a4d69f0b4d7",
+                "b28b4a150eb82634976fcd61",
+                "13fe726b962ccaf38fdbd3d4",
+                "0de74f04fd66186f8eb84148",
+                "f69255b7771fe8ea4c0642a4",
+                "5d34a202ecbbba499baf6fd4",
+                "814f49468c3275c4f5ef0a8b",
+                "761c29c62133df46e2352023",
+                "c1810f8724765f7bfa954328",
+                "a9688f2e22486a0da04468b8",
+                "8195c660b78d914893de3e6c",
+                "89919c4e6cb17edcfc98c049",
+                "38675fcd44d9c2cc6b920f27",
+                "91a545c67be4fda1dd6e13ad",
+                "b6c62d8b2b0ff67069f3a14d",
+                "68f4a61a4921d46aa56aca1f",
+                "164354b660ed607d9fb83968",
+                "a0385309d1a02cb8fdcbc849",
+                "eabe90ad96e8e0b591b263fe"
+              ],
+              "version": "ts-ast-v1"
+            }
+          ],
+          "unselectedExports": {
+            "jsc": {
+              "phase": "phase"
+            },
+            "quickjs": {
+              "phase": "phase"
+            }
+          },
+          "unselectedSpecificationLayers": [
+            "witness"
+          ]
+        },
+        "trials": [
+          {
+            "after": "1",
+            "before": "0",
+            "changed": {
+              "expected": "4d4a39ceb03188cbafe07a7ee449b6dfa1bc2741b893d10d7220d8ddcac68e30"
+            },
+            "column": 69,
+            "definition": "amount",
+            "file": "Phase.fst",
+            "id": "899b7b2ff1517ca3a08d4f1a",
+            "layer": "vocabulary",
+            "line": 9,
+            "module": "Phase",
+            "operation": "phase",
+            "operator": "increment",
+            "property": "absolute results for every fixture",
+            "sourceDigest": "391f3f79a74820fe9abcd4290261a27612b6c2d86bb206e589471ed780f687bb",
+            "status": "detected",
+            "target": "specification",
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "&&",
+            "baseline": [
+              true,
+              true,
+              true
+            ],
+            "before": "||",
+            "case": "empty",
+            "changed": {},
+            "column": 46,
+            "definition": "empty_law",
+            "file": "Phase.fst",
+            "id": "fc7745331477adf4f6c6536c",
+            "input": [],
+            "layer": "law",
+            "line": 48,
+            "module": "Phase",
+            "operation": "phase",
+            "operator": "connective",
+            "probeModule": "Deliveries",
+            "proofDiagnostic": "Invariance: * Error 19 at Invariance.fst(38,54-38,72):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also Invariance.fst(38,30-38,51)\n\n1 error was reported (see above)\n",
+            "sourceDigest": "391f3f79a74820fe9abcd4290261a27612b6c2d86bb206e589471ed780f687bb",
+            "status": "detected",
+            "target": "specification",
+            "value": 0,
+            "variant": [
+              false,
+              true,
+              true
+            ],
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "<>",
+            "baseline": [
+              true,
+              true,
+              true
+            ],
+            "before": "=",
+            "case": "empty",
+            "changed": {},
+            "column": 51,
+            "definition": "empty_law",
+            "file": "Phase.fst",
+            "id": "212ce7a675c71f98fbec911a",
+            "input": [],
+            "layer": "law",
+            "line": 48,
+            "module": "Phase",
+            "operation": "phase",
+            "operator": "equality",
+            "probeModule": "Deliveries",
+            "proofDiagnostic": "Invariance: * Error 19 at Invariance.fst(38,54-38,72):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also Invariance.fst(38,30-38,51)\n\n1 error was reported (see above)\n",
+            "sourceDigest": "391f3f79a74820fe9abcd4290261a27612b6c2d86bb206e589471ed780f687bb",
+            "status": "detected",
+            "target": "specification",
+            "value": 0,
+            "variant": [
+              false,
+              true,
+              true
+            ],
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "1",
+            "baseline": [
+              true,
+              true,
+              true
+            ],
+            "before": "0",
+            "case": "empty",
+            "changed": {},
+            "column": 53,
+            "definition": "empty_law",
+            "file": "Phase.fst",
+            "id": "a7dae50088832ace82c3c817",
+            "input": [],
+            "layer": "law",
+            "line": 48,
+            "module": "Phase",
+            "operation": "phase",
+            "operator": "increment",
+            "probeModule": "Deliveries",
+            "proofDiagnostic": "Invariance: * Error 19 at Invariance.fst(38,54-38,72):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also Invariance.fst(38,30-38,51)\n\n1 error was reported (see above)\n",
+            "sourceDigest": "391f3f79a74820fe9abcd4290261a27612b6c2d86bb206e589471ed780f687bb",
+            "status": "detected",
+            "target": "specification",
+            "value": 0,
+            "variant": [
+              false,
+              true,
+              true
+            ],
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "(rows).slice(1)",
+            "before": "rows",
+            "column": 23,
+            "counterexample": {
+              "actual": 0,
+              "decoded": true,
+              "examples": [
+                1
+              ],
+              "failedLaws": [
+                "6.1.11.2"
+              ],
+              "id": "phase/single",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "246b653c43409848a8da03c2",
+            "layer": "production",
+            "line": 35,
+            "observedDigest": "26a35a471d6f5907ccdf0ee65485adccc317a7e98e6d626cbf3895ab8a8c519c",
+            "operator": "omit-first",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "!(row.delta)",
+            "before": "row.delta === undefined",
+            "column": 13,
+            "counterexample": {
+              "actual": 1,
+              "decoded": true,
+              "examples": [
+                0
+              ],
+              "failedLaws": [
+                "6.1.11.1"
+              ],
+              "id": "phase/zero-elsewhere",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                },
+                {
+                  "datum": "z",
+                  "delta": 0,
+                  "node": "B"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "a13894fdeec7eefeeb9a7ea9",
+            "layer": "production",
+            "line": 36,
+            "observedDigest": "2fb4a18a4c028e499e86b367ffffa2136371b2e981fd2e89d5ecda4aa98a1427",
+            "operator": "truthiness",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "!==",
+            "before": "===",
+            "column": 23,
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "d9cab81d71e72a4d69f0b4d7",
+            "layer": "production",
+            "line": 36,
+            "operator": "relation",
+            "reason": "Building ontology failed\nsrc/phase.ts(38,29): error TS2345: Argument of type 'undefined' is not assignable to parameter of type 'number'.\n",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "invalid",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "(new Map<TDatumId, number>())",
+            "before": "held.get(row.node) ?? new Map<TDatumId, number>()",
+            "column": 22,
+            "counterexample": {
+              "actual": 1,
+              "decoded": true,
+              "examples": [
+                2
+              ],
+              "failedLaws": [
+                "6.1.11.2"
+              ],
+              "id": "phase/sum-within-node",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                },
+                {
+                  "datum": "y",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "b28b4a150eb82634976fcd61",
+            "layer": "production",
+            "line": 37,
+            "observedDigest": "9312b056038ed1b335776cbd925c8bd5524328e77e2f555c24a6caf1c4f63f21",
+            "operator": "always-fallback",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "datum",
+            "before": "node",
+            "column": 35,
+            "counterexample": {
+              "actual": 1,
+              "decoded": true,
+              "examples": [
+                2
+              ],
+              "failedLaws": [
+                "6.1.11.2"
+              ],
+              "id": "phase/sum-within-node",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                },
+                {
+                  "datum": "y",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "13fe726b962ccaf38fdbd3d4",
+            "layer": "production",
+            "line": 37,
+            "observedDigest": "73e5d5db375a227e12a5c1387e6c893de9cb320b982ae3869cba29e5fc067723",
+            "operator": "peer-field",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": ";",
+            "before": "node.set(row.datum, row.delta);",
+            "column": 9,
+            "counterexample": {
+              "actual": 0,
+              "decoded": true,
+              "examples": [
+                1
+              ],
+              "failedLaws": [
+                "6.1.11.2"
+              ],
+              "id": "phase/single",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "0de74f04fd66186f8eb84148",
+            "layer": "production",
+            "line": 38,
+            "observedDigest": "19424010bbc28612a9fa420a507c51dcde15e890609c5ae99194fff4c3521a30",
+            "operator": "omit-write",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "node",
+            "before": "datum",
+            "column": 22,
+            "counterexample": {
+              "actual": 1,
+              "decoded": true,
+              "examples": [
+                2
+              ],
+              "failedLaws": [
+                "6.1.11.2"
+              ],
+              "id": "phase/sum-within-node",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                },
+                {
+                  "datum": "y",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "f69255b7771fe8ea4c0642a4",
+            "layer": "production",
+            "line": 38,
+            "observedDigest": "9312b056038ed1b335776cbd925c8bd5524328e77e2f555c24a6caf1c4f63f21",
+            "operator": "peer-field",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "(node.get(row.datum) ?? 0) + (row.delta)",
+            "before": "row.delta",
+            "column": 29,
+            "counterexample": {
+              "actual": 4,
+              "decoded": true,
+              "examples": [
+                2
+              ],
+              "failedLaws": [
+                "6.1.11.1",
+                "6.1.11.2"
+              ],
+              "id": "phase/replay-single-node",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                },
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                },
+                {
+                  "datum": "y",
+                  "delta": 1,
+                  "node": "A"
+                },
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "5d34a202ecbbba499baf6fd4",
+            "layer": "production",
+            "line": 38,
+            "observedDigest": "c0a958bbd14d98ab0b4d67b886b1843dcbec57680ff3cbd2002cf396723bc722",
+            "operator": "accumulate-write",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": ";",
+            "before": "held.set(row.node, node);",
+            "column": 9,
+            "counterexample": {
+              "actual": 0,
+              "decoded": true,
+              "examples": [
+                1
+              ],
+              "failedLaws": [
+                "6.1.11.2"
+              ],
+              "id": "phase/single",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "814f49468c3275c4f5ef0a8b",
+            "layer": "production",
+            "line": 39,
+            "observedDigest": "19424010bbc28612a9fa420a507c51dcde15e890609c5ae99194fff4c3521a30",
+            "operator": "omit-write",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "datum",
+            "before": "node",
+            "column": 22,
+            "counterexample": {
+              "actual": 1,
+              "decoded": true,
+              "examples": [
+                2
+              ],
+              "failedLaws": [
+                "6.1.11.2"
+              ],
+              "id": "phase/sum-within-node",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                },
+                {
+                  "datum": "y",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "761c29c62133df46e2352023",
+            "layer": "production",
+            "line": 39,
+            "observedDigest": "9312b056038ed1b335776cbd925c8bd5524328e77e2f555c24a6caf1c4f63f21",
+            "operator": "peer-field",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "([...held.values()]).slice(1)",
+            "before": "[...held.values()]",
+            "column": 18,
+            "counterexample": {
+              "actual": 0,
+              "decoded": true,
+              "examples": [
+                1
+              ],
+              "failedLaws": [
+                "6.1.11.2"
+              ],
+              "id": "phase/single",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "c1810f8724765f7bfa954328",
+            "layer": "production",
+            "line": 41,
+            "observedDigest": "af80e0e6e77b8aadf6b1d11fa09e0a0ae51297a0c184ceff6cc5b4fd86136200",
+            "operator": "omit-first",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "([...node.values()]).slice(1)",
+            "before": "[...node.values()]",
+            "column": 9,
+            "counterexample": {
+              "actual": 0,
+              "decoded": true,
+              "examples": [
+                1
+              ],
+              "failedLaws": [
+                "6.1.11.2"
+              ],
+              "id": "phase/single",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "a9688f2e22486a0da04468b8",
+            "layer": "production",
+            "line": 42,
+            "observedDigest": "5bb64d65577a89b718aff5c4ed5b5c5ec640222c9d7fed92857e9466ee5eef43",
+            "operator": "omit-first",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "-",
+            "before": "+",
+            "column": 55,
+            "counterexample": {
+              "actual": -1,
+              "decoded": true,
+              "examples": [
+                1
+              ],
+              "failedLaws": [
+                "6.1.11.2"
+              ],
+              "id": "phase/single",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "8195c660b78d914893de3e6c",
+            "layer": "production",
+            "line": 42,
+            "observedDigest": "c77996c7a1c15812e050566e0f115d6e51e7b324a7732e4fbf4d3fda5d51abea",
+            "operator": "arithmetic",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "(-1)",
+            "before": "0",
+            "column": 64,
+            "counterexample": {
+              "actual": 0,
+              "decoded": true,
+              "examples": [
+                1
+              ],
+              "failedLaws": [
+                "6.1.11.2"
+              ],
+              "id": "phase/single",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "89919c4e6cb17edcfc98c049",
+            "layer": "production",
+            "line": 42,
+            "observedDigest": "309bcddef85df4ae3508820481796dc0128d414707803424288951d7a754e938",
+            "operator": "decrement",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "1",
+            "before": "0",
+            "column": 64,
+            "counterexample": {
+              "actual": 2,
+              "decoded": true,
+              "examples": [
+                1
+              ],
+              "failedLaws": [
+                "6.1.11.1",
+                "6.1.11.2"
+              ],
+              "id": "phase/single",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "38675fcd44d9c2cc6b920f27",
+            "layer": "production",
+            "line": 42,
+            "observedDigest": "eca23c6179ccdf43813221e10af8734c77adffa6ecbcccdd0f73127415785c23",
+            "operator": "increment",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "!==",
+            "before": "===",
+            "column": 24,
+            "counterexample": {
+              "actual": {
+                "$": "number",
+                "value": "Infinity"
+              },
+              "decoded": false,
+              "examples": [
+                0
+              ],
+              "id": "phase/empty",
+              "inCodomain": false,
+              "input": [],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "91a545c67be4fda1dd6e13ad",
+            "layer": "production",
+            "line": 44,
+            "observedDigest": "ca23efc59951f4a964aad46cd547076772c6b23bce24eb666b089d355ac1a1ce",
+            "operator": "relation",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "(-1)",
+            "before": "0",
+            "column": 28,
+            "counterexample": {
+              "actual": {
+                "$": "number",
+                "value": "Infinity"
+              },
+              "decoded": false,
+              "examples": [
+                0
+              ],
+              "id": "phase/empty",
+              "inCodomain": false,
+              "input": [],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "b6c62d8b2b0ff67069f3a14d",
+            "layer": "production",
+            "line": 44,
+            "observedDigest": "16c509a181babb41853aece7eb1fb43c6b43bff3645488d3acab3cf3c3274222",
+            "operator": "decrement",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "1",
+            "before": "0",
+            "column": 28,
+            "counterexample": {
+              "actual": {
+                "$": "number",
+                "value": "Infinity"
+              },
+              "decoded": false,
+              "examples": [
+                0
+              ],
+              "id": "phase/empty",
+              "inCodomain": false,
+              "input": [],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "68f4a61a4921d46aa56aca1f",
+            "layer": "production",
+            "line": 44,
+            "observedDigest": "87f7665268067aa59b7333572d3f283de383d47dbfd25ca81dfedb326b0faf0f",
+            "operator": "increment",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "(-1)",
+            "before": "0",
+            "column": 32,
+            "counterexample": {
+              "actual": -1,
+              "decoded": true,
+              "examples": [
+                0
+              ],
+              "failedLaws": [
+                "6.1.14"
+              ],
+              "id": "phase/empty",
+              "inCodomain": true,
+              "input": [],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "164354b660ed607d9fb83968",
+            "layer": "production",
+            "line": 44,
+            "observedDigest": "c6584aad11ff51911c9782f5bf86cf847f881390926f69d244cb3a78a476bb5e",
+            "operator": "decrement",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "1",
+            "before": "0",
+            "column": 32,
+            "counterexample": {
+              "actual": 1,
+              "decoded": true,
+              "examples": [
+                0
+              ],
+              "failedLaws": [
+                "6.1.14"
+              ],
+              "id": "phase/empty",
+              "inCodomain": true,
+              "input": [],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "a0385309d1a02cb8fdcbc849",
+            "layer": "production",
+            "line": 44,
+            "observedDigest": "b7e96586d3b1e396f39d839a31b9dcd13023f4dd927492c13ed1e405666bb54c",
+            "operator": "increment",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "max",
+            "before": "min",
+            "column": 41,
+            "counterexample": {
+              "actual": 2,
+              "decoded": true,
+              "examples": [
+                1
+              ],
+              "failedLaws": [
+                "6.1.11.1"
+              ],
+              "id": "phase/shared-contribution",
+              "inCodomain": true,
+              "input": [
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "A"
+                },
+                {
+                  "datum": "y",
+                  "delta": 1,
+                  "node": "A"
+                },
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "B"
+                },
+                {
+                  "datum": "x",
+                  "delta": 1,
+                  "node": "B"
+                }
+              ],
+              "operation": "phase"
+            },
+            "export": "phase",
+            "file": "libraries/data-model/core/ontology/src/phase.ts",
+            "id": "eabe90ad96e8e0b591b263fe",
+            "layer": "production",
+            "line": 44,
+            "observedDigest": "3e921dc9aff8f6d679cc13f7c247b9fbe66d775317324ef6be57d850d181ac9f",
+            "operator": "extremum",
+            "sourceDigest": "a2baf7dce4fc7a597af68c2d2ef00ae055a6eb1fed856aa92220d89373a2fa2b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          }
+        ],
+        "undecidedLaws": {}
+      },
+      "loadedFiles": [
+        "libraries/canonical-bytes/dist/src/index.js",
+        "libraries/data-model/core/ontology/dist/src/containers.js",
+        "libraries/data-model/core/ontology/dist/src/data.js",
+        "libraries/data-model/core/ontology/dist/src/identity.js",
+        "libraries/data-model/core/ontology/dist/src/index.js",
+        "libraries/data-model/core/ontology/dist/src/merge.js",
+        "libraries/data-model/core/ontology/dist/src/note-meta.js",
+        "libraries/data-model/core/ontology/dist/src/phase.js",
+        "libraries/data-model/core/ontology/dist/src/workflow-phase.js",
+        "libraries/data-model/core/ontology/dist/src/workflow.js",
+        "libraries/sha256/dist/src/index.js"
+      ],
+      "nodeImplementation": {
+        "blocks": {
+          "covered": 6,
+          "total": 6
+        },
+        "branches": {
+          "covered": 20,
+          "total": 20
+        },
+        "functions": {
+          "covered": 3,
+          "total": 45
+        },
+        "kind": "node-v8",
+        "lines": {
+          "covered": 110,
+          "total": 244
+        },
+        "unloadedFiles": [
+          "libraries/data-model/core/ontology/dist/src/entity.js"
+        ]
+      },
+      "observations": {
+        "jsc": "b812f0e9b2a28b23148d0cb9e1c8c036272464a3c31bf86bd82c0eb280640e9a",
+        "node": "b812f0e9b2a28b23148d0cb9e1c8c036272464a3c31bf86bd82c0eb280640e9a",
+        "quickjs": "b812f0e9b2a28b23148d0cb9e1c8c036272464a3c31bf86bd82c0eb280640e9a"
+      },
+      "projectionDigest": "b5d20d22a9bd1e8a86ded1b10256e723e6eb20b67e2eb739c1b11f7d2cd88f66"
+    },
+    "policy": {
+      "campaign": {
+        "adequate": true,
+        "counts": {
+          "detected": 13,
+          "invalid": 4,
+          "reviewed-equivalent": 4
+        },
+        "duplicates": 0,
+        "gaps": [],
+        "scope": {
+          "extent": "declared first-order sites only",
+          "selected": [
+            {
+              "definition": "terminal",
+              "discovered": 1,
+              "file": "Policy.fst",
+              "layer": "vocabulary",
+              "module": "Policy",
+              "target": "specification",
+              "trialIds": [
+                "ac75221aa184ee7e02e905e5"
+              ],
+              "version": "fst-ast-v1"
+            },
+            {
+              "definition": "display",
+              "discovered": 6,
+              "file": "Policy.fst",
+              "layer": "witness",
+              "module": "Policy",
+              "target": "specification",
+              "trialIds": [
+                "5bec60de2b860416871ee554",
+                "fbb3c67787d4260ca03c5381",
+                "abc3cf129dc388a036d899f6",
+                "6ed0faedc89902e9e5cfbbbc",
+                "8391b20ad5049b7fe5257f51",
+                "67eeca886a114942431141f0"
+              ],
+              "version": "fst-ast-v1"
+            },
+            {
+              "discovered": 6,
+              "export": "configuredRole",
+              "file": "libraries/data-model/core/configuration/src/policy.ts",
+              "layer": "production",
+              "target": "node",
+              "trialIds": [
+                "03cb49cabc6d1486a0aed8a2",
+                "f3c1cf4b8131859a2b1286e7",
+                "fb2e46624e135d3b41835168",
+                "fee64e68c54bfa9d7f086acf",
+                "3d5c403927e781d5ea21bd74",
+                "073be8bc4c7dda965a2cee9d"
+              ],
+              "version": "ts-ast-v1"
+            },
+            {
+              "discovered": 8,
+              "export": "phasePresentation",
+              "file": "libraries/data-model/applied/local-data/src/labels.ts",
+              "layer": "production",
+              "target": "node",
+              "trialIds": [
+                "ed09a1fb0c5ab343501e1996",
+                "5972d6de68a3254c0c4f2e09",
+                "e186ce2e72ea5ea1cde84f14",
+                "fe24c13d289563466159db21",
+                "1716d1857dde1ddb53892982",
+                "2dbccffc6ae27a38ab296852",
+                "7f4b1d6714f580dabd924ebf",
+                "6c045863f67e0aaa25fdb06d"
+              ],
+              "version": "ts-ast-v1"
+            }
+          ],
+          "unselectedExports": {},
+          "unselectedSpecificationLayers": [
+            "law"
+          ]
+        },
+        "trials": [
+          {
+            "after": "<>",
+            "baseline": [
+              true,
+              false,
+              true
+            ],
+            "before": "=",
+            "case": "empty/0",
+            "changed": {},
+            "column": 37,
+            "definition": "terminal",
+            "file": "Policy.fst",
+            "id": "ac75221aa184ee7e02e905e5",
+            "input": {
+              "configuration": {
+                "capabilities": {},
+                "configuration_id": "empty",
+                "roles": []
+              },
+              "position": 0
+            },
+            "layer": "vocabulary",
+            "line": 42,
+            "module": "Policy",
+            "operation": "configuredRole",
+            "operator": "equality",
+            "proofDiagnostic": "* Error 19 at Theorems.fst(17,2-17,34):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also Theorems.fst(15,10-16,31)\n\n1 error was reported (see above)\n",
+            "sourceDigest": "a89e0cc93294c05f87d94f94dfd3fe8f48d72a77ae33877b70694340d5a335fb",
+            "status": "detected",
+            "target": "specification",
+            "value": "other",
+            "variant": [
+              true,
+              true,
+              true
+            ],
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "((s.grants.commit) || true)",
+            "before": "s.grants.commit",
+            "changed": {
+              "expected": "01dae39852b6e742533c02c988ad7a881a0d1493eb2b70d54e95b2212de38e88",
+              "probes": true
+            },
+            "column": 43,
+            "definition": "display",
+            "file": "Policy.fst",
+            "id": "5bec60de2b860416871ee554",
+            "layer": "witness",
+            "line": 32,
+            "module": "Policy",
+            "operation": "phasePresentation",
+            "operator": "weaken-conjunct",
+            "proofDiagnostic": "* Error 19 at Theorems.fst(23,2-27,36):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also Theorems.fst(20,10-22,32)\n\n1 error was reported (see above)\n",
+            "property": "neither capability",
+            "sourceDigest": "a89e0cc93294c05f87d94f94dfd3fe8f48d72a77ae33877b70694340d5a335fb",
+            "status": "detected",
+            "target": "specification",
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "||",
+            "before": "&&",
+            "changed": {
+              "expected": "896fe0f90bca4e0b7549f127a5395c6d3fbffd4fedf7aa88b2424d63615e4656",
+              "probes": true
+            },
+            "column": 59,
+            "definition": "display",
+            "file": "Policy.fst",
+            "id": "fbb3c67787d4260ca03c5381",
+            "layer": "witness",
+            "line": 32,
+            "module": "Policy",
+            "operation": "phasePresentation",
+            "operator": "connective",
+            "proofDiagnostic": "* Error 19 at Theorems.fst(23,2-27,36):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also Theorems.fst(20,10-22,32)\n\n1 error was reported (see above)\n",
+            "property": "same key reassigned",
+            "sourceDigest": "a89e0cc93294c05f87d94f94dfd3fe8f48d72a77ae33877b70694340d5a335fb",
+            "status": "detected",
+            "target": "specification",
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": " ",
+            "before": "not",
+            "changed": {
+              "expected": "ae2f63ac7a5a49711d5f95dc0ccbf27c4ae5f9acbe16c1488983e00985d24082",
+              "probes": true
+            },
+            "column": 62,
+            "definition": "display",
+            "file": "Policy.fst",
+            "id": "abc3cf129dc388a036d899f6",
+            "layer": "witness",
+            "line": 32,
+            "module": "Policy",
+            "operation": "phasePresentation",
+            "operator": "remove-negation",
+            "proofDiagnostic": "* Error 19 at Theorems.fst(23,2-27,36):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also Theorems.fst(20,10-22,32)\n\n1 error was reported (see above)\n",
+            "property": "active role labelled Closed",
+            "sourceDigest": "a89e0cc93294c05f87d94f94dfd3fe8f48d72a77ae33877b70694340d5a335fb",
+            "status": "detected",
+            "target": "specification",
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "((not s.grants.propagate) || true)",
+            "before": "not s.grants.propagate",
+            "changed": {
+              "expected": "a89dcde9d1347eb0a8640f9d0a4330bc2232b74b83035153180be0d0a653acb6",
+              "probes": true
+            },
+            "column": 62,
+            "definition": "display",
+            "file": "Policy.fst",
+            "id": "6ed0faedc89902e9e5cfbbbc",
+            "layer": "witness",
+            "line": 32,
+            "module": "Policy",
+            "operation": "phasePresentation",
+            "operator": "weaken-conjunct",
+            "proofDiagnostic": "* Error 19 at Theorems.fst(23,2-27,36):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also Theorems.fst(20,10-22,32)\n\n1 error was reported (see above)\n",
+            "property": "same key reassigned",
+            "sourceDigest": "a89e0cc93294c05f87d94f94dfd3fe8f48d72a77ae33877b70694340d5a335fb",
+            "status": "detected",
+            "target": "specification",
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "true",
+            "before": "false",
+            "changed": {
+              "expected": "9fc51fa071cc5725594b039a9f6643edfc87e3f9b01d35dac87343aee199fb4d",
+              "probes": true
+            },
+            "column": 46,
+            "definition": "display",
+            "file": "Policy.fst",
+            "id": "8391b20ad5049b7fe5257f51",
+            "layer": "witness",
+            "line": 33,
+            "module": "Policy",
+            "operation": "phasePresentation",
+            "operator": "boolean",
+            "proofDiagnostic": "* Error 19 at Theorems.fst(23,2-27,36):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also Theorems.fst(20,10-22,32)\n\n1 error was reported (see above)\n",
+            "property": "terminal has no capability",
+            "sourceDigest": "a89e0cc93294c05f87d94f94dfd3fe8f48d72a77ae33877b70694340d5a335fb",
+            "status": "detected",
+            "target": "specification",
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "true",
+            "before": "false",
+            "changed": {
+              "expected": "a6744be2d08a9ed3eedf246457409cb39f04c46b189d4a96f8d27c57908f54c2",
+              "probes": true
+            },
+            "column": 52,
+            "definition": "display",
+            "file": "Policy.fst",
+            "id": "67eeca886a114942431141f0",
+            "layer": "witness",
+            "line": 34,
+            "module": "Policy",
+            "operation": "phasePresentation",
+            "operator": "boolean",
+            "proofDiagnostic": "* Error 19 at Theorems.fst(23,2-27,36):\n  - Could not prove post-condition\n  - The SMT solver could not prove the query. Use --query_stats for more\n    details.\n  - See also Theorems.fst(20,10-22,32)\n\n1 error was reported (see above)\n",
+            "property": "unknown position",
+            "sourceDigest": "a89e0cc93294c05f87d94f94dfd3fe8f48d72a77ae33877b70694340d5a335fb",
+            "status": "detected",
+            "target": "specification",
+            "version": "fst-ast-v1"
+          },
+          {
+            "after": "((Number.isSafeInteger(roleIndex) && roleIndex >= 0) || (roleIndex < configuration.roles.length))",
+            "before": "Number.isSafeInteger(roleIndex) && roleIndex >= 0 && roleIndex < configuration.roles.length",
+            "column": 26,
+            "counterexample": null,
+            "export": "configuredRole",
+            "file": "libraries/data-model/core/configuration/src/policy.ts",
+            "id": "03cb49cabc6d1486a0aed8a2",
+            "layer": "production",
+            "line": 7,
+            "observedDigest": "333a4c04fe718aed29885ef61412bada34cd67e4bcce25f5c1e1c031dbd990a3",
+            "operator": "connective",
+            "review": {
+              "assumptions": [
+                "The position is a safe integer.",
+                "Roles form an ordinary dense array without extra indexed or inherited properties, getters or proxies."
+              ],
+              "bindingDigest": "bd0cc9699d53a78d608fc9794bb7e95a9372920cdd33c3e5f6e43437bb50e1ff",
+              "classification": "conditional-equivalence",
+              "evidence": {
+                "Theorems.fst": "6ec9bfdde3cf693a744ee6850fc54bf37e493cbba9778343db673722bde94c9b"
+              },
+              "id": "03cb49cabc6d1486a0aed8a2",
+              "reasoning": "Both disjuncts cover every valid index. All additional reads outside [0, length) yield undefined.",
+              "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0"
+            },
+            "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0",
+            "status": "reviewed-equivalent",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "((Number.isSafeInteger(roleIndex)) || (roleIndex >= 0))",
+            "before": "Number.isSafeInteger(roleIndex) && roleIndex >= 0",
+            "column": 26,
+            "counterexample": null,
+            "export": "configuredRole",
+            "file": "libraries/data-model/core/configuration/src/policy.ts",
+            "id": "f3c1cf4b8131859a2b1286e7",
+            "layer": "production",
+            "line": 7,
+            "observedDigest": "333a4c04fe718aed29885ef61412bada34cd67e4bcce25f5c1e1c031dbd990a3",
+            "operator": "connective",
+            "review": {
+              "assumptions": [
+                "The position is a safe integer.",
+                "Roles form an ordinary dense array without extra indexed or inherited properties, getters or proxies."
+              ],
+              "bindingDigest": "bd0cc9699d53a78d608fc9794bb7e95a9372920cdd33c3e5f6e43437bb50e1ff",
+              "classification": "conditional-equivalence",
+              "evidence": {
+                "Theorems.fst": "6ec9bfdde3cf693a744ee6850fc54bf37e493cbba9778343db673722bde94c9b"
+              },
+              "id": "f3c1cf4b8131859a2b1286e7",
+              "reasoning": "The safe integer disjunct always holds. Only negative reads are added, each yielding undefined.",
+              "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0"
+            },
+            "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0",
+            "status": "reviewed-equivalent",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": ">",
+            "before": ">=",
+            "column": 71,
+            "counterexample": {
+              "actual": {
+                "$": "undefined"
+              },
+              "allowed": [
+                ""
+              ],
+              "id": "configuredRole/blank/0",
+              "inCodomain": true,
+              "input": {
+                "configuration": {
+                  "capabilities": {
+                    "": {
+                      "commit": true,
+                      "propagate": false
+                    }
+                  },
+                  "configuration_id": "blank",
+                  "roles": [
+                    ""
+                  ]
+                },
+                "position": 0
+              },
+              "operation": "configuredRole"
+            },
+            "export": "configuredRole",
+            "file": "libraries/data-model/core/configuration/src/policy.ts",
+            "id": "fb2e46624e135d3b41835168",
+            "layer": "production",
+            "line": 7,
+            "observedDigest": "c6bc0639cebd9b6345f4dbb09b4fe17b8a01f973f42fa9e854598f06ba0f2d14",
+            "operator": "relation",
+            "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "(-1)",
+            "before": "0",
+            "column": 74,
+            "counterexample": null,
+            "export": "configuredRole",
+            "file": "libraries/data-model/core/configuration/src/policy.ts",
+            "id": "fee64e68c54bfa9d7f086acf",
+            "layer": "production",
+            "line": 7,
+            "observedDigest": "333a4c04fe718aed29885ef61412bada34cd67e4bcce25f5c1e1c031dbd990a3",
+            "operator": "decrement",
+            "review": {
+              "assumptions": [
+                "The position is a safe integer.",
+                "Roles form an ordinary dense array without extra indexed or inherited properties, getters or proxies."
+              ],
+              "bindingDigest": "bd0cc9699d53a78d608fc9794bb7e95a9372920cdd33c3e5f6e43437bb50e1ff",
+              "classification": "conditional-equivalence",
+              "evidence": {
+                "Theorems.fst": "6ec9bfdde3cf693a744ee6850fc54bf37e493cbba9778343db673722bde94c9b"
+              },
+              "id": "fee64e68c54bfa9d7f086acf",
+              "reasoning": "The sole extra read is roles[-1], which is absent.",
+              "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0"
+            },
+            "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0",
+            "status": "reviewed-equivalent",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "1",
+            "before": "0",
+            "column": 74,
+            "counterexample": {
+              "actual": {
+                "$": "undefined"
+              },
+              "allowed": [
+                ""
+              ],
+              "id": "configuredRole/blank/0",
+              "inCodomain": true,
+              "input": {
+                "configuration": {
+                  "capabilities": {
+                    "": {
+                      "commit": true,
+                      "propagate": false
+                    }
+                  },
+                  "configuration_id": "blank",
+                  "roles": [
+                    ""
+                  ]
+                },
+                "position": 0
+              },
+              "operation": "configuredRole"
+            },
+            "export": "configuredRole",
+            "file": "libraries/data-model/core/configuration/src/policy.ts",
+            "id": "3d5c403927e781d5ea21bd74",
+            "layer": "production",
+            "line": 7,
+            "observedDigest": "c6bc0639cebd9b6345f4dbb09b4fe17b8a01f973f42fa9e854598f06ba0f2d14",
+            "operator": "increment",
+            "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "<=",
+            "before": "<",
+            "column": 89,
+            "counterexample": null,
+            "export": "configuredRole",
+            "file": "libraries/data-model/core/configuration/src/policy.ts",
+            "id": "073be8bc4c7dda965a2cee9d",
+            "layer": "production",
+            "line": 7,
+            "observedDigest": "333a4c04fe718aed29885ef61412bada34cd67e4bcce25f5c1e1c031dbd990a3",
+            "operator": "relation",
+            "review": {
+              "assumptions": [
+                "The position is a safe integer.",
+                "Roles form an ordinary dense array without extra indexed or inherited properties, getters or proxies."
+              ],
+              "bindingDigest": "bd0cc9699d53a78d608fc9794bb7e95a9372920cdd33c3e5f6e43437bb50e1ff",
+              "classification": "conditional-equivalence",
+              "evidence": {
+                "Theorems.fst": "6ec9bfdde3cf693a744ee6850fc54bf37e493cbba9778343db673722bde94c9b"
+              },
+              "id": "073be8bc4c7dda965a2cee9d",
+              "reasoning": "Only the terminal position is added. roles[length] is absent.",
+              "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0"
+            },
+            "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0",
+            "status": "reviewed-equivalent",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "!(role)",
+            "before": "role === undefined",
+            "column": 24,
+            "counterexample": {
+              "actual": {
+                "requiresRemediation": false,
+                "text": ""
+              },
+              "allowed": [
+                {
+                  "requiresRemediation": true,
+                  "text": ""
+                }
+              ],
+              "id": "phasePresentation/blank/0",
+              "inCodomain": true,
+              "input": {
+                "configuration": {
+                  "capabilities": {
+                    "": {
+                      "commit": true,
+                      "propagate": false
+                    }
+                  },
+                  "configuration_id": "blank",
+                  "roles": [
+                    ""
+                  ]
+                },
+                "position": 0
+              },
+              "operation": "phasePresentation"
+            },
+            "export": "phasePresentation",
+            "file": "libraries/data-model/applied/local-data/src/labels.ts",
+            "id": "ed09a1fb0c5ab343501e1996",
+            "layer": "production",
+            "line": 40,
+            "observedDigest": "9903b7b200e02f35242fe782a08b20e9615cc20fbe4b4cac548694df502bb745",
+            "operator": "truthiness",
+            "sourceDigest": "3ef894a3e559e5e3279b708061efec52c0cb760690904808e0cc224b4fecf73b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "!==",
+            "before": "===",
+            "column": 29,
+            "export": "phasePresentation",
+            "file": "libraries/data-model/applied/local-data/src/labels.ts",
+            "id": "5972d6de68a3254c0c4f2e09",
+            "layer": "production",
+            "line": 40,
+            "operator": "relation",
+            "reason": "Building local-data failed\nsrc/labels.ts(40,84): error TS2538: Type 'undefined' cannot be used as an index type.\n",
+            "sourceDigest": "3ef894a3e559e5e3279b708061efec52c0cb760690904808e0cc224b4fecf73b",
+            "status": "invalid",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "((capability?.commit === true) || (capability.propagate === false))",
+            "before": "capability?.commit === true && capability.propagate === false",
+            "column": 30,
+            "export": "phasePresentation",
+            "file": "libraries/data-model/applied/local-data/src/labels.ts",
+            "id": "e186ce2e72ea5ea1cde84f14",
+            "layer": "production",
+            "line": 43,
+            "operator": "connective",
+            "reason": "Building local-data failed\nsrc/labels.ts(43,65): error TS18048: 'capability' is possibly 'undefined'.\n",
+            "sourceDigest": "3ef894a3e559e5e3279b708061efec52c0cb760690904808e0cc224b4fecf73b",
+            "status": "invalid",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "!==",
+            "before": "===",
+            "column": 49,
+            "export": "phasePresentation",
+            "file": "libraries/data-model/applied/local-data/src/labels.ts",
+            "id": "fe24c13d289563466159db21",
+            "layer": "production",
+            "line": 43,
+            "operator": "relation",
+            "reason": "Building local-data failed\nsrc/labels.ts(43,61): error TS18048: 'capability' is possibly 'undefined'.\n",
+            "sourceDigest": "3ef894a3e559e5e3279b708061efec52c0cb760690904808e0cc224b4fecf73b",
+            "status": "invalid",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "false",
+            "before": "true",
+            "column": 53,
+            "counterexample": {
+              "actual": {
+                "requiresRemediation": false,
+                "text": ""
+              },
+              "allowed": [
+                {
+                  "requiresRemediation": true,
+                  "text": ""
+                }
+              ],
+              "id": "phasePresentation/blank/0",
+              "inCodomain": true,
+              "input": {
+                "configuration": {
+                  "capabilities": {
+                    "": {
+                      "commit": true,
+                      "propagate": false
+                    }
+                  },
+                  "configuration_id": "blank",
+                  "roles": [
+                    ""
+                  ]
+                },
+                "position": 0
+              },
+              "operation": "phasePresentation"
+            },
+            "export": "phasePresentation",
+            "file": "libraries/data-model/applied/local-data/src/labels.ts",
+            "id": "1716d1857dde1ddb53892982",
+            "layer": "production",
+            "line": 43,
+            "observedDigest": "8bab20d576f37fe37a9ee831fea45cbbda5f4e104e5d24acd0cb2310d4c7c48e",
+            "operator": "boolean",
+            "sourceDigest": "3ef894a3e559e5e3279b708061efec52c0cb760690904808e0cc224b4fecf73b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "commit",
+            "before": "propagate",
+            "column": 72,
+            "export": "phasePresentation",
+            "file": "libraries/data-model/applied/local-data/src/labels.ts",
+            "id": "2dbccffc6ae27a38ab296852",
+            "layer": "production",
+            "line": 43,
+            "operator": "peer-field",
+            "reason": "Building local-data failed\nsrc/labels.ts(43,61): error TS2367: This comparison appears to be unintentional because the types 'true' and 'false' have no overlap.\n",
+            "sourceDigest": "3ef894a3e559e5e3279b708061efec52c0cb760690904808e0cc224b4fecf73b",
+            "status": "invalid",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "!==",
+            "before": "===",
+            "column": 82,
+            "counterexample": {
+              "actual": {
+                "requiresRemediation": false,
+                "text": ""
+              },
+              "allowed": [
+                {
+                  "requiresRemediation": true,
+                  "text": ""
+                }
+              ],
+              "id": "phasePresentation/blank/0",
+              "inCodomain": true,
+              "input": {
+                "configuration": {
+                  "capabilities": {
+                    "": {
+                      "commit": true,
+                      "propagate": false
+                    }
+                  },
+                  "configuration_id": "blank",
+                  "roles": [
+                    ""
+                  ]
+                },
+                "position": 0
+              },
+              "operation": "phasePresentation"
+            },
+            "export": "phasePresentation",
+            "file": "libraries/data-model/applied/local-data/src/labels.ts",
+            "id": "7f4b1d6714f580dabd924ebf",
+            "layer": "production",
+            "line": 43,
+            "observedDigest": "febd185f2dcf4e88dd8e6322efaea040e97e859413f7184059767f7492b8f0ca",
+            "operator": "relation",
+            "sourceDigest": "3ef894a3e559e5e3279b708061efec52c0cb760690904808e0cc224b4fecf73b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          },
+          {
+            "after": "true",
+            "before": "false",
+            "column": 86,
+            "counterexample": {
+              "actual": {
+                "requiresRemediation": false,
+                "text": ""
+              },
+              "allowed": [
+                {
+                  "requiresRemediation": true,
+                  "text": ""
+                }
+              ],
+              "id": "phasePresentation/blank/0",
+              "inCodomain": true,
+              "input": {
+                "configuration": {
+                  "capabilities": {
+                    "": {
+                      "commit": true,
+                      "propagate": false
+                    }
+                  },
+                  "configuration_id": "blank",
+                  "roles": [
+                    ""
+                  ]
+                },
+                "position": 0
+              },
+              "operation": "phasePresentation"
+            },
+            "export": "phasePresentation",
+            "file": "libraries/data-model/applied/local-data/src/labels.ts",
+            "id": "6c045863f67e0aaa25fdb06d",
+            "layer": "production",
+            "line": 43,
+            "observedDigest": "febd185f2dcf4e88dd8e6322efaea040e97e859413f7184059767f7492b8f0ca",
+            "operator": "boolean",
+            "sourceDigest": "3ef894a3e559e5e3279b708061efec52c0cb760690904808e0cc224b4fecf73b",
+            "status": "detected",
+            "target": "node",
+            "version": "ts-ast-v1"
+          }
+        ],
+        "undecidedLaws": {}
+      },
+      "loadedFiles": [
+        "libraries/canonical-bytes/dist/src/index.js",
+        "libraries/contracts/dist/src/api-contract.js",
+        "libraries/contracts/dist/src/configuration-operations.js",
+        "libraries/contracts/dist/src/feedback.js",
+        "libraries/data-model/applied/local-data/dist/src/access.js",
+        "libraries/data-model/applied/local-data/dist/src/action.js",
+        "libraries/data-model/applied/local-data/dist/src/availability.js",
+        "libraries/data-model/applied/local-data/dist/src/configuration-documents.js",
+        "libraries/data-model/applied/local-data/dist/src/contract.js",
+        "libraries/data-model/applied/local-data/dist/src/datum.js",
+        "libraries/data-model/applied/local-data/dist/src/derivation.js",
+        "libraries/data-model/applied/local-data/dist/src/editor-presentation.js",
+        "libraries/data-model/applied/local-data/dist/src/fork.js",
+        "libraries/data-model/applied/local-data/dist/src/index.js",
+        "libraries/data-model/applied/local-data/dist/src/labels.js",
+        "libraries/data-model/applied/local-data/dist/src/local-data.js",
+        "libraries/data-model/applied/local-data/dist/src/phase.js",
+        "libraries/data-model/applied/local-data/dist/src/photo.js",
+        "libraries/data-model/applied/local-data/dist/src/quantity.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/acquisition-statements.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/actualised-projections.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/datum-statements.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/emission-policy.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/emission.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/fork-requests.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/information.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/mutation-statements.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/observation.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/online-availability.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/photos.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/projection-data.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/read-model.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/read-statements.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/remote-write.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/repository.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/rows.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/sql.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/state-change-statements.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/work-projection.js",
+        "libraries/data-model/applied/local-data/dist/src/relational/workflow-coordinate.js",
+        "libraries/data-model/applied/local-data/dist/src/sign-off-presentation.js",
+        "libraries/data-model/applied/local-data/dist/src/sign-off.js",
+        "libraries/data-model/applied/local-data/dist/src/state.js",
+        "libraries/data-model/applied/local-data/dist/src/status.js",
+        "libraries/data-model/applied/local-data/dist/src/vehicle-navigation.js",
+        "libraries/data-model/applied/local-data/dist/src/wizard.js",
+        "libraries/data-model/applied/local-data/dist/src/work-history.js",
+        "libraries/data-model/applied/local-data/dist/src/work-surface-presentation.js",
+        "libraries/data-model/applied/workflow/descendent-packet/dist/src/index.js",
+        "libraries/data-model/applied/workflow/necessary-root-prefix-packet/dist/src/index.js",
+        "libraries/data-model/core/configuration/dist/src/configuration-index.js",
+        "libraries/data-model/core/configuration/dist/src/display-string.js",
+        "libraries/data-model/core/configuration/dist/src/entity-graph.js",
+        "libraries/data-model/core/configuration/dist/src/identity.js",
+        "libraries/data-model/core/configuration/dist/src/index.js",
+        "libraries/data-model/core/configuration/dist/src/policy.js",
+        "libraries/data-model/core/configuration/dist/src/semantic-name.js",
+        "libraries/data-model/core/configuration/dist/src/subset.js",
+        "libraries/data-model/core/configuration/dist/src/view-domain.js",
+        "libraries/data-model/core/configuration/dist/src/work-configuration.js",
+        "libraries/data-model/core/ontology/dist/src/containers.js",
+        "libraries/data-model/core/ontology/dist/src/data.js",
+        "libraries/data-model/core/ontology/dist/src/identity.js",
+        "libraries/data-model/core/ontology/dist/src/index.js",
+        "libraries/data-model/core/ontology/dist/src/merge.js",
+        "libraries/data-model/core/ontology/dist/src/note-meta.js",
+        "libraries/data-model/core/ontology/dist/src/phase.js",
+        "libraries/data-model/core/ontology/dist/src/workflow-phase.js",
+        "libraries/data-model/core/ontology/dist/src/workflow.js",
+        "libraries/emission-scheduling/dist/index.js",
+        "libraries/sha256/dist/src/index.js"
+      ],
+      "nodeImplementation": {
+        "blocks": {
+          "covered": 18,
+          "total": 26
+        },
+        "branches": {
+          "covered": 116,
+          "total": 125
+        },
+        "functions": {
+          "covered": 27,
+          "total": 684
+        },
+        "kind": "node-v8",
+        "lines": {
+          "covered": 1773,
+          "total": 6273
+        },
+        "unloadedFiles": [
+          "libraries/contracts/dist/src/canonical.js",
+          "libraries/contracts/dist/src/index.js",
+          "libraries/contracts/dist/src/json.js",
+          "libraries/contracts/dist/src/operations.js",
+          "libraries/contracts/dist/src/telemetry.js",
+          "libraries/data-model/applied/local-data/check-javascriptcore.mjs",
+          "libraries/data-model/applied/local-data/dist/src/initialisation-target.js",
+          "libraries/data-model/applied/local-data/dist/src/javascriptcore.js",
+          "libraries/data-model/applied/local-data/dist/src/native-ports.js",
+          "libraries/data-model/applied/local-data/dist/src/relational/model.js",
+          "libraries/data-model/applied/local-data/dist/src/relational/mutations.js",
+          "libraries/data-model/applied/local-data/dist/src/relational/outbound.js",
+          "libraries/data-model/applied/local-data/dist/src/relational/schema.js",
+          "libraries/data-model/applied/local-data/dist/src/vehicle-target.js",
+          "libraries/data-model/applied/workflow/initialisation/dist/src/index.js",
+          "libraries/data-model/applied/workflow/initialisation/dist/src/initialization.js",
+          "libraries/data-model/core/configuration/dist/src/model.js",
+          "libraries/data-model/core/ontology/dist/src/entity.js"
+        ]
+      },
+      "observations": {
+        "node": "333a4c04fe718aed29885ef61412bada34cd67e4bcce25f5c1e1c031dbd990a3"
+      },
+      "projectionDigest": "b75916000b70a65382670e98cd4fd95f090c86e2f976be0bbafb636332d56442"
+    }
+  },
+  "utc": "2026-12-15T17:31:07.938548+00:00"
+}

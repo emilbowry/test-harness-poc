@@ -1,0 +1,27 @@
+import "../../../CONFIG.pkl" as platform
+import "../../../targets/testing-javascript.pkl" as testing
+targets {
+  node = (testing.relational) {
+    expectedFail {
+      revision = platform.baseline
+      reason = "Positional two-level filters omit intermediate configured kinds (FORGE-266). See ../COMMENTARY.md"
+      count = 5
+      digest = "0071e5d0014791ab8e21eddd0eeedc545c8530460ed44fce6a13d3bd2bc1547b"
+    }
+    adapter = "Bindings.mjs"
+    resources { "requirements/requirement-4/surface/Catalogue.mjs" }
+    bindings {
+      neighbour { file = "Bindings.mjs"; export = "neighbour" }
+      history { file = "Bindings.mjs"; export = "history" }
+      surface { file = "Bindings.mjs"; export = "surface" }
+    }
+    mutations = new Listing {
+      new { file = "libraries/data-model/applied/local-data/src/vehicle-target.ts"; export = "vehicleTarget"; includeHelpers = true; operations = new Listing { "neighbour" } }
+      new { file = "libraries/data-model/applied/local-data/src/vehicle-target.ts"; export = "joinVehicle"; includeHelpers = true; operations = new Listing { "neighbour" } }
+      new { file = "libraries/data-model/applied/local-data/src/vehicle-target.ts"; export = "vehicleJoinStatus"; includeHelpers = true; operations = new Listing { "neighbour" } }
+      new { file = "libraries/data-model/applied/local-data/src/editor-presentation.ts"; export = "editorPresentation"; includeHelpers = true; operations = new Listing { "history" } }
+      new { file = "libraries/data-model/applied/local-data/src/photo.ts"; export = "photoAllowance"; includeHelpers = true; operations = new Listing { "history" } }
+      new { file = "libraries/data-model/applied/local-data/src/work-surface-presentation.ts"; export = "projectWorkSurface"; includeHelpers = true; operations = new Listing { "surface"; "history" } }
+    }
+  }
+}

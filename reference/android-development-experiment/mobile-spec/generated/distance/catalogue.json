@@ -1,0 +1,7 @@
+[
+  {"case": "distance/forward", "id": "distance/distance/forward", "law": "distance", "requirements": ["1.1", "1.2"], "suite": "distance", "targets": {"apple": "Tests/OperationTests/Cases.swift", "bundle": "cases.test.mjs", "dynamic": "cases.test.mjs", "node": "cases.test.mjs", "python": null}},
+  {"case": "distance/reverse", "id": "distance/distance/reverse", "law": "distance", "requirements": ["1.1", "1.2"], "suite": "distance", "targets": {"apple": "Tests/OperationTests/Cases.swift", "bundle": "cases.test.mjs", "dynamic": "cases.test.mjs", "node": "cases.test.mjs", "python": null}},
+  {"case": "distance/same", "id": "distance/distance/same", "law": "distance", "requirements": ["1.1", "1.2"], "suite": "distance", "targets": {"apple": "Tests/OperationTests/Cases.swift", "bundle": "cases.test.mjs", "dynamic": "cases.test.mjs", "node": "cases.test.mjs", "python": null}},
+  {"case": "distance/one", "id": "distance/distance/one", "law": "distance", "requirements": ["1.1", "1.2"], "suite": "distance", "targets": {"apple": "Tests/OperationTests/Cases.swift", "bundle": "cases.test.mjs", "dynamic": "cases.test.mjs", "node": "cases.test.mjs", "python": null}},
+  {"case": "distance/negative", "id": "distance/distance/negative", "law": "distance", "requirements": ["1.1", "1.2"], "suite": "distance", "targets": {"apple": "Tests/OperationTests/Cases.swift", "bundle": "cases.test.mjs", "dynamic": "cases.test.mjs", "node": "cases.test.mjs", "python": null}}
+]

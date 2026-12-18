@@ -1,0 +1,96 @@
+import "../../../CONFIG.pkl" as platform
+
+targets {
+  ["ios-testing-tca"] {
+    backend = "swift"
+    adapter = "Bindings.swift"
+    source = "../../../../../development/core/testing"
+    revision = platform.baseline
+    packages = new Listing { "mobile/ios/VisarisInspect/Application" }
+    product = "VisarisInspectApplication"
+    legacy = true
+    fixtureKeyStore = "KeyStore.swift"
+    legacyPreparation = "prepare.py"
+    records {
+      LocalRow = new Listing { "entry"; "saved" }
+      CleanupInput = new Listing { "initial"; "replacement"; "delivered"; "gesture"; "fault"; "query" }
+      CleanupResult = new Listing { "menu"; "fullSwipe"; "immediate"; "prompt"; "chosen"; "before"; "calls"; "reloads"; "remaining"; "issue"; "loadIssue" }
+      CleanupAddress = new Listing { "workflow"; "closed" }
+      CleanupRow = new Listing { "title"; "closed"; "drafts" }
+      Attempt = new Listing { "taps"; "reply" }
+      ShareInput = new Listing { "offer"; "opened"; "online"; "steps" }
+      ShareResult = new Listing { "paths"; "views"; "formats"; "disclosures"; "busy"; "earlier"; "settled"; "errors" }
+      Role = new Listing { "key"; "commit"; "propagate" }
+      Booking = new Listing { "path"; "vehicles"; "vehicle"; "view"; "roles"; "publication" }
+      CheckoutInput = new Listing { "offer"; "online"; "events" }
+      CheckoutResult = new Listing { "navigator"; "ready"; "issue"; "results"; "local"; "requests"; "signOff"; "decisions" }
+      BrowseInput = new Listing { "showProject"; "initial"; "searches"; "refresh" }
+      Page = new Listing { "path"; "current"; "projectIndex"; "options" }
+      Coordinate = new Listing { "name"; "selection"; "automatic" }
+      Choice = new Listing { "key"; "label" }
+      BrowseScreen = new Listing { "heading"; "query"; "searchable"; "guidance"; "choices"; "steps"; "values"; "back"; "underlying"; "eligible"; "position"; "checkout" }
+      HistoryInput = new Listing { "showRemote"; "history"; "taps"; "withdrawLast"; "loadError"; "actionError" }
+      HistoryDelivery = new Listing { "offline"; "online"; "completed" }
+      Entry = new Listing { "workflow"; "title"; "phase"; "local"; "closed"; "labels"; "path"; "coordinates"; "navigator"; "witness"; "createdAt"; "request"; "requiresFork" }
+      Arrival = new Listing { "workflow"; "closed"; "title"; "subtitle"; "navigator"; "requiresFork" }
+      FilterInput = new Listing { "initial"; "actions" }
+      FilterAction = new Listing { "availability"; "stage"; "query"; "reload" }
+      FilterScreen = new Listing { "availability"; "stage"; "query"; "menu"; "offline"; "online"; "finished"; "closed"; "emptyProgress"; "showCompleted"; "showClosed" }
+      HistoryScreen = new Listing { "labels"; "phases"; "archived"; "details"; "currentHeader"; "opened"; "loadIssue"; "actionIssue" }
+    }
+    fields {
+      ["LocalRow.entry"] = "Entry"
+      ["CleanupInput.initial"] = "LocalRow"
+      ["CleanupInput.replacement"] = "LocalRow"
+      ["CleanupInput.delivered"] = "LocalRow"
+      ["CleanupInput.gesture"] = ".case"
+      ["CleanupResult.chosen"] = "CleanupAddress"
+      ["CleanupResult.calls"] = "CleanupAddress"
+      ["CleanupResult.remaining"] = "CleanupRow"
+      ["ShareInput.offer"] = "Booking"
+      ["ShareInput.steps"] = "Attempt"
+      ["Attempt.reply"] = ".case"
+      ["Booking.path"] = "Choice"
+      ["Booking.vehicles"] = "Choice"
+      ["Booking.vehicle"] = "Choice"
+      ["Booking.view"] = "Choice"
+      ["Booking.roles"] = "Role"
+      ["CheckoutInput.offer"] = "Booking"
+      ["CheckoutInput.events"] = ".case"
+      ["BrowseInput.initial"] = "Page"
+      ["BrowseInput.refresh"] = "Page"
+      ["Page.path"] = "Coordinate"
+      ["Page.options"] = "Choice"
+      ["Coordinate.selection"] = "Choice"
+      ["BrowseScreen.choices"] = "Choice"
+      ["HistoryInput.history"] = "HistoryDelivery"
+      ["HistoryDelivery.offline"] = "Entry"
+      ["HistoryDelivery.online"] = "Entry"
+      ["HistoryDelivery.completed"] = "Entry"
+      ["Entry.path"] = "Choice"
+      ["Entry.coordinates"] = "Coordinate"
+      ["FilterInput.initial"] = "HistoryDelivery"
+      ["FilterInput.actions"] = "FilterAction"
+      ["FilterAction.reload"] = "HistoryDelivery"
+      ["HistoryScreen.currentHeader"] = "Arrival"
+      ["HistoryScreen.opened"] = "Arrival"
+    }
+    bindings {
+      historyRemoval { export = "removeHistory"; input = "CleanupInput"; output = "CleanupResult"; async = true }
+      spreadsheetSharing { export = "share"; input = "ShareInput"; output = "ShareResult"; async = true }
+      initialCheckout { export = "checkout"; input = "CheckoutInput"; output = "CheckoutResult"; async = true }
+      wizardSearch { export = "browse"; input = "BrowseInput"; output = "BrowseScreen"; async = true }
+      historyFilters { export = "filters"; input = "FilterInput"; output = "FilterScreen"; async = true }
+      historyNavigation { export = "navigate"; input = "HistoryInput"; output = "HistoryScreen"; async = true }
+    }
+    mutations = new Listing {
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkHistory/FrozenHistoryCleanup.swift"; export = "removeHistory"; operations = new Listing { "historyRemoval" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "checkout"; operations = new Listing { "initialCheckout"; "spreadsheetSharing" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkHistory/FrozenHistoryFilters.swift"; export = "filters" }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Wizard/WizardPresentationMapping.swift"; export = "browse" }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkHistory/WorkHistoryFeature.swift"; export = "navigate"; operations = new Listing { "historyNavigation"; "historyRemoval" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkHistory/WorkHistoryPresentationMapping.swift"; export = "navigate"; operations = new Listing { "historyNavigation"; "historyRemoval" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkerFeature.swift"; export = "navigate" }
+    }
+  }
+}

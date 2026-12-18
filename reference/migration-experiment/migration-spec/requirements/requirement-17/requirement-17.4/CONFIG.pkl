@@ -1,0 +1,65 @@
+amends "../CONFIG.pkl"
+id = "17.4"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "archived-dev"
+    scope = "iOS"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/placement/filter.mts"
+      operations {
+        ["surface"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; kind = "command" }
+        ["screen"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfacePresentationMapping.swift"; export = "WorkSurfacePresentationMapping"; kind = "command" }
+        ["projection"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "workSurface"; kind = "command" }
+        ["select"] { source = "libraries/ui/ui-swift/Sources/VisarisUI/Components/MultiSelectMenu.swift"; export = "MultiSelectPanel"; kind = "command" }
+        ["clear"] { source = "libraries/ui/ui-swift/Sources/VisarisUI/Components/MultiSelectMenu.swift"; export = "clearSelection"; kind = "command" }
+      }
+    }
+  }
+  new {
+    target = "testing"
+    scope = "iOS"
+    test = 0
+    production = new Production {
+      accountFormat = module.targets["testing"].accountFormat
+      adapter = "support/adapters/placement/platformFilter.mts"
+      operations {
+        ["surface"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; kind = "command" }
+        ["screen"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfacePresentationMapping.swift"; export = "WorkSurfacePresentationMapping"; kind = "command" }
+        ["projection"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "workSurface"; kind = "command" }
+        ["menu"] { source = "libraries/ui/ui-swift/Sources/VisarisUI/Components/MultiSelectMenu.swift"; export = "toggle"; kind = "command" }
+        ["filters"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "filterSelectionChanged"; kind = "command" }
+        ["prepare"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "prepare"; kind = "command" }
+        ["create"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "editorCreate"; kind = "command" }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    for (device in List("iOS", "Android")) {
+      new {
+        target = t
+        scope = device
+        test = 0
+        production = new Production {
+          adapter = "support/adapters/placement/platformFilter.mts"
+          operations {
+            ["surface"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; kind = "command" }
+            ["screen"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/WorkSurfacePresentationMapping.swift"; export = "snapshot"; kind = "command" }
+            ["projection"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "workSurface"; kind = "command" }
+            ["create"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "editorCreate"; kind = "command" }
+            ["filters"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/SurfaceEvent.swift"; export = "filterSelectionChanged"; kind = "command" }
+            ["prepare"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/WorkSurfaceEffects.swift"; export = "prepare"; kind = "command" }
+            when (device == "iOS") {
+              ["menu"] { source = "libraries/ui/ui-swift/Sources/VisarisUI/Components/MultiSelectMenu.swift"; export = "toggle"; kind = "command" }
+            } else {
+              ["menu"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/SurfaceFilters.kt"; export = "SurfaceFilters"; kind = "command" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

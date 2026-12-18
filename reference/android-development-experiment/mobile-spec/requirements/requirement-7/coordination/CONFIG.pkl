@@ -1,0 +1,62 @@
+import "../../../CONFIG.pkl" as platform
+
+targets {
+  ["ios-testing-tca"] {
+    source = "../../../../../development/core/testing"
+    revision = platform.baseline
+    packages = new Listing { "mobile/ios/VisarisInspect/Application" }
+    product = "VisarisInspectApplication"
+    legacy = true
+    backend = "swift"
+    expectedFail {
+      revision = platform.baseline
+      reason = "Earlier wake bypasses failure delay. See ../COMMENTARY.md"
+      count = 1
+      digest = "a47ed06a356e64481de6a338542636ebf0cf471f1a690e0fd4dfff50ca6056fb"
+    }
+    adapter = "Bindings.swift"
+    fixtureKeyStore = "KeyStore.swift"
+    controlledClock = true
+    resources = new Listing { "requirements/requirement-7/ObservationClock.swift" }
+    records {
+      ReviewSteps = new Listing { "actions" }
+      ReviewFrame = new Listing { "available"; "saved"; "pending"; "rows"; "question" }
+      Taps = new Listing { "vehicle"; "taps"; "switchVehicle" }
+      RowResult = new Listing { "editors"; "writes"; "statuses"; "otherStatuses"; "activeVehicle"; "switchedDuring"; "lateIssue" }
+      Checkout = new Listing { "interrupted"; "retry"; "observations" }
+      Retained = new Listing { "inspections"; "requests"; "joined" }
+      Changes = new Listing { "vehicles"; "failFirst"; "age" }
+      Evidence = new Listing { "invalidIDs"; "author"; "date"; "note"; "witness"; "photos"; "delta" }
+      Placement = new Listing { "node"; "references"; "unresolved" }
+      Relation = new Listing { "parent"; "child" }
+      WorkPacket = new Listing { "datums"; "holdings"; "nodes"; "edges"; "openings"; "origins"; "recovery" }
+      Uploads = new Listing { "vehicles"; "packets"; "times"; "pending" }
+      Delivery = new Listing { "failure"; "resumeFirst"; "offlineMS"; "reports" }
+      Outcome = new Listing { "suspendedAttempts"; "retained"; "offers" }
+    }
+    fields {
+      ["ReviewSteps.actions"] = ".case"
+      ["Uploads.packets"] = "WorkPacket"
+      ["WorkPacket.datums"] = "Evidence"
+      ["WorkPacket.openings"] = "Evidence"
+      ["WorkPacket.edges"] = "Relation"
+      ["WorkPacket.holdings"] = "Placement"
+      ["WorkPacket.origins"] = "Placement"
+      ["Delivery.reports"] = ".case"
+    }
+    bindings {
+      batchReview { export = "batchReview"; input = "ReviewSteps"; output = "ReviewFrame"; async = true }
+      rowDecision { export = "rowDecision"; input = "Taps"; output = "RowResult"; async = true }
+      uploads { export = "observeUploads"; input = "Changes"; output = "Uploads"; async = true }
+      checkout { export = "observeCheckout"; input = "Checkout"; output = "Retained"; async = true }
+      delivery { export = "observeDelivery"; input = "Delivery"; output = "Outcome"; async = true }
+    }
+    mutations = new Listing {
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Runtime/WorkerOutboundDelivery.swift"; export = "WorkerOutboundDelivery.delivery"; operations = new Listing { "uploads" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Connectivity/ConnectivityEdgeFilter.swift"; export = "ConnectivityEdgeFilter.admit"; operations = new Listing { "delivery" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Outbound/OutboundRetryScheduler.swift"; export = "OutboundRetryScheduler"; operations = new Listing { "delivery"; "uploads" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/LocalRuntime/LocalForkTransaction.swift"; export = "LocalForkTransaction.admit"; operations = new Listing { "checkout" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; operations = new Listing { "batchReview"; "rowDecision" } }
+    }
+  }
+}

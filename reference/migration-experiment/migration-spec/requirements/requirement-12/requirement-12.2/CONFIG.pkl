@@ -1,0 +1,56 @@
+amends "../CONFIG.pkl"
+id = "12.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        requiresSimulator = true
+        accountFormat = if (t == "testing") "single-role" else "role-set"
+        adapter = "support/adapters/annotation/editPhoto.mts"
+        operations {
+          ["editor"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+          ["presentation"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorPresentationMapping.swift"; export = "EditorPresentationMapping"; kind = "command" }
+          ["mark"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Photo/PhotoMarkupViewController.swift"; export = "PhotoMarkupViewController"; kind = "command" }
+          ["compress"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Photo/PhotoCompression.swift"; export = "PhotoCompression"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        requiresSimulator = true
+        adapter = "support/adapters/annotation/editPhoto.mts"
+        operations {
+          ["editor"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+          ["presentation"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorPresentationMapping.swift"; export = "EditorPresentationMapping"; kind = "command" }
+          ["mark"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Photo/PhotoMarkupViewController.swift"; export = "PhotoMarkupViewController"; kind = "command" }
+          ["compress"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Photo/PhotoCompression.swift"; export = "PhotoCompression"; kind = "command" }
+        }
+      }
+    }
+  }
+  new {
+    target = "dev"
+    scope = "Android"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/annotation/androidEditPhoto.mts"
+      operations {
+        ["editor"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+        ["presentation"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorPresentationMapping.swift"; export = "EditorPresentationMapping"; kind = "command" }
+        ["markup"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidPhotoMarkup.kt"; export = "AndroidPhotoMarkup"; kind = "command" }
+        ["capture"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorSnapshot.swift"; export = "capturePhotoTapped"; kind = "command" }
+      }
+    }
+  }
+}

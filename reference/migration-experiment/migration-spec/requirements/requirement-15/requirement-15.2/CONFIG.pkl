@@ -1,0 +1,39 @@
+amends "../CONFIG.pkl"
+id = "15.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        accountFormat = if (t == "testing") "single-role" else "role-set"
+        adapter = "support/adapters/annotation/deniedSpeech.mts"
+        operations {
+          ["editor"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+          ["speech"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/SpeechDictationClient.swift"; export = "SpeechDictationClient"; kind = "command" }
+          ["view"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/ContributionEditorView.swift"; export = "ContributionEditorView"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/annotation/deniedSpeech.mts"
+        operations {
+          ["editor"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+          ["dictate"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "dictateNoteTapped"; kind = "command" }
+          ["denial"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "dictationFailure"; kind = "command" }
+          ["presentation"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorPresentationMapping.swift"; export = "EditorPresentationMapping"; kind = "command" }
+        }
+      }
+    }
+  }
+}

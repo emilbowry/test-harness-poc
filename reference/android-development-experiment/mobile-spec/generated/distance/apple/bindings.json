@@ -1,0 +1,11 @@
+{
+  "distance": {
+    "arguments": [
+      "start",
+      "end"
+    ],
+    "export": "separation",
+    "module": "Ruler",
+    "package": "Ruler"
+  }
+}

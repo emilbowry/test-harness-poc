@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+shell='.'
+for arg in "$@"; do
+    case "$arg" in
+        --generate|--check-generated|--mutate|spec|--target=spec) shell='.#proof' ;;
+    esac
+done
+exec nix develop "$shell" -c env PYTHONPATH="$PWD/framework" python3 -B -u scripts/checkpoint.py "$@"

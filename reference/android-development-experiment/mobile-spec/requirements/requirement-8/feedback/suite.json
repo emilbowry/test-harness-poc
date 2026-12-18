@@ -1,0 +1,125 @@
+{
+  "requirements": [
+    "8.5.10",
+    "8.5.11",
+    "8.5.12",
+    "8.5.13",
+    "8.5.14",
+    "8.5.15",
+    "8.5.16",
+    "8.5.17"
+  ],
+  "wording": "e10c493218e0c0bbf6f3dfbacb6baa3551004d5e706cbfc980fc3e9ca3c9606f",
+  "modules": [
+    "Feedback",
+    "Suite"
+  ],
+  "counts": {
+    "feedbackField": 182,
+    "feedbackReport": 6,
+    "feedbackAttachments": 26,
+    "feedbackBody": 4
+  },
+  "specMutations": [
+    {
+      "module": "Feedback",
+      "definition": "body_limit",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Feedback",
+      "definition": "respond",
+      "layer": "witness"
+    },
+    {
+      "module": "Feedback",
+      "definition": "matching_signature",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Feedback",
+      "definition": "count_ok",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Feedback",
+      "definition": "photo_format_ok",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Feedback",
+      "definition": "budget_ok",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Feedback",
+      "definition": "attachments_valid",
+      "layer": "law"
+    },
+    {
+      "module": "Feedback",
+      "definition": "attachments_conforms",
+      "layer": "law"
+    },
+    {
+      "module": "Feedback",
+      "definition": "decide_attachments",
+      "layer": "witness"
+    },
+    {
+      "module": "Feedback",
+      "definition": "mandatory",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Feedback",
+      "definition": "limit",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Feedback",
+      "definition": "width",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Feedback",
+      "definition": "invalid",
+      "layer": "law"
+    },
+    {
+      "module": "Feedback",
+      "definition": "too_long",
+      "layer": "law"
+    },
+    {
+      "module": "Feedback",
+      "definition": "conforms",
+      "layer": "law"
+    },
+    {
+      "module": "Feedback",
+      "definition": "preserves",
+      "layer": "law"
+    },
+    {
+      "module": "Feedback",
+      "definition": "decide",
+      "layer": "witness"
+    },
+    {
+      "module": "Feedback",
+      "definition": "missing_text",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Feedback",
+      "definition": "excessive",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Feedback",
+      "definition": "retained_units",
+      "layer": "vocabulary"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+amends "../CONFIG.pkl"
+id = "7.4.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/navigation/scanVehicle.mts"
+        operations {
+          ["scanner"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Scan/ScanFeature.swift"; export = "ScanFeature"; kind = "command" }
+          ["match"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "matchScanIdentifiers"; kind = "command" }
+          ["surface"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/navigation/scanVehicle.mts"
+        operations {
+          ["scan"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/SurfaceEvent.swift"; export = "scanVehicleTapped"; kind = "command" }
+          ["input"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Store/AppController.swift"; export = "send"; kind = "command" }
+          ["output"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Store/AppController.swift"; export = "snapshots"; kind = "command" }
+        }
+      }
+    }
+  }
+}

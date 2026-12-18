@@ -1,0 +1,10 @@
+{
+  "admitContributions": {
+    "export": "admitContributions",
+    "file": "Bindings.mjs"
+  },
+  "settle": {
+    "export": "settle",
+    "file": "Bindings.mjs"
+  }
+}

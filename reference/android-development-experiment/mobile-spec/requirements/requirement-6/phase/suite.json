@@ -1,0 +1,77 @@
+{
+  "wording": "464de09670646c39c6f528988c13267fd3decebdea84b47670f7743825b6a1a6",
+  "requirements": [
+    "6.1.11.1",
+    "6.1.11.2",
+    "6.1.14"
+  ],
+  "supports": {
+    "6.1.10": "Invariance"
+  },
+  "supportPartitions": {
+    "6.1.10": {
+      "phase": [
+        "repeated numeric placement",
+        "one datum on several nodes",
+        "permuted delivery"
+      ]
+    }
+  },
+  "probeModule": "Deliveries",
+  "modules": [
+    "Phase",
+    "Deliveries",
+    "Invariance",
+    "Suite"
+  ],
+  "counts": {
+    "phase": 25
+  },
+  "specMutations": [
+    {
+      "module": "Phase",
+      "definition": "amount",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Phase",
+      "definition": "weight",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Phase",
+      "definition": "node_sum",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Phase",
+      "definition": "present",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Phase",
+      "definition": "empty_law",
+      "layer": "law"
+    },
+    {
+      "module": "Phase",
+      "definition": "attainment_law",
+      "layer": "law"
+    },
+    {
+      "module": "Phase",
+      "definition": "lower",
+      "layer": "law"
+    },
+    {
+      "module": "Phase",
+      "definition": "attained",
+      "layer": "law"
+    },
+    {
+      "module": "Phase",
+      "definition": "least",
+      "layer": "witness"
+    }
+  ]
+}

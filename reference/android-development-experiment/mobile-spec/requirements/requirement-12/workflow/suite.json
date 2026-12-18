@@ -1,0 +1,138 @@
+{
+  "wording": "45a5935ea2c9a95c178c649c8c7d33bf3751ac79d7e8e0b1ebc8eb74deb200ad",
+  "requirements": [
+    "12.1.1",
+    "12.1.2",
+    "12.1.3",
+    "12.1.4",
+    "12.1.5",
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.3",
+    "12.2.4",
+    "12.2.5",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.4.1",
+    "12.4.2",
+    "12.4.3",
+    "12.4.4",
+    "12.4.5",
+    "12.4.6",
+    "12.4.7",
+    "12.5.1",
+    "12.5.2",
+    "13.7.1",
+    "13.7.2",
+    "13.7.3",
+    "13.7.4",
+    "13.7.5",
+    "13.7.6",
+    "13.7.7",
+    "12.6.1",
+    "12.6.2",
+    "12.6.3",
+    "12.6.4",
+    "12.6.5",
+    "12.6.6",
+    "12.6.7",
+    "12.7.1",
+    "12.7.2",
+    "12.7.3",
+    "12.7.4",
+    "12.7.5",
+    "12.7.6",
+    "12.7.7"
+  ],
+  "modules": [
+    "Address",
+    "Workflow",
+    "Wire",
+    "Recovery",
+    "Runtime",
+    "Fork",
+    "StorageLaws",
+    "Administration",
+    "Suite"
+  ],
+  "counts": {
+    "deriveIdentities": 17,
+    "noteCodec": 13,
+    "packetAlgebra": 6,
+    "initialiseAndAdmit": 8,
+    "decodeProposal": 7,
+    "chronologyCompare": 10,
+    "recoverCheckout": 28,
+    "openWorkflow": 23,
+    "storeEvidence": 14,
+    "administerCohort": 21
+  },
+  "specMutations": [
+    {
+      "module": "Workflow",
+      "definition": "same_workflow_intent",
+      "layer": "law"
+    },
+    {
+      "module": "Workflow",
+      "definition": "same_datum_intent",
+      "layer": "law"
+    },
+    {
+      "module": "Workflow",
+      "definition": "valid_verdict",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Workflow",
+      "definition": "lookup",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Workflow",
+      "definition": "is_proto",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Workflow",
+      "definition": "find_datum",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Workflow",
+      "definition": "boundary_law",
+      "layer": "law"
+    },
+    {
+      "module": "Workflow",
+      "definition": "prefix_nodes",
+      "layer": "witness"
+    },
+    {
+      "module": "Workflow",
+      "definition": "compare_utc",
+      "layer": "witness"
+    },
+    {
+      "module": "Workflow",
+      "definition": "admissible",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Administration",
+      "definition": "settles",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Administration",
+      "definition": "phase",
+      "layer": "witness"
+    }
+  ]
+}

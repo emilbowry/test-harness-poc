@@ -1,0 +1,81 @@
+# Native worker screens and platform integration
+
+<requirements>
+- 9. The mobile app shall keep the worker's actions, visible work and background updates consistent with the active account.
+    - 9.1. The app shall keep the displayed selection, work, permissions and action outcomes consistent across navigation and delayed results.
+        - 9.1.1. When the worker returns to a tab, the app shall show its current work without requiring another interaction to refresh it.
+        - 9.1.2. When the selected vehicle changes, the app shall show findings, counts and actions for the same vehicle as the displayed diagram.
+        - 9.1.3. When several changes arrive while a screen is hidden, the app shall show their combined current result on return.
+        - 9.1.4. While the app displays a warning that an action is unavailable, the app shall prevent the worker from performing that action through an alternative control.
+        - 9.1.5. When the worker activates one enabled control once, the app shall apply its intended change once.
+        - 9.1.6. When the worker makes several valid choices in quick succession, the app shall honour those choices in the order made.
+        - 9.1.7. When the service settles an inspection, the app shall show the resulting stage and obligations even if local decisions alone suggested another stage.
+        - 9.1.8. While the app is applying a decision, the app shall prevent repeated taps on that control from submitting the same decision twice.
+        - 9.1.9. When the worker selects a second workspace before the first choice finishes opening, the app shall open only the latest choice.
+        - 9.1.10. When the worker dismisses an editor, the app shall keep that editor closed if its earlier lookup finishes later.
+        - 9.1.11. If a superseded selection fails after a new selection succeeds, the app shall leave the new selection usable without an error from the old selection.
+        - 9.1.12. When an account ceases to be active, the app shall stop displaying that account's work.
+        - 9.1.13. When the worker leaves and reopens the same finding, the app shall keep the new draft independent of unfinished requests from the discarded editor.
+        - 9.1.14. If a signed-out account receives a late result, the app shall prevent that result from reopening its workspace or changing the current worker's route.
+    - 9.2. The app shall preserve the active task across window changes and prevent duplicate actions on return.
+        - 9.2.1. When the worker selects a finding then resizes the window, the app shall keep the selected finding open.
+        - 9.2.2. When the worker resizes a window during a vehicle switch, the app shall show the selected vehicle and its own findings together once the switch succeeds.
+        - 9.2.3. When the worker taps Save once after repeated rotation, the app shall save the edited contribution once.
+        - 9.2.4. When the worker changes orientation during an image selection, the app shall preserve the report text and existing attachments.
+        - 9.2.5. When the window changes while a submission is in progress, the app shall continue showing its progress or outcome without initiating a second submission.
+        - 9.2.6. When the worker explicitly requests another capture after finishing one, the app shall allow a new capture if capacity remains.
+        - 9.2.7. When the window changes with a confirmation open, the app shall retain the decision without submitting it until the worker responds or it ceases to apply.
+        - 9.2.8. When the worker returns from the camera or image picker, the app shall keep it closed across further screen updates until a new request.
+        - 9.2.9. When the worker changes orientation while viewing a photo, the app shall keep the same photo selected.
+        - 9.2.10. When a process restarts with a valid restored account, the app shall recover committed work for that account.
+        - 9.2.11. When only the window size or orientation changes, the app shall preserve the selected vehicle and list filters.
+        - 9.2.12. When only the window size or orientation changes, the app shall preserve the open editor's draft and allow continued editing of the same finding.
+        - 9.2.13. When only the window size or orientation changes, the app shall preserve the sign-in step, entered values and any current error.
+        - 9.2.14. When the worker switches tabs and returns in the same workspace, the app shall restore the previous screen on that tab unless its task has ended.
+    - 9.3. The mobile app shall protect user data and keep service and media outcomes associated with their originating requests.
+        - 9.3.1. When the worker returns to an expired session, the app shall require sign-in before allowing further work.
+        - 9.3.2. When a valid worker workspace resumes, the app shall show changes to retained work made during its absence.
+        - 9.3.3. When the device goes offline, the app shall keep downloaded work usable under the worker's current permissions.
+        - 9.3.4. When the worker initiates a service operation, the app shall submit the selected operation and supplied data to the intended service under the active account's authority.
+        - 9.3.5. If a request reaches its service timeout without a reply, the app shall end the wait for that attempt and apply the operation's failure rules.
+        - 9.3.6. When the worker cancels a wait for a remote result, the app shall release the waiting screen without requiring the remote operation to finish.
+        - 9.3.7. If a service rejects a request but returns a body shaped like a success, the app shall honour the rejection status.
+        - 9.3.8. If the network fails before a service response arrives, the app shall refrain from treating the interruption as an account rejection.
+        - 9.3.9. When a request is interrupted, the app shall respect the retry rules of the affected operation even after connectivity returns.
+        - 9.3.10. When a media operation completes, the shell shall associate the outcome with the request that opened the camera or picker.
+        - 9.3.11. If a media result belongs to a dismissed or replaced editor, the app shall leave the current draft unchanged.
+        - 9.3.12. The app shall keep retained session credentials inaccessible to other applications unless they have explicit platform authorisation.
+        - 9.3.13. The app shall exclude credentials and private report content from diagnostic logs.
+        - 9.3.14. When a worker follows an external link, the app shall hand off its specified destination without appending private context.
+        - 9.3.15. Where media access requires permission, the app shall obtain the required authorisation before accessing the media.
+    - 9.4. The mobile shell shall process background configuration notifications for the registered installation.
+        - 9.4.1. If registration fails or the notification environment is unsupported, the app shall send no installation request for that attempt.
+        - 9.4.2. While a device token is unavailable, the app shall defer account registration of the installation.
+        - 9.4.3. When a replacement device token arrives for an active account, the app shall supersede the old registration with one for the new token.
+        - 9.4.4. When the same installation registers again after interruption or restart, the app shall send a sequence greater than any it has already used.
+        - 9.4.5. If the installation sequence reaches the largest interoperable integer of 9007199254740991, the app shall prevent another registration using a repeated or out-of-range sequence.
+        - 9.4.6. When registering a device, the app shall associate its notification token and delivery environment with the installation identity and current sequence.
+        - 9.4.7. When a registration response arrives, the app shall accept notifications for that attempt only on successful acknowledgement of the matching installation and still-current sequence for the active account.
+        - 9.4.8. If a notification is undecodable or lacks a matching active installation, sequence or owner, the app shall report no change without fetching configuration.
+        - 9.4.9. When a matching configuration notification arrives, the app shall request updates for all and only the authorised roots.
+        - 9.4.10. When processing finishes with any changed root, the app shall report changed data even after partial failure or cancellation.
+        - 9.4.11. When processing finishes normally without changes or errors, the app shall report no change.
+        - 9.4.12. If the installation read fails or processing fails without changes, the app shall report failure.
+        - 9.4.13. If processing is cancelled before any change, the app shall report no change.
+        - 9.4.14. When the app launches or becomes active on a device supporting background notifications, the app shall request notification registration.
+        - 9.4.15. If processing has not completed by the permitted background deadline, the app shall report failure once and suppress any later outcome for that notification.
+        - 9.4.16. When a background configuration notification arrives, the app shall process it without alerting the worker or changing their route.
+    - 9.5. The app shall keep actions and their consequences accessible across supported input methods and window sizes.
+        - 9.5.1. While an action is disabled, the app shall communicate its unavailability and prevent activation through any supported input method.
+        - 9.5.2. While an action is enabled, the app shall allow the same named action through assistive navigation.
+        - 9.5.3. When the available window size or input area changes, the editor shall keep the active field, required choices, navigation and applicable decisions reachable without a mandatory rotation or resize.
+        - 9.5.4. When an editor opens or the worker switches findings, the editor shall make all applicable fields and actions reachable in the current window.
+        - 9.5.5. When the worker changes the input method for placement, the diagram shall preserve ordinary point placement while allowing each grid square and each pin to be selected independently.
+        - 9.5.6. While a mode, vehicle or severity selector is presented, the app shall convey its active selection through assistive technology.
+        - 9.5.7. The diagram shall convey each displayed entity's label and work item count through assistive technology.
+    - 9.6. The app shall preserve the effect of workspace preferences and pending account actions across presentations.
+        - 9.6.1. While Options is off, the Settings screen shall exclude all four subordinate options from direct and assistive interaction.
+        - 9.6.2. While Options is on, the Settings screen shall offer Show project selection, Show completed workflows, Offer Costs and Show online work signed off.
+        - 9.6.3. While Options is off, the Work History tab shall continue to apply the last choice for Show online work signed off.
+        - 9.6.4. While sign-out is in progress, the Settings screen shall indicate progress and prevent another sign-out attempt.
+</requirements>

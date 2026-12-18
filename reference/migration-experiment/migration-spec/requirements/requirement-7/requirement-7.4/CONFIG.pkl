@@ -1,0 +1,39 @@
+amends "../CONFIG.pkl"
+id = "7.4"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/navigation/scanUnit.mts"
+        operations {
+          ["worker"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkerFeature.swift"; export = "WorkerFeature"; kind = "command" }
+          ["history"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkHistory/WorkHistoryFeature.swift"; export = "WorkHistoryFeature"; kind = "command" }
+          ["scanner"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Scan/ScanFeature.swift"; export = "ScanFeature"; kind = "command" }
+          ["match"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "matchScanIdentifiers"; kind = "command" }
+          ["chooser"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkHistory/WorkHistoryScanFeature.swift"; export = "WorkHistoryScanFeature"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/navigation/scanUnit.mts"
+        operations {
+          ["scan"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkHistory/WorkHistoryPresentation.swift"; export = "scanUnit"; kind = "command" }
+          ["input"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Store/AppController.swift"; export = "send"; kind = "command" }
+          ["output"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Store/AppController.swift"; export = "snapshots"; kind = "command" }
+        }
+      }
+    }
+  }
+}

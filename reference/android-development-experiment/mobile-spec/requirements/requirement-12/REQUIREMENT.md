@@ -1,0 +1,53 @@
+# Workflow realised tree, deterministic identity, note metadata and packet convergence
+
+<requirements>
+- 12. The workflow data model shall derive deterministic identities, preserve structured note metadata, converge relational packets and admit work transitions without depending on any single client or storage engine.
+    - 12.1. The workflow model shall derive deterministic content-addressed workflow and datum identities.
+        - 12.1.1. The workflow identity function shall derive identical workflow identifiers for identical ordered hierarchy paths and ordered view selections regardless of semantic names, configuration hashes or workflow phase.
+        - 12.1.2. When the ordered hierarchy path or ordered view selection differs, the workflow identity function shall derive a distinct workflow identifier.
+        - 12.1.3. The datum identity function shall derive identical datum identifiers from identical nullable note, creation timestamp, author and photo digest set regardless of witness, delta, placement, severity or location.
+        - 12.1.4. When photo digests are reordered or duplicated on a datum, the datum identity function shall derive the same datum identifier.
+        - 12.1.5. When a datum carries a null note versus an empty-string note, the datum identity function shall derive distinct datum identifiers.
+        - 12.1.6. When the authored note, creation timestamp, author or set of photograph digests changes, the datum identity function shall derive a different identifier.
+    - 12.2. The workflow model shall round-trip structured note metadata while preserving arbitrary prose.
+        - 12.2.1. When composing and parsing a note with a verdict, finite material entries and finite time spent, the note codec shall recover the metadata and prose losslessly.
+        - 12.2.2. When a note begins with a well-formed metadata block, the note extractor shall strip the leading block while preserving all subsequent whitespace, newlines and prose verbatim.
+        - 12.2.3. If a note begins with a malformed or unclosed metadata prefix, the note parser shall return empty metadata and preserve the entire string verbatim as prose.
+        - 12.2.4. When composing with empty metadata, the note codec shall return a null note as null and an empty string as an empty string without adding a metadata prefix.
+        - 12.2.5. When updating metadata on an existing note, the note merger shall replace supplied fields and preserve other fields and prose, returning an absent note when neither metadata nor prose remains.
+        - 12.2.6. If a parsed metadata block contains an unrecognised verdict or non-finite cost or time values, the note parser shall omit those invalid metadata values without failing.
+    - 12.3. The workflow model shall merge and project relational workflow packets algebraically.
+        - 12.3.1. When joining a relational workflow packet with itself, the packet join shall be idempotent across nodes, relations, datums and holdings.
+        - 12.3.2. When joining three relational workflow packets, the packet join shall be associative across nodes, relations, datums and holdings.
+        - 12.3.3. When two relational workflow packets contain disjoint keys, the packet join shall preserve the union of all nodes, relations, datums and holdings independently of join order.
+        - 12.3.4. When combining packets with overlapping identifiers, the packet join shall retain one node or contribution per identifier with the supplied replacement taking precedence over the base value.
+        - 12.3.5. When projecting a descendant packet from anchor nodes, the packet projection shall include only reachable descendants, internal edges, holdings on those nodes and datums referenced by those holdings.
+        - 12.3.6. When projecting a rooted descendant packet from cut and anchor nodes, the packet projection shall include every ancestor trace to the root and derive the same workflow identifier from the root prefix as direct derivation.
+    - 12.4. The workflow model shall initialise dispatch prefixes, construct system boundaries and admit work-sync proposals idempotently.
+        - 12.4.1. When initialising a workflow from a valid pinned configuration, path and view selection, the structure initialiser shall realise each prefix node using its configured term identifier, pinned configuration identifier, derived workflow identifier, selected views, authoritative constituent index and empty data.
+        - 12.4.2. When creating a system boundary datum, the boundary factory shall attribute the datum to the system author with a null note, empty photos, deterministic datum identifier and the supplied witness, timestamp and delta.
+        - 12.4.3. When a proposal repeats a contribution already held by the service, the service shall retain the existing evidence, witness and effective credit without counting another transition.
+        - 12.4.4. When a new pending contribution is admitted, the service shall record the submitting account's email as witness and count one new transition under the original contribution identity.
+        - 12.4.5. When a proposal supplies new evidence already carrying a witness, the service shall preserve that witness without counting another transition even for historical evidence with no delta.
+        - 12.4.6. When admitting a proposal, the service shall retain only proposed contributions referenced by its placements.
+        - 12.4.7. If a proposed contribution lacks a witness and its delta is absent or outside the set of minus one, zero and one, the service shall reject the request during decoding before admission.
+    - 12.5. The workflow model shall order mixed-precision UTC timestamps consistently across runtime and persistence boundaries.
+        - 12.5.1. When comparing UTC timestamps with or without trailing Z or trailing fractional zeros, the chronology comparator shall treat equivalent instants as equal.
+        - 12.5.2. When comparing UTC timestamps with differing fractional digit lengths, the chronology comparator shall compare fractional magnitude numerically rather than raw ASCII string length.
+    - 12.6. The workflow service shall protect the project, configuration and occurrence of each checkout and restart.
+        - 12.6.1. If a fork or prefix request lacks worker membership in the requested project or its root node identifier differs from that project identifier, the workflow service shall refuse the request.
+        - 12.6.2. When a worker outside the initial stage requests a prefix or fork or a request omits the publication, the service shall require a retained workflow with the same project and configuration.
+        - 12.6.3. While an occurrence is non-terminal, the workflow service shall preserve its original configuration pin across retries and later publications.
+        - 12.6.4. When an authorised stage-zero worker forks a terminal workflow with no contributions under an eligible publication, the service shall preserve the prior completion and start a separate occurrence under the same workflow identity.
+        - 12.6.5. If a terminal workflow receives a prefix-only request, a fork carrying contributions or a fork from another stage, the workflow service shall leave the completed occurrence closed.
+        - 12.6.6. When an authorised fork requests membership, the service shall join the worker only for a matching active configuration and root phase with no withdrawal in progress.
+        - 12.6.7. When a prefix is accepted without a fork, the service shall leave cohort membership unchanged.
+    - 12.7. The workflow service shall preserve admitted identities, opening boundaries and settled evidence during synchronisation and administrative intervention.
+        - 12.7.1. When a new contribution is submitted to an active opening, the service shall admit it to that occurrence only if its creation instant is strictly later than the latest opening boundary.
+        - 12.7.2. If a contribution is absent after admission, the service shall withhold its proposed photograph references and placements from the active occurrence.
+        - 12.7.3. When a proposal repeats an admitted node identifier, the service shall preserve the node's original nominal identity and metadata.
+        - 12.7.4. When settlement repeats a previously stored identity, the durable workflow shall retain its first settled value including its witness and effective credit.
+        - 12.7.5. When an authorised administrator evicts one member, the workflow service shall remove that member and settle the opening only if no members remain.
+        - 12.7.6. When an authorised administrator evicts the whole cohort, the service shall withdraw all members and apply the ordinary settlement rules.
+        - 12.7.7. When an authorised administrator forces closure, the service shall withdraw the cohort and preserve the evidence in a terminal completion without opening a successor.
+</requirements>

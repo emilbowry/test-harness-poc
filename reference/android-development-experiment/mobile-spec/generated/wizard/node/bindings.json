@@ -1,0 +1,14 @@
+{
+  "history": {
+    "export": "history",
+    "file": "Bindings.mjs"
+  },
+  "historyOrder": {
+    "export": "historyOrder",
+    "file": "Bindings.mjs"
+  },
+  "wizard": {
+    "export": "wizard",
+    "file": "Bindings.mjs"
+  }
+}

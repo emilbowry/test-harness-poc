@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+case "$*" in
+    '') exec ./checkpoint --generate ;;
+    --check) exec ./checkpoint --check-generated ;;
+    *) echo 'Usage: ./generate [--check]' >&2; exit 2 ;;
+esac

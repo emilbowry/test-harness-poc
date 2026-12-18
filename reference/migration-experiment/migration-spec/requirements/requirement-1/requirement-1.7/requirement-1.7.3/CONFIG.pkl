@@ -1,0 +1,27 @@
+amends "../CONFIG.pkl"
+id = "1.7.3"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Services"
+      test = 0
+      production = new Production {
+        accountFormat = module.targets[t].accountFormat
+        adapter = "support/adapters/service/configuration.mts"
+        operations {
+          ["admitGrant"] {
+            source = "libraries/contracts/src/api-contract.ts"
+            export = if (module.targets[t].accountFormat == "single-role") "decodeTenantMembership" else "decodeTenantRoleGrant"
+          }
+          ["gateway"] { source = "libraries/services-shared/api-gateway-boundary/src/index.ts"; export = "gatewayHandler" }
+          ["authority"] { source = "libraries/services-shared/account-directory/src/index.ts"; export = "createTenantMembershipAuthority" }
+          ["download"] { source = "services/configuration-authoring/src/handler.ts"; export = "createHandler" }
+        }
+      }
+    }
+  }
+}

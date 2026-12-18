@@ -1,0 +1,167 @@
+{
+  "wording": "5975d5b871487819c170ed07d341cb78e5a345b6f6a0267b68575bf10296bf2b",
+  "requirements": [
+    "13.1.1",
+    "13.1.2",
+    "13.1.3",
+    "13.1.4",
+    "13.1.5",
+    "13.1.6",
+    "13.2.1",
+    "13.2.2",
+    "13.2.3",
+    "13.2.4",
+    "13.2.5",
+    "13.2.6",
+    "13.3.1",
+    "13.3.2",
+    "13.3.3",
+    "13.3.4",
+    "13.3.5",
+    "13.3.6",
+    "13.4.1",
+    "13.4.2",
+    "13.4.3",
+    "13.5.1",
+    "13.5.2",
+    "13.5.3",
+    "13.6.1",
+    "13.6.2",
+    "13.6.3",
+    "13.6.4",
+    "13.6.5",
+    "13.6.6",
+    "13.6.7",
+    "13.6.8",
+    "13.6.9",
+    "13.6.10",
+    "13.6.11",
+    "13.6.12",
+    "13.6.13",
+    "13.6.14",
+    "13.8.1",
+    "13.8.2",
+    "13.8.3",
+    "13.8.4",
+    "13.8.5",
+    "13.9.1",
+    "13.9.2",
+    "13.9.3",
+    "13.9.4"
+  ],
+  "modules": [
+    "Network",
+    "Leases",
+    "Streams",
+    "Suite"
+  ],
+  "counts": {
+    "gatewayClaims": 17,
+    "gatewayPagination": 11,
+    "emissionScheduling": 10,
+    "publicationLifecycle": 16,
+    "archiveDelivery": 6,
+    "observationControl": 8,
+    "leaseAccess": 10,
+    "leaseIsolation": 3,
+    "leaseResume": 5,
+    "leaseScope": 5,
+    "observationFrames": 4,
+    "archiveLinks": 5,
+    "workHistory": 6,
+    "currentAccount": 5,
+    "workerCapacity": 9
+  },
+  "specMutations": [
+    {
+      "module": "Network",
+      "definition": "parse_time_claim",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Network",
+      "definition": "claims_valid",
+      "layer": "law"
+    },
+    {
+      "module": "Network",
+      "definition": "step_sched",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Network",
+      "definition": "missing_ppm_calc",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Network",
+      "definition": "valid_proj_def",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Network",
+      "definition": "sim_archive",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Network",
+      "definition": "reachable_status",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Network",
+      "definition": "emission_witness",
+      "layer": "witness"
+    },
+    {
+      "module": "Network",
+      "definition": "control_witness",
+      "layer": "witness"
+    },
+    {
+      "module": "Network",
+      "definition": "cursor_result",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Network",
+      "definition": "release_law",
+      "layer": "law"
+    },
+    {
+      "module": "Leases",
+      "definition": "due",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Streams",
+      "definition": "atomic",
+      "layer": "law"
+    },
+    {
+      "module": "Suite",
+      "definition": "allowed",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Suite",
+      "definition": "bounded",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Suite",
+      "definition": "delivery_witness",
+      "layer": "witness"
+    },
+    {
+      "module": "Suite",
+      "definition": "occupied",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Suite",
+      "definition": "denied",
+      "layer": "law"
+    }
+  ]
+}

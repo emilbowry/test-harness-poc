@@ -1,0 +1,20 @@
+{
+  "defaults": {
+    "async": true,
+    "export": "defaults",
+    "input": "Defaults",
+    "output": "Activation"
+  },
+  "notification": {
+    "async": true,
+    "export": "notify",
+    "input": "NotificationTrial",
+    "output": "Delivery"
+  },
+  "registration": {
+    "async": true,
+    "export": "register",
+    "input": "Callback",
+    "output": "Registration"
+  }
+}

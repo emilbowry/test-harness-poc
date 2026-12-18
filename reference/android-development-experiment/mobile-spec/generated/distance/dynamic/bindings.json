@@ -1,0 +1,13 @@
+{
+  "distance": {
+    "arguments": [
+      "start",
+      "end"
+    ],
+    "export": "measure",
+    "file": "distance.mjs",
+    "observe": [
+      "value"
+    ]
+  }
+}

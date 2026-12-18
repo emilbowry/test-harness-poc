@@ -1,0 +1,73 @@
+# Privacy and feedback
+
+<requirements>
+- 8. The mobile client shall provide access to support.
+    - 8.1. The app shall offer the public privacy policy.
+        - 8.1.1. While sign-in is displayed, the app shall make Privacy Policy available without authentication.
+        - 8.1.2. While Settings is displayed, the app shall make Privacy Policy available under Support.
+        - 8.1.3. When the worker activates Privacy Policy, the app shall ask the system to open https://www.visaris-inspect.com/privacy-policy/ unchanged.
+        - 8.1.4. When the worker activates Privacy Policy during sign-in, the app shall preserve the current sign-in step.
+    - 8.2. The Settings screen shall let the signed-in worker compose a feedback report.
+        - 8.2.1. When the worker opens Send feedback, the app shall start an empty Bug report.
+        - 8.2.2. When the form appears with an empty name, the form shall fill Your name with the account email.
+        - 8.2.3. When the form reappears with a nonempty name, the form shall retain the entered name verbatim.
+        - 8.2.4. The form shall offer Bug report, Feature request and General feedback.
+        - 8.2.5. The form shall allow editing of name, title and description for every type.
+        - 8.2.6. While Bug report is selected, the form shall show Steps to reproduce, Expected result and Actual result.
+        - 8.2.7. While a different type is selected, the form shall hide the three bug fields.
+        - 8.2.8. When the worker changes type, the form shall retain all entered text and attachments.
+        - 8.2.9. When the worker navigates back, the app shall return to Settings without saving a draft.
+        - 8.2.10. While preparing a report, the form shall explain the delivery destination, connection requirement and image resizing before submission.
+        - 8.2.11. The form shall preserve multiline text in the description and visible bug fields.
+    - 8.3. The form shall gate submission on the required content.
+        - 8.3.1. If any common field is blank after trimming whitespace and newlines, the form shall disable Send feedback.
+        - 8.3.2. If any bug field is blank after trimming whitespace and newlines on a Bug report, the form shall disable Send feedback.
+        - 8.3.3. While the form is idle with every required field filled, the form shall enable Send feedback regardless of attachments or connection state.
+        - 8.3.4. While importing images or submitting a report, the form shall disable editing and submission.
+        - 8.3.5. If a required field is blank or another submission or import is in progress at the time of a tap, the app shall send no report.
+        - 8.3.6. If the worker attempts submission with an untrimmed name or title exceeding 200 UTF-16 code units, the form shall block the request with a length warning.
+        - 8.3.7. If the worker attempts submission with any untrimmed description or bug field exceeding 10000 UTF-16 code units regardless of visibility, the form shall block the request with a length warning.
+        - 8.3.8. While importing images or submitting a report, the form shall indicate that the operation is in progress.
+    - 8.4. The form shall accept up to five optional images.
+        - 8.4.1. When the worker chooses Attach screenshots, the form shall request image selection up to the remaining capacity.
+        - 8.4.2. While five images are attached, the form shall prevent further selection.
+        - 8.4.3. When the picker returns an empty selection, the form shall leave the report unchanged.
+        - 8.4.4. The form shall prepare each selected image as a JPEG of at most 600000 bytes.
+        - 8.4.5. When all images in a selection are ready, the form shall append the complete selection in order.
+        - 8.4.6. When an import succeeds, the form shall clear the previous error.
+        - 8.4.7. If any selected image fails to import, the form shall retain exactly the previous attachment list.
+        - 8.4.8. If a selected image is unreadable or cannot fit the size limit, the form shall ask the worker to select another image.
+        - 8.4.9. If image loading fails, the form shall offer another selection attempt.
+        - 8.4.10. When capacity remains after an import attempt, the form shall allow the worker to select the same image again.
+        - 8.4.11. When the worker removes an attachment by number, the form shall immediately release that slot even if its preview is unreadable.
+        - 8.4.12. When an attachment is removed, the form shall renumber the remaining images in their previous order.
+        - 8.4.13. The form shall show the current attachment count against the five-image limit.
+        - 8.4.14. The form shall identify attachments by consecutive numbers starting at one and provide an individual removal action for each number.
+        - 8.4.15. When an attachment can be previewed, the form shall associate its preview with that attachment's number.
+    - 8.5. The app shall submit validated feedback through the active account.
+        - 8.5.1. When submission passes validation, the app shall send one authenticated report to the configured feedback service.
+        - 8.5.2. The report shall carry the selected type and all entered text including steps, expected and actual as strings even when hidden or empty.
+        - 8.5.3. The report shall identify the client release, build and operating system.
+        - 8.5.4. The report shall omit automatic membership, project and inspection identifiers.
+        - 8.5.5. The report shall include the current JPEG attachments in display order under sequential names starting at photo-1.jpg.
+        - 8.5.6. If delivery fails or produces an unusable receipt, the form shall retain the entered report and images for editing.
+        - 8.5.7. If delivery fails or produces an unusable receipt, the form shall show a retry message.
+        - 8.5.8. When the connection returns after failure, the app shall await deliberate resubmission.
+        - 8.5.9. When the worker edits a failed report and retries, the app shall send only the revised report if valid and send nothing if invalid.
+        - 8.5.10. If any report text field is missing or not a string, or a required field is blank after trimming, the feedback service shall reject the report before delivery.
+        - 8.5.11. If the untrimmed name or title exceeds 200 UTF-16 code units, the description or any bug field exceeds 10000, or the client text exceeds 1000, the feedback service shall reject the report before delivery.
+        - 8.5.12. When the service accepts a valid feedback request for processing, the service shall retain its type, all trimmed report text including hidden fields, trimmed client text and attachments in the submitted order.
+        - 8.5.13. If a feedback request contains more than five photo attachments, the feedback service shall reject the report before delivery.
+        - 8.5.14. If an attachment has an unsupported type, a filename exceeding 200 UTF-16 code units or containing line breaks, or invalid or empty base64 content, the feedback service shall reject the report before delivery.
+        - 8.5.15. If any photo attachment exceeds 750000 decoded bytes or the combined attachments exceed 3000000 decoded bytes, the feedback service shall reject the report before delivery.
+        - 8.5.16. If an attachment lacks the image signature for its declared type, the feedback service shall reject email composition before delivery.
+        - 8.5.17. If the request body exceeds 4200000 UTF-16 code units, the feedback service shall reject it before parsing.
+    - 8.6. The app shall distinguish acceptance for email delivery from a failed attempt.
+        - 8.6.1. When the service replies with HTTP 200 and a string reference, the app shall replace the form with Feedback sent.
+        - 8.6.2. When the worker chooses Send another report, the form shall keep the worker's name and selected type.
+        - 8.6.3. When delivery is accepted, the form shall clear the report title, description, bug details and attachments.
+        - 8.6.4. When the worker chooses Send another report, the form shall dismiss the previous receipt.
+        - 8.6.5. If the response has a status other than HTTP 200 or lacks a string reference, the app shall withhold the success receipt.
+        - 8.6.6. When a report is accepted, the receipt shall explain that the service has accepted it for email delivery.
+        - 8.6.7. When a report is accepted, the receipt shall display the selectable service reference for that submission.
+</requirements>

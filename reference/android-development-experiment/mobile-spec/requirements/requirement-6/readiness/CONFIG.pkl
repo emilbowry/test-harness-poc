@@ -1,0 +1,36 @@
+import "../../../CONFIG.pkl" as platform
+import "../../../targets/testing-javascript.pkl" as testing
+
+local function mutation(fileName: String, symbol: String) = new Dynamic {
+  file = "libraries/data-model/applied/local-data/src/\(fileName).ts"
+  includeHelpers = true
+  export = symbol
+  operations = new Listing { "reviewVisit"; "membershipChange"; "commitGroup" }
+}
+
+targets {
+  node = (testing.relational) {
+    expectedFail {
+      revision = platform.baseline
+      reason = "Ordinal review flag and resulting sign-off eligibility. See ../COMMENTARY.md"
+      count = 11
+      digest = "b9f4d8c2e25ab9479f77f53c49d95eff6690592e858b94c9ca41a3dcc6db9166"
+    }
+    adapter = "Bindings.mjs"
+    bindings {
+      successorEvidence { file = "Bindings.mjs"; export = "successorEvidence" }
+      commitGroup { file = "Bindings.mjs"; export = "commitGroup" }
+      membershipChange { file = "Bindings.mjs"; export = "membershipChange" }
+      reviewVisit { file = "Bindings.mjs"; export = "reviewVisit" }
+    }
+    mutations = new Listing {
+      (mutation("work-surface-presentation", "projectWorkSurface")) { operations = new Listing { "successorEvidence" } }
+      mutation("availability", "requiresFork")
+      mutation("state", "signOffReady")
+      mutation("state", "requiresIndividualReview")
+      mutation("quantity", "collapsedQuantityChildren")
+      mutation("sign-off-presentation", "signOffPlan")
+      mutation("relational/mutations", "signOff")
+    }
+  }
+}

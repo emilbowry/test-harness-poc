@@ -1,0 +1,27 @@
+import "../../../targets/testing-javascript.pkl" as testing
+
+local function comparison(symbol: String) = new Dynamic {
+  file = "Bindings.mjs"
+  export = symbol
+  arguments = new Listing { "left"; "right" }
+}
+
+targets {
+  node = (testing.ontology) {
+    adapter = "Bindings.mjs"
+    bindings {
+      compareCreatedAt = comparison("compareCreatedAt")
+      compareDatumPresentationOrder = comparison("compareDatumPresentationOrder")
+      settledAt = testing.binding("@visaris/ontology", "settledAt")
+      heldTotals { file = "Bindings.mjs"; export = "heldTotals" }
+      phaseIndex = testing.binding("@visaris/ontology", "phaseIndex")
+    }
+    mutations = new Listing {
+      (testing.phaseMutation("phase")) { operations = new Listing { "heldTotals" } }
+      testing.phaseMutation("phaseIndex")
+      (testing.phaseMutation("compareCreatedAt")) { operations = new Listing { "compareCreatedAt" } }
+      (testing.phaseMutation("compareDatumPresentationOrder")) { operations = new Listing { "compareDatumPresentationOrder" } }
+      testing.phaseMutation("settledAt")
+    }
+  }
+}

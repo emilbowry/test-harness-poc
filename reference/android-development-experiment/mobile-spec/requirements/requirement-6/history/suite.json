@@ -1,0 +1,108 @@
+{
+  "wording": "2b7e9a91eb0edfb4b22501b551e02a2a41c59889aca641b8e62bb36cf7b7c140",
+  "requirements": [
+    "6.1.10",
+    "6.1.15.1",
+    "6.1.15.2",
+    "6.1.15.3",
+    "6.1.16.1",
+    "6.1.16.2",
+    "6.9.18.1",
+    "6.9.18.2",
+    "6.9.18.3"
+  ],
+  "modules": [
+    "Phase",
+    "Holdings",
+    "Chronology",
+    "Occurrences",
+    "Suite"
+  ],
+  "counts": {
+    "compareCreatedAt": 12,
+    "compareDatumPresentationOrder": 12,
+    "settledAt": 10,
+    "phaseIndex": 8,
+    "heldTotals": 4
+  },
+  "specMutations": [
+    {
+      "module": "Chronology",
+      "definition": "nanos",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Chronology",
+      "definition": "second_key",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Chronology",
+      "definition": "key",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Chronology",
+      "definition": "precedes",
+      "layer": "law"
+    },
+    {
+      "module": "Chronology",
+      "definition": "coincides",
+      "layer": "law"
+    },
+    {
+      "module": "Chronology",
+      "definition": "follows",
+      "layer": "law"
+    },
+    {
+      "module": "Chronology",
+      "definition": "upper",
+      "layer": "law"
+    },
+    {
+      "module": "Chronology",
+      "definition": "tied_boundary",
+      "layer": "law"
+    },
+    {
+      "module": "Chronology",
+      "definition": "compare_times",
+      "layer": "witness"
+    },
+    {
+      "module": "Chronology",
+      "definition": "latest",
+      "layer": "witness"
+    },
+    {
+      "module": "Occurrences",
+      "definition": "cardinality",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Occurrences",
+      "definition": "empty_index",
+      "layer": "law"
+    },
+    {
+      "module": "Occurrences",
+      "definition": "counted",
+      "layer": "law"
+    },
+    {
+      "module": "Occurrences",
+      "definition": "index",
+      "layer": "witness"
+    },
+    {
+      "module": "Holdings",
+      "definition": "counted",
+      "layer": "law"
+    }
+  ],
+  "imports": {
+    "Phase": "../phase/Phase.fst"
+  }
+}

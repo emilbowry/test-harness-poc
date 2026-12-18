@@ -1,0 +1,118 @@
+{
+  "modules": [
+    "Policy",
+    "Pin",
+    "LocalCatalogue",
+    "Surface",
+    "History",
+    "Neighbour",
+    "Suite"
+  ],
+  "counts": {
+    "surface": 25,
+    "history": 8,
+    "neighbour": 12
+  },
+  "specMutations": [
+    {
+      "module": "Surface",
+      "definition": "appears",
+      "layer": "law"
+    },
+    {
+      "module": "Surface",
+      "definition": "restriction",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Surface",
+      "definition": "select",
+      "layer": "witness"
+    },
+    {
+      "module": "History",
+      "definition": "insert",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "History",
+      "definition": "depicts",
+      "layer": "law"
+    },
+    {
+      "module": "History",
+      "definition": "show",
+      "layer": "witness"
+    },
+    {
+      "module": "Neighbour",
+      "definition": "eligible",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Neighbour",
+      "definition": "correct",
+      "layer": "law"
+    },
+    {
+      "module": "Neighbour",
+      "definition": "select",
+      "layer": "witness"
+    }
+  ],
+  "requirements": [
+    "4.5.4",
+    "4.5.5",
+    "4.5.6",
+    "4.5.12",
+    "4.6.1",
+    "4.6.2",
+    "4.6.4",
+    "4.6.5",
+    "4.6.6",
+    "4.6.7",
+    "4.6.8",
+    "4.6.9",
+    "4.6.10",
+    "4.7.2",
+    "4.7.5",
+    "4.7.6",
+    "4.7.7",
+    "4.7.8",
+    "4.7.10",
+    "4.7.11",
+    "4.7.16",
+    "4.7.17",
+    "4.7.18",
+    "4.7.20",
+    "5.1.2",
+    "5.1.3",
+    "5.5.2",
+    "5.5.7",
+    "5.5.8",
+    "5.7.1",
+    "5.7.2",
+    "5.7.3",
+    "5.7.4",
+    "5.7.5",
+    "5.7.6",
+    "5.7.7",
+    "5.7.8",
+    "5.7.9",
+    "5.7.10",
+    "4.6.15",
+    "4.4.2",
+    "4.4.3",
+    "4.4.4",
+    "4.4.5",
+    "4.4.10",
+    "4.4.6",
+    "4.4.17",
+    "4.4.18"
+  ],
+  "wording": "da1aa81762d2edd3872828e02406282d15c2094a6d7e446a4f53a9d2dcf48d44",
+  "imports": {
+    "Policy": "../../requirement-6/policy/Policy.fst",
+    "Pin": "../../requirement-6/policy/Pin.fst"
+  }
+}

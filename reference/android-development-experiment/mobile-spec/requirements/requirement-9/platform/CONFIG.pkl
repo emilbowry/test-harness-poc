@@ -1,0 +1,41 @@
+import "../../../CONFIG.pkl" as platform
+targets {
+  ["ios-testing-tca"] {
+    source = "../../../../../development/core/testing"
+    revision = platform.baseline
+    packages = new Listing { "mobile/ios/VisarisInspect/Application" }
+    product = "VisarisInspectApplication"
+    legacy = true
+    backend = "swift"
+    adapter = "Bindings.swift"
+    records {
+      Defaults = new Listing { "issuer"; "subject"; "root"; "blue"; "green"; "deactivate" }
+      Receipt = new Listing { "issuer"; "subject"; "root"; "entry"; "publication" }
+      Activation = new Listing { "downloads"; "received" }
+      Callback = new Listing { "sequence"; "events" }
+      RegistrationStep = new Listing { "command"; "value"; "production"; "index"; "status"; "sameID"; "offset"; "held" }
+      Registration = new Listing { "owners"; "installationIDs"; "tokens"; "environments"; "order"; "withinLimit"; "observed" }
+      NotificationTrial = new Listing { "active"; "stored"; "registered"; "issuer"; "subject"; "installation"; "sequence"; "readError"; "cancelAt"; "blue"; "green" }
+      Delivery = new Listing { "result"; "fetched"; "applied" }
+    }
+    fields {
+      ["Defaults.blue"] = ".case"
+      ["Defaults.green"] = ".case"
+      ["Activation.received"] = "Receipt"
+      ["Delivery.applied"] = "Receipt"
+      ["Callback.events"] = "RegistrationStep"
+      ["RegistrationStep.command"] = ".case"
+      ["NotificationTrial.blue"] = ".case"
+      ["NotificationTrial.green"] = ".case"
+    }
+    bindings {
+      defaults { export = "defaults"; input = "Defaults"; output = "Activation"; async = true }
+      registration { export = "register"; input = "Callback"; output = "Registration"; async = true }
+      notification { export = "notify"; input = "NotificationTrial"; output = "Delivery"; async = true }
+    }
+    mutations = new Listing {
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Configuration/ConfigurationSessionCoordinator.swift"; export = "notify"; operations = new Listing { "notification"; "defaults"; "registration" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Remote/ContractHTTPClient.swift"; export = "register" }
+    }
+  }
+}

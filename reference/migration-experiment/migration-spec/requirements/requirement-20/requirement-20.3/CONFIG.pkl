@@ -1,0 +1,30 @@
+amends "../CONFIG.pkl"
+id = "20.3"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Android"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/export/androidExport.mts"
+      operations {
+        ["exporter"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidWorkSurfaceExport.kt"; export = "AndroidWorkSurfaceExport"; kind = "command" }
+        ["exportWorkSurface"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidWorkSurfaceExport.kt"; export = "exportWorkSurface"; kind = "command" }
+      }
+    }
+  }
+  new {
+    target = "dev"
+    scope = "Libraries"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/export/workbook.mts"
+      operations {
+        ["render"] { source = "libraries/data-model/applied/reporting/src/javascriptcore.ts"; export = "localWorkSurfaceWorkbook" }
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "name": "worker",
+  "requirements": [
+    "1"
+  ],
+  "wording": "1ec69b96ebba00ba370c68afbf5b295ce3f01bda92fd1bb569e490ffc5a55131",
+  "imports": {
+    "Settings.Law": "requirement-1.1/LAW.fst",
+    "Settings.Test": "requirement-1.1/TEST.fst",
+    "Session.Law": "requirement-1.2/LAW.fst",
+    "Session.Test": "requirement-1.2/TEST.fst",
+    "Configuration.Law": "requirement-1.3/LAW.fst",
+    "Configuration.Test": "requirement-1.3/TEST.fst",
+    "Worker.Law": "LAW.fst",
+    "Worker.Controls": "CONTROLS.fst"
+  },
+  "modules": [
+    "Settings.Law",
+    "Settings.Test",
+    "Session.Law",
+    "Session.Test",
+    "Configuration.Law",
+    "Configuration.Test",
+    "Worker.Law",
+    "Worker.Controls",
+    "Suite"
+  ],
+  "counts": {
+    "settings": 219,
+    "session": 35,
+    "configuration": 30
+  },
+  "specMutations": [
+    {
+      "module": "Settings.Law",
+      "definition": "initial_profile",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Settings.Law",
+      "definition": "offered",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Settings.Law",
+      "definition": "transition_holds",
+      "layer": "law"
+    },
+    {
+      "module": "Settings.Law",
+      "definition": "satisfies",
+      "layer": "law"
+    },
+    {
+      "module": "Settings.Law",
+      "definition": "observe",
+      "layer": "witness"
+    },
+    {
+      "module": "Settings.Law",
+      "definition": "answer",
+      "layer": "witness"
+    },
+    {
+      "module": "Session.Law",
+      "definition": "window",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Session.Law",
+      "definition": "decision",
+      "layer": "law"
+    },
+    {
+      "module": "Session.Law",
+      "definition": "conforms",
+      "layer": "law"
+    },
+    {
+      "module": "Session.Law",
+      "definition": "classify",
+      "layer": "witness"
+    },
+    {
+      "module": "Configuration.Law",
+      "definition": "split_first",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Configuration.Law",
+      "definition": "host_present",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Configuration.Law",
+      "definition": "obeys",
+      "layer": "law"
+    },
+    {
+      "module": "Configuration.Law",
+      "definition": "validate",
+      "layer": "witness"
+    },
+    {
+      "module": "Session.Test",
+      "definition": "laws",
+      "layer": "law"
+    },
+    {
+      "module": "Configuration.Test",
+      "definition": "laws",
+      "layer": "law"
+    }
+  ]
+}

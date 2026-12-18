@@ -1,0 +1,21 @@
+amends "../CONFIG.pkl"
+id = "13.3"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Web"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/web/firstPassword.mts"
+        operations {
+          ["document"] { source = "web/admin/index.html"; export = "document"; kind = "resource" }
+          ["start"] { source = "web/admin/src/main.tsx"; export = "<module>"; kind = "entry" }
+        }
+      }
+    }
+  }
+}

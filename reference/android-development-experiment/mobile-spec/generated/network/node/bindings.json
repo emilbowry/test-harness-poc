@@ -1,0 +1,62 @@
+{
+  "archiveDelivery": {
+    "export": "archiveDelivery",
+    "file": "Bindings.mjs"
+  },
+  "archiveLinks": {
+    "export": "archiveLinks",
+    "file": "Bindings.mjs"
+  },
+  "currentAccount": {
+    "export": "currentAccount",
+    "file": "Bindings.mjs"
+  },
+  "emissionScheduling": {
+    "export": "emissionScheduling",
+    "file": "Bindings.mjs"
+  },
+  "gatewayClaims": {
+    "export": "gatewayClaims",
+    "file": "Bindings.mjs"
+  },
+  "gatewayPagination": {
+    "export": "gatewayPagination",
+    "file": "Bindings.mjs"
+  },
+  "leaseAccess": {
+    "export": "leaseAccess",
+    "file": "Bindings.mjs"
+  },
+  "leaseIsolation": {
+    "export": "leaseIsolation",
+    "file": "Bindings.mjs"
+  },
+  "leaseResume": {
+    "export": "leaseResume",
+    "file": "Bindings.mjs"
+  },
+  "leaseScope": {
+    "export": "leaseScope",
+    "file": "Bindings.mjs"
+  },
+  "observationControl": {
+    "export": "observationControl",
+    "file": "Bindings.mjs"
+  },
+  "observationFrames": {
+    "export": "observationFrames",
+    "file": "Bindings.mjs"
+  },
+  "publicationLifecycle": {
+    "export": "publicationLifecycle",
+    "file": "Bindings.mjs"
+  },
+  "workHistory": {
+    "export": "workHistory",
+    "file": "Bindings.mjs"
+  },
+  "workerCapacity": {
+    "export": "workerCapacity",
+    "file": "Bindings.mjs"
+  }
+}

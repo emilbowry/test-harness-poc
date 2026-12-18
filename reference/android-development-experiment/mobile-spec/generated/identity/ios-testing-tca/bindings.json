@@ -1,0 +1,38 @@
+{
+  "access": {
+    "async": true,
+    "export": "observeAccess",
+    "input": "Access",
+    "output": "Route"
+  },
+  "accountActivation": {
+    "async": true,
+    "export": "observeActivation",
+    "input": "ActivationInput",
+    "output": "Bool"
+  },
+  "authorize": {
+    "async": true,
+    "export": "authorize",
+    "input": "Authorization",
+    "output": "AuthorizationResult"
+  },
+  "login": {
+    "async": true,
+    "export": "observeLogin",
+    "input": "Login",
+    "output": "Form"
+  },
+  "membership": {
+    "async": true,
+    "export": "observeMembership",
+    "input": "Memberships",
+    "output": "Settings"
+  },
+  "provider": {
+    "async": true,
+    "export": "observeProvider",
+    "input": "ProviderInput",
+    "output": "ProviderResult"
+  }
+}

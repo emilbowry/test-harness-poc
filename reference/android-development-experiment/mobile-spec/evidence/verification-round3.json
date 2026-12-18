@@ -1,0 +1,82 @@
+{
+  "captureDigest": "3fe6f7edff986c8f11fbbb7726ad3e78d4e7082a058fe276fbecc5ff4c4df64c",
+  "checks": {
+    "ears": {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ears.py"
+      ],
+      "output": "Checked 1348 requirements",
+      "returncode": 0
+    },
+    "frameworkTests": {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "framework/tests"
+      ],
+      "output": "Mutation progress in scratch: /Users/emilbowry/visaris-inspect/visaris/visaris-testing/.project-local-home/mobile-spec/tmpr0jqdu6j/trials.jsonl\ndf417bb17bc5b9300fb5e8a0 First.fst:1 increment detected\nMutation results {'detected': 1}, 0 duplicates, 0 gaps\nMutation progress in scratch: /Users/emilbowry/visaris-inspect/visaris/visaris-testing/.project-local-home/mobile-spec/tmp0s1j2c6h/trials.jsonl\ndf417bb17bc5b9300fb5e8a0 First.fst:1 increment detected\nMutation results {'detected': 1}, 0 duplicates, 1 gaps\nMutation progress in scratch: /Users/emilbowry/visaris-inspect/visaris/visaris-testing/.project-local-home/mobile-spec/tmp0s1j2c6h/trials.jsonl\ndf417bb17bc5b9300fb5e8a0 First.fst:1 increment detected\n3b5a98b46700350a5a163798 Second.fst:1 increment invalid\nMutation results {'detected': 1, 'invalid': 1}, 0 duplicates, 1 gaps\nMutation progress in scratch: /Users/emilbowry/visaris-inspect/visaris/visaris-testing/.project-local-home/mobile-spec/tmptmaae32c/trials.jsonl\nMutation results {}, 0 duplicates, 1 gaps\n\n...........................................................................................................\n----------------------------------------------------------------------\nRan 107 tests in 36.862s\n\nOK",
+      "returncode": 0
+    },
+    "generateCheck": {
+      "command": [
+        "./generate",
+        "--check"
+      ],
+      "output": "obligations across 2 targets\nidentity generated 72 obligations across 1 targets\nexport generated 69 obligations across 1 targets\nnavigation generated 96 obligations across 1 targets\naccess generated 34 obligations across 1 targets\nwizard generated 78 obligations across 1 targets\nworkflow generated 147 obligations across 1 targets\nnetwork generated 120 obligations across 1 targets\navailability generated 82 obligations across 1 targets\nsurface generated 45 obligations across 1 targets\neditor generated 45 obligations across 1 targets\ninteraction generated 80 obligations across 1 targets\nhistory generated 46 obligations across 1 targets\nhandover generated 116 obligations across 1 targets\nphase generated 25 obligations across 3 targets\npolicy generated 60 obligations across 1 targets\nreadiness generated 57 obligations across 1 targets\ncoordination generated 39 obligations across 1 targets\nreconnect generated 14 obligations across 1 targets\nretention generated 67 obligations across 1 targets\nwrites generated 51 obligations across 1 targets\ndistance generated 5 obligations across 5 targets\nplatform generated 43 obligations across 1 targets\npresence generated 16 obligations across 1 targets\nfeedback generated 218 obligations across 1 targets\nfeedback-client generated 89 obligations across 1 targets\ndelivery generated 54 obligations across 1 targets\nReproduced all 239 files byte for byte\n\nwarning: Git tree '/Users/emilbowry/visaris-inspect/visaris/visaris-testing/mobile-spec' is dirty",
+      "returncode": 0
+    },
+    "inventory": {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/inventory.py"
+      ],
+      "output": "461 unbound reference actions verified. 170 with build 2 media. Build 12 codes U=430, X=27, S=4.",
+      "returncode": 0
+    },
+    "scriptTests": {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts"
+      ],
+      "output": "..............................\n----------------------------------------------------------------------\nRan 30 tests in 0.583s\n\nOK",
+      "returncode": 0
+    },
+    "symlinkSwiftCheck": {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/checkpoint.py",
+        "--regime",
+        "nightly",
+        "--suite",
+        "coordination",
+        "--suite",
+        "reconnect",
+        "--suite",
+        "feedback-client"
+      ],
+      "homePath": "/Users/emilbowry/.t3/userdata/antigravity-tmp/ac0a3dfd6ddd/run-cZDwaw/nix-shell.P3coZI/mspec-sym-bn2gcf0h/symlink-home",
+      "output": "d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\"},{\"action\":\"submitReference\",\"index\":200,\"photos\":[],\"text\":\"R47\"}],\"os\":\"SampleOS\",\"release\":\"2.0\",\"subject\":\"active\"},\"operation\":\"feedbackLength\"}\n{\"actual\":{\"offers\":[0,1000],\"retained\":[\"vehicle-a\"],\"suspendedAttempts\":[]},\"allowed\":[{\"offers\":[5000],\"retained\":[\"vehicle-a\"],\"suspendedAttempts\":[]}],\"id\":\"delivery/resume-before-failure\",\"inCodomain\":true,\"input\":{\"failure\":true,\"offlineMS\":6000,\"reports\":[],\"resumeFirst\":true},\"operation\":\"delivery\"}",
+      "resolvedHomePath": "/Users/emilbowry/.t3/userdata/antigravity-tmp/ac0a3dfd6ddd/run-cZDwaw/nix-shell.P3coZI/mspec-sym-bn2gcf0h/real-home",
+      "returncode": 0
+    }
+  },
+  "manifestDigest": "873d14532bfe053273e36861da33f62d4fe8c8b13fd0844ff8c20025640acf5e",
+  "modified": true,
+  "passed": true,
+  "spec": "392e4f82f24caf9d093fdc3759120d87979a1fb6",
+  "utc": "2026-12-16T07:16:00.923891+00:00",
+  "verifier": "01409bc6581bb27d37cdaaf0bd9e4f52e2ad4b633a17187796fcc369e0770ef9"
+}

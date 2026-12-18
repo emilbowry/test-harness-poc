@@ -1,0 +1,18 @@
+amends "../CONFIG.pkl"
+id = "24.5"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Shared Swift"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/regression/observationReconnect.mts"
+      operations {
+        ["observation"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Runtime/WorkerObservation.swift"; export = "runObservation"; kind = "command" }
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "wording": "2fa99133c8f452dc1eb8c8b3d49615cc2a848a64123b2720d583240b6fb76b47",
+  "requirements": [
+    "6.1.3.1",
+    "6.1.3.2",
+    "6.1.3.3",
+    "6.2.5.1",
+    "6.2.5.2",
+    "6.2.5.3",
+    "6.2.5.4",
+    "6.2.5.5",
+    "6.2.5.6"
+  ],
+  "probeModule": "PolicyChecks",
+  "modules": [
+    "Policy",
+    "Pin",
+    "PolicyChecks",
+    "Theorems",
+    "Suite"
+  ],
+  "specMutations": [
+    {
+      "module": "Policy",
+      "definition": "terminal",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Policy",
+      "definition": "active",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Policy",
+      "definition": "outside",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Policy",
+      "definition": "role_active",
+      "layer": "law"
+    },
+    {
+      "module": "Policy",
+      "definition": "role_terminal",
+      "layer": "law"
+    },
+    {
+      "module": "Policy",
+      "definition": "role_outside",
+      "layer": "law"
+    },
+    {
+      "module": "Policy",
+      "definition": "label_active",
+      "layer": "law"
+    },
+    {
+      "module": "Policy",
+      "definition": "label_terminal",
+      "layer": "law"
+    },
+    {
+      "module": "Policy",
+      "definition": "label_outside",
+      "layer": "law"
+    },
+    {
+      "module": "Policy",
+      "definition": "require_remediation",
+      "layer": "law"
+    },
+    {
+      "module": "Policy",
+      "definition": "skip_remediation",
+      "layer": "law"
+    },
+    {
+      "module": "Policy",
+      "definition": "inactive_remediation",
+      "layer": "law"
+    },
+    {
+      "module": "Policy",
+      "definition": "locate",
+      "layer": "witness"
+    },
+    {
+      "module": "Policy",
+      "definition": "display",
+      "layer": "witness"
+    }
+  ],
+  "counts": {
+    "configuredRole": 30,
+    "phasePresentation": 30
+  }
+}

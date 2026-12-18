@@ -1,0 +1,16 @@
+[
+  {"case": "lines/before-close", "id": "reconnect/lines/before-close", "law": "lines", "requirements": ["7.8.1"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/lines_0000.swift"}},
+  {"case": "lines/split-before-close", "id": "reconnect/lines/split-before-close", "law": "lines", "requirements": ["7.8.2"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/lines_0000.swift"}},
+  {"case": "lines/heartbeat-only", "id": "reconnect/lines/heartbeat-only", "law": "lines", "requirements": ["7.8.3"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/lines_0000.swift"}},
+  {"case": "lines/split-blank-repeat", "id": "reconnect/lines/split-blank-repeat", "law": "lines", "requirements": ["7.8.4"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/lines_0000.swift"}},
+  {"case": "retry/successive-loss", "id": "reconnect/retry/successive-loss", "law": "retry", "requirements": ["7.8.6", "7.8.7", "7.8.8"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/retry_0000.swift"}},
+  {"case": "retry/saturating-loss", "id": "reconnect/retry/saturating-loss", "law": "retry", "requirements": ["7.8.6", "7.8.7", "7.8.8"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/retry_0000.swift"}},
+  {"case": "retry/reset-at-ceiling", "id": "reconnect/retry/reset-at-ceiling", "law": "retry", "requirements": ["7.8.6", "7.8.7", "7.8.15", "7.8.8", "7.8.9"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/retry_0000.swift"}},
+  {"case": "retry/blank-preserves-delay", "id": "reconnect/retry/blank-preserves-delay", "law": "retry", "requirements": ["7.8.6", "7.8.7", "7.8.3"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/retry_0000.swift"}},
+  {"case": "retry/valid-resets", "id": "reconnect/retry/valid-resets", "law": "retry", "requirements": ["7.8.6", "7.8.7", "7.8.15", "7.8.9"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/retry_0000.swift"}},
+  {"case": "retry/invalid-json", "id": "reconnect/retry/invalid-json", "law": "retry", "requirements": ["7.8.6", "7.8.7", "7.8.19"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/retry_0000.swift"}},
+  {"case": "retry/incomplete-observation", "id": "reconnect/retry/incomplete-observation", "law": "retry", "requirements": ["7.8.6", "7.8.7", "7.8.8", "7.8.19"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/retry_0000.swift"}},
+  {"case": "retry/wrong-success-code", "id": "reconnect/retry/wrong-success-code", "law": "retry", "requirements": ["7.8.6", "7.8.7", "7.8.18"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/retry_0000.swift"}},
+  {"case": "retry/unauthorised", "id": "reconnect/retry/unauthorised", "law": "retry", "requirements": ["7.8.6", "7.8.7", "7.8.18"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/retry_0000.swift"}},
+  {"case": "retry/unavailable", "id": "reconnect/retry/unavailable", "law": "retry", "requirements": ["7.8.6", "7.8.7", "7.8.18"], "suite": "reconnect", "targets": {"ios-testing-tca": "../Tests/OperationTests/retry_0000.swift"}}
+]

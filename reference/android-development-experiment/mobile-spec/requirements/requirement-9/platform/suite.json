@@ -1,0 +1,97 @@
+{
+  "requirements": [
+    "9.4.1",
+    "9.4.2",
+    "9.4.3",
+    "9.4.4",
+    "9.4.5",
+    "9.4.6",
+    "9.4.7",
+    "9.4.8",
+    "9.4.9",
+    "9.4.10",
+    "9.4.11",
+    "9.4.12",
+    "9.4.13",
+    "2.6.1",
+    "2.6.2",
+    "2.6.3",
+    "2.6.4",
+    "2.6.5",
+    "2.6.7"
+  ],
+  "modules": [
+    "Registration",
+    "Defaults",
+    "Notifications",
+    "Suite"
+  ],
+  "counts": {
+    "registration": 13,
+    "notification": 20,
+    "defaults": 10
+  },
+  "specMutations": [
+    {
+      "module": "Registration",
+      "definition": "deferred",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Registration",
+      "definition": "transition",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Registration",
+      "definition": "declined",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Registration",
+      "definition": "conforming",
+      "layer": "law"
+    },
+    {
+      "module": "Registration",
+      "definition": "observe",
+      "layer": "witness"
+    },
+    {
+      "module": "Notifications",
+      "definition": "changes",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Notifications",
+      "definition": "roots",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Notifications",
+      "definition": "allowed",
+      "layer": "law"
+    },
+    {
+      "module": "Notifications",
+      "definition": "deliver",
+      "layer": "witness"
+    },
+    {
+      "module": "Defaults",
+      "definition": "cached",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Defaults",
+      "definition": "legal",
+      "layer": "law"
+    },
+    {
+      "module": "Defaults",
+      "definition": "answer",
+      "layer": "witness"
+    }
+  ],
+  "wording": "874c4931784855959837d6f8ca554a479ff2b942f0922d0f6be69e315f46478f"
+}

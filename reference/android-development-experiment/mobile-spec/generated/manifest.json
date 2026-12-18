@@ -1,0 +1,423 @@
+{
+  "files": {
+    "README.md": "fb59e18490cfbf60de4c5e75a60071718666c131c462ba246e311b8f807d860c",
+    "access/catalogue.json": "597fe8d6e7b9062fe68c115ba1452f0ffdb9552f0aabb5529543e6da0accab6c",
+    "access/node/bindings.json": "7b892f045cd04fa308035bd92c18dc268057cfee3a9bd80574cc98cbddf1df49",
+    "access/node/cases.test.mjs": "3cd57ca6d7b3cecb775f23e9fb4583fa3c78e887d6593de9819ed265c25b4518",
+    "access/node/consumer.mjs": "9c7c70a4d06ab50332b8ead3bb2a254503c75f887e71cca3b4bfb791f29d2150",
+    "access/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "access/plan.json": "9d9b99e89b5b44ce190eebcbfff78b409c80f95156295fbd3bb6b0bb9e0f4983",
+    "availability/catalogue.json": "a1c7ef79c5d51702b10757e0699e4b2e7791bf4375b8c716dbd8107b896a3988",
+    "availability/node/bindings.json": "9131be5517b01242bc70be11f363a0dcf21e8d642776f87b06519cef75865bec",
+    "availability/node/cases.test.mjs": "3b74dcedeaf208ec37fd7f4d43a58823179b2cafb870fcd63c1f66b94b063419",
+    "availability/node/consumer.mjs": "25ef120c50787f7d0fcc4aff2d7ba5188ccdda72aea92c7befd499bbf93789d8",
+    "availability/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "availability/plan.json": "1ad218cb6fd2ff5d337a957175336354d2a0ac70fecf0e8024d9e4896f3ea467",
+    "configuration/catalogue.json": "83d6f9210c9d1800da250126628b285bd76eb34ad211bd730a5f31879fa9a472",
+    "configuration/node/bindings.json": "9c27cc1199af7b47130855db25295584283c2eb0c110e39325c44560162fee78",
+    "configuration/node/cases.test.mjs": "d873f2ee875d97cee10628eee19ed90a32687e9edc26cbb606dba880cb818154",
+    "configuration/node/consumer.mjs": "7a21e1364d4808aa427c4269538d2f3e01b7464aa63f5b4d430eeaade32174fd",
+    "configuration/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "configuration/plan.json": "6797e0a23afdb2b013be34c7de40ee5a455c4fbb9a52b4f32564ca1661f35b59",
+    "coordination/Tests/OperationTests/Bindings.swift": "68c8db7c6f2af1ee5a607b10ac48a19556da5b6cfb190e0ba1fbc33eae6b1b28",
+    "coordination/Tests/OperationTests/Observation.swift": "3583b1f9db8c9ddb7673eeceba4370bb01976f2a84375ac408fff5c258e60424",
+    "coordination/Tests/OperationTests/batchReview_0000.swift": "0c171e501697e5f32776c2ff4554ab540a7638d90592f8f7da559b4f9cb90707",
+    "coordination/Tests/OperationTests/checkout_0000.swift": "b4431b9f0fde19b3fc917b64ca87c073399c8115e7be78baa83c0180180597b9",
+    "coordination/Tests/OperationTests/delivery_0000.swift": "5015b65523dcdcf5c981c066337b0b7396c586cdd33ea59fabbb736ff839844f",
+    "coordination/Tests/OperationTests/rowDecision_0000.swift": "03a2329a34bdad812cf20c1f7e7734a67b6968d35b59d2132dce66aa01b9576d",
+    "coordination/Tests/OperationTests/uploads_0000.swift": "78b3a5a3286ca3ff7e4b515bfa1a3979c615e9dc1aa11f4182909887c8b54bd1",
+    "coordination/catalogue.json": "9ecb63503d7396de33e4b17c32faffd8741067f6061cceb7a5459ac37e9750f2",
+    "coordination/ios-testing-tca/Package.swift.in": "5a7e6903f70c0baf978a0149d910bcb24937d516c1f66bcdb13387f1e8269df4",
+    "coordination/ios-testing-tca/bindings.json": "a738093e700c5f033abb77d67dc0de24711917f2c118d9033369cec0f6d4df98",
+    "coordination/plan.json": "2c61e3e13a17ca29c6079946c49341e73eaf01fbba5b1888cb522edc114f3e22",
+    "delivery/catalogue.json": "497d121d2c016ed3d757294bb1228d428fca4a76658c01052dd96cf94b3e12e2",
+    "delivery/node/bindings.json": "ba2fc2d552bbee665a36164f04dbac93adb78d8054bc15a7fa9b45e58cb0384d",
+    "delivery/node/cases.test.mjs": "9410ba09a138cca9125d1a4c29b55bb080f06ba1085a0488f6568e2d26ae9102",
+    "delivery/node/consumer.mjs": "6935f1c0b519810a524d19b121ecadb68114716d5f03202e0bc5f0dc9b072dd1",
+    "delivery/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "delivery/plan.json": "cc4ae93c66cf777f9171e33861a78c807959065ce03bb453e0986fade5ed3e40",
+    "distance/apple/Package.swift": "aa3252327ca6e8ce439ca64d67233e81e3d1ea3975d31569d5850c9bfc6b4868",
+    "distance/apple/Sources/Observer/main.swift": "33ece4623649b86f430da4c6b5d3d4f0d4807c12ad9220b68c671d568561a201",
+    "distance/apple/Tests/OperationTests/Cases.swift": "d41ee065d9a484d605af8510b102e00ff2ad636fd5a0760a5d167adbf99505d4",
+    "distance/apple/Tests/OperationTests/Observation.swift": "3583b1f9db8c9ddb7673eeceba4370bb01976f2a84375ac408fff5c258e60424",
+    "distance/apple/bindings.json": "849f8c414798c0a4ffc448169c58f591f1b489f8df3e04ca8fe901db90ee4894",
+    "distance/bundle/bindings.json": "60da3037ea2664597e42a74693fd5f9e0ec552c57e3023cb8723ad07a94e26b8",
+    "distance/bundle/cases.test.mjs": "55a6edf0ed2749594b48bf65abceac97326ec95b5dc2042b78c0052a63c87496",
+    "distance/bundle/consumer.mjs": "68f989122b867296a7107b388464c73b22d3882a18437e6a6299812d9e8dfe37",
+    "distance/bundle/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "distance/catalogue.json": "f92d6a7a24efb776556360026aee5307e37a36a5f1103d0b930729c8505dbd8c",
+    "distance/dynamic/bindings.json": "fd1835b82268a82f6b01c293d35e56241b876ace25b58cd4ec972bf1de960dbb",
+    "distance/dynamic/cases.test.mjs": "55a6edf0ed2749594b48bf65abceac97326ec95b5dc2042b78c0052a63c87496",
+    "distance/dynamic/consumer.mjs": "68f989122b867296a7107b388464c73b22d3882a18437e6a6299812d9e8dfe37",
+    "distance/dynamic/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "distance/node/bindings.json": "ab262fadfa18b47bf831924d7a48bfd466a18c9e7a512a5696a47c41ed3dad94",
+    "distance/node/cases.test.mjs": "55a6edf0ed2749594b48bf65abceac97326ec95b5dc2042b78c0052a63c87496",
+    "distance/node/consumer.mjs": "68f989122b867296a7107b388464c73b22d3882a18437e6a6299812d9e8dfe37",
+    "distance/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "distance/plan.json": "4e3cbe6e87b29cc1cf8fe936b97aecf674f953868dc1dd65e2d7edc81d74a551",
+    "distance/python/bindings.json": "f663d24057fac5a92607d206b0ef1b8d0034e6a849a7db08de0d6b7254b35c60",
+    "editor/catalogue.json": "0e36714bea5896ef5afab11b6b8da0046b63e38df6a2e3b05eb910d599f59cdf",
+    "editor/node/bindings.json": "4c9ca617abd70bc8e9cab6de3dccba606ab7c88f5290a334d3de9873d1eea00e",
+    "editor/node/cases.test.mjs": "a4ce67222270e6a3974aafd443602bfa7a7c591fae783cb6d58d2e6d9ba02c22",
+    "editor/node/consumer.mjs": "824f2bc6d6655f43a7ffd680bd390a9f59071a631fb3a9dbc2e2a92dbc54f677",
+    "editor/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "editor/plan.json": "880abafd2d5b93b78e5620d0fa7e92558cc8cce7a0c399373cf1017024893e7d",
+    "export/catalogue.json": "21bb6d4c3318a0f8cb24afcbf04640759dd274551a092ab9dad60d08d585b6d8",
+    "export/node/bindings.json": "5a6f109e837d128d6879b4ad1e9eae9ad5aafbb2827b8bebe39f1c8756feb8ae",
+    "export/node/cases.test.mjs": "9a5b433078ad8d49b17d3f081114168098d3cea6d5d0166ffc07e5652f730084",
+    "export/node/consumer.mjs": "4e77929c5b862a8fb4aec9306c2a8037129eec16faa8a94b3684ef22d1ff923f",
+    "export/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "export/plan.json": "cb86a54d1fcbb9e8d3dff001f537b9bfcda4a9daaaf926566c8c9e50730c187c",
+    "feedback-client/Tests/OperationTests/Bindings.swift": "6bc822a6bd5eeab6e48e8d6dc01d49e7c3e5b10a0a133e69778b13d2e8d9bade",
+    "feedback-client/Tests/OperationTests/Observation.swift": "3583b1f9db8c9ddb7673eeceba4370bb01976f2a84375ac408fff5c258e60424",
+    "feedback-client/Tests/OperationTests/feedbackCapacity_0000.swift": "20e6f22059935091c574bb70ebeaf5968bd31f35fb5b6956480a3d253dcc2db2",
+    "feedback-client/Tests/OperationTests/feedbackForm_0000.swift": "8589db0703d0fea5706b9376413c914de2255ab771b02b08c3846a06b493d368",
+    "feedback-client/Tests/OperationTests/feedbackLength_0000.swift": "ba57f2db65c73e9a0057241b37e827372a52f06d4b7413e1413a41c6bd8e7ceb",
+    "feedback-client/Tests/OperationTests/feedbackPicker_0000.swift": "99d506b7db69790dd49154f9dfa9f00ef0ae69fef2093f91fb474aaccdc50c24",
+    "feedback-client/Tests/OperationTests/feedbackPolicy_0000.swift": "093bb02c550ea34ab073085984654239e6fe9d6750053ef63999b85e4cacc85c",
+    "feedback-client/Tests/OperationTests/feedbackReady_0000.swift": "40ce20517aae707f605f274f550460508f62a581ccb4d5a3026736025f56bb7c",
+    "feedback-client/Tests/OperationTests/feedbackReply_0000.swift": "60572288a495d454fc37085bead24b0382a348bef95b8c07e194022ee392122a",
+    "feedback-client/Tests/OperationTests/feedbackRequests_0000.swift": "01584ab3ea10b491ecdf9c1b5c3196add5cb007c0ec430c4f36894849a9e27d7",
+    "feedback-client/Tests/OperationTests/feedbackSuspension_0000.swift": "96d26779e1f48b33de037188ec265d91126b2776d4dea8159f22daea6062bf7b",
+    "feedback-client/catalogue.json": "5455c8e3a902ddabf3dfe8c6f7c8d8b4f14c1d8b6cbbf7569a95499992965ba8",
+    "feedback-client/ios-testing-tca/Package.swift.in": "5a7e6903f70c0baf978a0149d910bcb24937d516c1f66bcdb13387f1e8269df4",
+    "feedback-client/ios-testing-tca/bindings.json": "596949de56c3ed80a9a4fbd507a8c9b33513693537b9818c543118b0b022cc51",
+    "feedback-client/plan.json": "1646d384d7e56e4c82c82a992f6a6dff2dc5fa4e1cb56673b614e6f1d072d9a7",
+    "feedback/catalogue.json": "91dd8b067241b6bcb64b06b923950f118295e34c938d34be544ea335b8ed8ead",
+    "feedback/node/bindings.json": "9e4a11d95c26be951139bad7ae00ec40bd0d210169557afab534a01b98b61961",
+    "feedback/node/cases.test.mjs": "2025c8397b9610446c509c27edf8467172093171f7e7a1a84f449434fdb0ae70",
+    "feedback/node/consumer.mjs": "57b87b6f5d3e494486e316c82a4ad3fab6580fdd92c0efc14c03b7581742ee5a",
+    "feedback/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "feedback/plan.json": "e91ba3156541e3d5998eae48683e19877f4c485361dc2c4299f0df0fbb2db015",
+    "handover/catalogue.json": "286df35715e8e6e4fa0d341724ac4c3b48c1900f0ac72a7e8d9ea2da988dbdbc",
+    "handover/node/bindings.json": "7b87f95897347ac89e233b1274e56c9de846feb6faec463c1376db137b495d7b",
+    "handover/node/cases.test.mjs": "3ef394f719fb8ee62d3514880422b42727b0bb143fafdc80da7ee175afde32ec",
+    "handover/node/consumer.mjs": "245c1f863bb3211475d92870a46f485bcb0882f7cc7d5579a86ac71b709d7955",
+    "handover/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "handover/plan.json": "5135d7686c92d8da06192207040469ca2a79d8ffee3b30ee01378502113e7f69",
+    "history/catalogue.json": "382446da5370852fb4c24502166ec4b609e408c5fd82d3211b3bacd8e0da576f",
+    "history/node/bindings.json": "638f7e56354e82f815fbd56bd623927126ed7ea7fa2c7c2fbe50436d6a203a8f",
+    "history/node/cases.test.mjs": "15500911585837576149cb56eca69528801e09a4fcab85082d8ac861466e5d1c",
+    "history/node/consumer.mjs": "546e2a57b89836d6df85f850ae86987b95e646fb319f88dd080c0c8dec736551",
+    "history/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "history/plan.json": "228bb096de95ebff24962074c60a34d5150ade804b745e55bed66f66e44cf38f",
+    "identity/Tests/OperationTests/Bindings.swift": "a383126e8d85206d2768b4da021a1cce23a3c2ba8a51b582aa4f9cdeee2f35ec",
+    "identity/Tests/OperationTests/Observation.swift": "3583b1f9db8c9ddb7673eeceba4370bb01976f2a84375ac408fff5c258e60424",
+    "identity/Tests/OperationTests/access_0000.swift": "c65341a00ca55ed3dceb751a5923910a425ff67b0e35af7d439973256f6b725d",
+    "identity/Tests/OperationTests/accountActivation_0000.swift": "d34ee60cfe6709115d278627fac77b15f31054714a248b6168b4dd12c9d775f1",
+    "identity/Tests/OperationTests/authorize_0000.swift": "abfca70cc3a2b4274d675c6afc04493a1ab64a8cfea779cb863db658ce1967f6",
+    "identity/Tests/OperationTests/login_0000.swift": "f778ded8dc8beebc89399fe74510942a8afb78879a5682686e2a75169ae4fddd",
+    "identity/Tests/OperationTests/membership_0000.swift": "ff9f585f3e504c83b58bd16105eecc00b2c1d8261f3a2a3c8c57c08f67cba8ca",
+    "identity/Tests/OperationTests/provider_0000.swift": "7d54f138f2ef812a7632129b0644f9d6ad3c912c4e943f603ba5d9ae9040190b",
+    "identity/catalogue.json": "6f4809e57b9a9262da882a9e649c11c7c46424504f4649cc7bcc3e6087d5ef27",
+    "identity/ios-testing-tca/Package.swift.in": "5a7e6903f70c0baf978a0149d910bcb24937d516c1f66bcdb13387f1e8269df4",
+    "identity/ios-testing-tca/bindings.json": "2ae1902c2219c42b4b58f07b43c798ba8a408110f8c624bfd083d440c23d835e",
+    "identity/plan.json": "ec369f29914fe833119de8f462adbc3631ab135905064dcbf0688891a5ee445e",
+    "interaction/Tests/OperationTests/Bindings.swift": "359ffaa8a4be61e5a0035275345c9bea8bc97b35ec5f2f0db965f5ac87c89cb4",
+    "interaction/Tests/OperationTests/Observation.swift": "3583b1f9db8c9ddb7673eeceba4370bb01976f2a84375ac408fff5c258e60424",
+    "interaction/Tests/OperationTests/clearRow_0000.swift": "1d689488925e3c0a85b75541b276dc4af5accd019676b7fd79fb77856fee1e11",
+    "interaction/Tests/OperationTests/editBreakdown_0000.swift": "46073a6c09240d32b0e34bd1ca3712c29e5798710d27c6060e0d2eca9a318df1",
+    "interaction/Tests/OperationTests/editorFields_0000.swift": "6cc7aacc434e296a3bddf29c68a1023dcd20ebf74e07f03348615750b74740da",
+    "interaction/Tests/OperationTests/handoff_0000.swift": "3e6ccfd6a8a43200b522f8b7e2d0dc000b34167cb403803acfe9c4eadf265586",
+    "interaction/Tests/OperationTests/refresh_0000.swift": "e22e23db12ff3607c78ce8b9fcfd286e7b7e2d9b14fe12a4103d3661e19bdc17",
+    "interaction/Tests/OperationTests/rowAction_0000.swift": "325bc7550baff21142c15df89923d3410029e72a53bdb40a6227c224da776083",
+    "interaction/Tests/OperationTests/scope_0000.swift": "2f6545771bbd4a0edd1d6d7742c32c10ffa69ccc7e4626b940fe20efbb4dcb4c",
+    "interaction/Tests/OperationTests/vehicleSelection_0000.swift": "d4c6f17b3711c8ed9b4d5322d5d937e93e2dc857d0bbc499ec4db6ea7037ee70",
+    "interaction/catalogue.json": "16cc05fe44f77e31d9684d048bca4bc84d74cf59cc8ac3a0d703cfe65ec86389",
+    "interaction/ios-testing-tca/Package.swift.in": "5a7e6903f70c0baf978a0149d910bcb24937d516c1f66bcdb13387f1e8269df4",
+    "interaction/ios-testing-tca/bindings.json": "cf43d82c652274cef3d35c1030d5f3344e089dd4872de77c6926e53f5a81e060",
+    "interaction/plan.json": "f2ed405d317fc07822faa4f8e45ed892f30dcbc08177be3818dfd7d87739112c",
+    "navigation/Tests/OperationTests/Bindings.swift": "540aedf550b46226160c1a54eb93514ecd543980f0d478c142e0c5f313cde0ce",
+    "navigation/Tests/OperationTests/Observation.swift": "3583b1f9db8c9ddb7673eeceba4370bb01976f2a84375ac408fff5c258e60424",
+    "navigation/Tests/OperationTests/historyFilters_0000.swift": "cc011fb5763e72226242284fa4ea8a10cfe04f5dfcd78c3da221d4ae65ac56c7",
+    "navigation/Tests/OperationTests/historyNavigation_0000.swift": "a62294e28c4d589a31199f00f03f075d5b34b17b526ed67cef02c2c8bfcd236d",
+    "navigation/Tests/OperationTests/historyRemoval_0000.swift": "2fde48e10d57e3c1613c1c3407b77058a83b9e15a359c46fb09bb4aaf6225a9f",
+    "navigation/Tests/OperationTests/initialCheckout_0000.swift": "64b627846c27cb09e6bfcce508d6a7b323620effd60e3512d806d60110469038",
+    "navigation/Tests/OperationTests/spreadsheetSharing_0000.swift": "9bf977ebf7705a27fbf2853645383b26cb4d475f1e17e0a6b94d33d616f54f1e",
+    "navigation/Tests/OperationTests/wizardSearch_0000.swift": "f15776dbbd82044b8b0f0b6337459f41d8e13d49c4ac07e9a880d245fa868ddf",
+    "navigation/catalogue.json": "44d226b7680192a69ea48bd4a3f10ec16992270294d714be16a7ea1d5e7cb61b",
+    "navigation/ios-testing-tca/Package.swift.in": "5a7e6903f70c0baf978a0149d910bcb24937d516c1f66bcdb13387f1e8269df4",
+    "navigation/ios-testing-tca/bindings.json": "2acea2147cb77f015977ecab276a078b66046c0b8c9706a4699c56a6a79d54c8",
+    "navigation/plan.json": "4535df9e73879965bf321fca4b99e97815c1fd979d88c0ffb9919a59602ac785",
+    "network/catalogue.json": "738588585628c4bca03bb74546a6303f6465ca120afcc6e6332b260c5daee2a8",
+    "network/node/bindings.json": "49bcf82eae2fd1ab47bb698568db330bb80e85d718eafd689f3964748330c813",
+    "network/node/cases.test.mjs": "ac5df5fde37debb44c50f0137fd63c52b89707ac80b506d7c6123836cc2dc9f4",
+    "network/node/consumer.mjs": "eeac4e21954b8ae75cfeb1d9afcc9df2d48a90429d41503d4e3e400512f80968",
+    "network/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "network/plan.json": "801c79ff1a368812d57808fde9856d72d81226ea3f42c733f51f53becc6cd3b2",
+    "phase/catalogue.json": "a6e849d821b3c69927e6dddccd91dfa182e407e2ffe5546925c84aa4b1fc50cb",
+    "phase/jsc/bindings.json": "0bb8810029a4b5e25740bada5f1d6b91415e44f79a328739d4c275c9a0bfe6f0",
+    "phase/jsc/cases.test.mjs": "d47609b95d572857592287975df02ab946e7f113a9a3cb14f602577c388a353e",
+    "phase/jsc/consumer.mjs": "319a21cac1c8bd98c33acd2fe204da4dc106743341a0dca7138d06091b8907b6",
+    "phase/jsc/runner.mjs": "c390cf4c7300a77ad9b4ab02c0d862bd92a08c172c967c8722d7bd9f42a97b7f",
+    "phase/node/bindings.json": "0bb8810029a4b5e25740bada5f1d6b91415e44f79a328739d4c275c9a0bfe6f0",
+    "phase/node/cases.test.mjs": "e5e91fba1567291ee9fef882d449d1e3c1cf31757587d8beda91684fbd1ca114",
+    "phase/node/consumer.mjs": "166167250fc81d63f525c77be4e282e5e0cf07a12e807e164d09526e65ea9367",
+    "phase/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "phase/plan.json": "26f95deb708e5265ca3a363f44acb22c4d3e4d36ebbfd14ba85e2e95a5c3e724",
+    "phase/quickjs/bindings.json": "0bb8810029a4b5e25740bada5f1d6b91415e44f79a328739d4c275c9a0bfe6f0",
+    "phase/quickjs/cases.test.mjs": "f154641884f9a19d697e4396b382b008274403aa4160bf1334b5ab644b02b259",
+    "phase/quickjs/consumer.mjs": "319a21cac1c8bd98c33acd2fe204da4dc106743341a0dca7138d06091b8907b6",
+    "phase/quickjs/runner.mjs": "c390cf4c7300a77ad9b4ab02c0d862bd92a08c172c967c8722d7bd9f42a97b7f",
+    "platform/Tests/OperationTests/Bindings.swift": "7791d0089604c8f59b1396cc3820aa412d17d40172eb6263f684deaf8c046373",
+    "platform/Tests/OperationTests/Observation.swift": "3583b1f9db8c9ddb7673eeceba4370bb01976f2a84375ac408fff5c258e60424",
+    "platform/Tests/OperationTests/defaults_0000.swift": "9a146a71da8d37e0548d893864d93f35c816a4fffa7444d56577952ad6c0cccd",
+    "platform/Tests/OperationTests/notification_0000.swift": "4b4486ec9df5a234c7cd458848e1ec42eb86bd4e418f232f2b81273ba13db2bc",
+    "platform/Tests/OperationTests/registration_0000.swift": "7f147495e03e5487f496911ea8b7489b5f1441322fba6951651d3e9819abeadc",
+    "platform/catalogue.json": "2abc15401bb56b118c282355a89cb0eb0554c3981c4847ecef4d278c3625f228",
+    "platform/ios-testing-tca/Package.swift.in": "5a7e6903f70c0baf978a0149d910bcb24937d516c1f66bcdb13387f1e8269df4",
+    "platform/ios-testing-tca/bindings.json": "1230d00daafe9581f20136f34eb4608d89e309e5b8f6db8c25a8c4cbe8f62e44",
+    "platform/plan.json": "ce40e9a7a59d31b21797b544801cfdcdef4e8b1e1008ff2320828e85dd0a1baa",
+    "policy/catalogue.json": "5c31bf258c441eb2710437eb091b1d9f1410701f3ce677e187a63c5245ca53fc",
+    "policy/node/bindings.json": "e5daaaec958a60cc6a153988b62a019158d71b63181f1bbc0b8afed98d3b444b",
+    "policy/node/cases.test.mjs": "be1f86225eab00cf8b7a1ee36ae455d2d1d15ee7ca3a331dacfc42c2bd7bfbca",
+    "policy/node/consumer.mjs": "1e75ff923a915ac9ca1b2f43f888314aa19e50ae24a8a6bff71ac56df6e8359a",
+    "policy/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "policy/plan.json": "4722a3d3692d198f856282de8e66e9d525bddbfa95a7ed90db4dce959cc5f530",
+    "presence/catalogue.json": "b1d416b8ca2acf5bd5e645887bcc99f8e1e59cd52461ae625a5ab8e5e821e1d5",
+    "presence/node/bindings.json": "720c6ed3fd6f2516ace76de55bd2ff250355b14c2b141541588dab5fb06d9ecf",
+    "presence/node/cases.test.mjs": "8aec225b1cab011d7002cd4eb25847484f2427550168110318cd5a444647ab1e",
+    "presence/node/consumer.mjs": "850b9cb57f194f32dec9985a810dc3d01a0b0a255454f483c4be6b30fe9f0b07",
+    "presence/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "presence/plan.json": "47f3e3292f586f2fc284f86efa569c0e50e7bd88d755d758b01c21f03d8046b2",
+    "readiness/catalogue.json": "7d6cf1bb26cef53c3aa624b0aa7066049ba59aea0bfae35c2c18de6c85cf6d2c",
+    "readiness/node/bindings.json": "7ddfd51c1c67e27dd4ebcadab83b0c243d9c50224a6053e4ef31d7f5204d4b33",
+    "readiness/node/cases.test.mjs": "cb73c45d95f78abfe5f4251e730205c287b1565a9d80b23c502cce6af914104b",
+    "readiness/node/consumer.mjs": "3b5ff854f87e7f71176ef131bc1d973180072a0be0516d357637e91d5d2deee2",
+    "readiness/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "readiness/plan.json": "61c86cd20311bf13a6e22cc1fb207666e9d2a497cce8f84a5d92ec7b5cc7f2b2",
+    "reconnect/Tests/OperationTests/Bindings.swift": "9f33ced4e76978193192ec1579c5c1559d6e414375bef45892604ba4f296bf9d",
+    "reconnect/Tests/OperationTests/Observation.swift": "3583b1f9db8c9ddb7673eeceba4370bb01976f2a84375ac408fff5c258e60424",
+    "reconnect/Tests/OperationTests/lines_0000.swift": "cf083fb3d0a13304dad8c4dfe19fc1c6c32ed3ae8f2413c400c9a28a8a8b3891",
+    "reconnect/Tests/OperationTests/retry_0000.swift": "85edd6a11aeedf392759a9bc7126ae4440e37f934ea0a6471a2bfb9e5de7ef35",
+    "reconnect/catalogue.json": "b4f63655678d06f360c9324a689bd9001efc5c584825aa2068c7d83c21ec11fb",
+    "reconnect/ios-testing-tca/Package.swift.in": "5a7e6903f70c0baf978a0149d910bcb24937d516c1f66bcdb13387f1e8269df4",
+    "reconnect/ios-testing-tca/bindings.json": "b033cb3213995f1c29cd1f4be7df46359c19d2c68f711b9a640402bd2f424d7e",
+    "reconnect/plan.json": "1b22530ee562927b91a8d3da8d15240470db8c855fd7b7ce9df9f11e970feb6b",
+    "retention/catalogue.json": "cbd5a2a1e56951aedf5482aeda9234a281e6c9e029c4ba6c953f3c3d0c1e1455",
+    "retention/node/bindings.json": "b00892590ea1c0d6733c8d430b8da1548f25f39fcd6242fa118536467765eaa4",
+    "retention/node/cases.test.mjs": "b0784dae0ef25adb3c010b506092b643b372d98a7587cd8bdc55141a77760cbd",
+    "retention/node/consumer.mjs": "896754188f099f0aba8ab089a7d4519ccddbe25877cb930a7cb95758bfc69094",
+    "retention/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "retention/plan.json": "294697de106778cd9f6d473b23a84faf00ad08cb26aeeaadab22855cda5f8491",
+    "surface/catalogue.json": "f9a7a472e312dee9dedc11813439a234b956c521454b13b7407d3a86933df32c",
+    "surface/node/bindings.json": "2e0490c57dd217a966f9fbae05b908c740170abe741abc6f418c23d65bbf9217",
+    "surface/node/cases.test.mjs": "70650689637364c3f2bd106a64ab822ecfcb300bcfcb92716739b14a22d86d8f",
+    "surface/node/consumer.mjs": "77876b07e65bfa14935138ca2a2fb06a2377eab7f78c904940e5f0ab062e769d",
+    "surface/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "surface/plan.json": "0821bdc700615828bb8f41c53bb11bb0fabc9e39b2e13cd77fa8c832e5131bf5",
+    "wizard/catalogue.json": "0064e2dd5c85b62bf8f1a2618347cad6e34927d8538e67a4453498e449f9dba3",
+    "wizard/node/bindings.json": "587271d48277f2ef9d009a678ad8793dbf5d464447c9ab01285336e3dd1bebf2",
+    "wizard/node/cases.test.mjs": "8e554e4d0615dc0f5bf7ce474af15a82c346744303ef2ffeaea3b3bf6f8295c7",
+    "wizard/node/consumer.mjs": "18a68a6e488f83bdd0f92ff2d0469aeed68728d2e7e196cc04b830a71f86061d",
+    "wizard/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "wizard/plan.json": "8301a563cc9621894a4031bc828b4e3380b9b80b651975cfe572e0971704d23b",
+    "worker/Tests/OperationTests/Bindings.swift": "df356977dae52541279bf0803401c371d31887ad77bcbda6d2e30732b80296ee",
+    "worker/Tests/OperationTests/Observation.swift": "3583b1f9db8c9ddb7673eeceba4370bb01976f2a84375ac408fff5c258e60424",
+    "worker/Tests/OperationTests/configuration_0000.swift": "1645f486ad05acd8e5bc7a94113284801e19cdd1540ed1afba3a0db10e1b8bc0",
+    "worker/Tests/OperationTests/session_0000.swift": "235c46d4df91d74b16f724502d641b4efdba10228843f07a50e9330dbde42679",
+    "worker/Tests/OperationTests/settings_0000.swift": "cc6f5b961b418d82cfda5ebfefd577af4d2b7fdd90082fba0f483cd9af5d4e33",
+    "worker/Tests/OperationTests/settings_0064.swift": "42c17b8c4bdccf4c655f16fdbd62a1dd1e9d272b6ef36f5e0cc7248b621e887a",
+    "worker/Tests/OperationTests/settings_0128.swift": "c8258d1943907662515bcefd0cfc3fdd5e867ea39af112505508e67e6b715be8",
+    "worker/Tests/OperationTests/settings_0192.swift": "8b8f0ef17e373c33384ff700d05d10093af65592438271246161925b912e4d31",
+    "worker/catalogue.json": "65bb9dc94990b49f8277e3a70cc09664dd3953777934eea03c93343e2af23a6a",
+    "worker/ios-testing-tca/Package.swift.in": "5a7e6903f70c0baf978a0149d910bcb24937d516c1f66bcdb13387f1e8269df4",
+    "worker/ios-testing-tca/bindings.json": "82e88d8549a8f613fdbc555e9daa85c79cfc0eed7a4f02969359b4419be89786",
+    "worker/plan.json": "464bb087d30588100318519ab9250371af70366e3d7315570992ec8767eb1e00",
+    "worker/portable-swift-core/Package.swift.in": "04254d1418a5f4dd8ddb35fb74c6dd53094ed4c42e16df1c03201f0db018b21f",
+    "worker/portable-swift-core/bindings.json": "82e88d8549a8f613fdbc555e9daa85c79cfc0eed7a4f02969359b4419be89786",
+    "workflow/catalogue.json": "74b666a7a659e271589e9956cd4a91e4e83ec1b8bc6792cb5ef1e7801229a85d",
+    "workflow/node/bindings.json": "5432e0a3181087d5d520b7c848cbc0d72a2ecb8e9423bca662079d767c485670",
+    "workflow/node/cases.test.mjs": "6cb7ef4a3adebaff70bc15afa98913aec52170cd29bee91e20dae57c587e87f6",
+    "workflow/node/consumer.mjs": "9c4822a0a2ab2b96176efe947d01b4f01511a9533a44f6dd882fd43f42721643",
+    "workflow/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "workflow/plan.json": "36ec744273d53b35f7e18b1eba4e730bb8e5c4e3b9daccb0e9c61b7732729d56",
+    "writes/catalogue.json": "7ac3e50f7f58ef3376e8185a0ab9a6f69881101939e8db8194cf82ac3fe686aa",
+    "writes/node/bindings.json": "2b5e4f5b4046072236b624aebc66cf84d9362e874ce657f0fae235feaa18a566",
+    "writes/node/cases.test.mjs": "b01558ea96bfffaff9dfa532d67302e91479d5154ce7092f72bfbae9bfc7806a",
+    "writes/node/consumer.mjs": "d3d1bd8f8c2e3eeb9e6407680432a28ec5201300e08db7dcd095236aa222b747",
+    "writes/node/runner.mjs": "d4d4d03a6abfe837652ab9774ccf0bf4e052372747ad98878564eee7b73e6a38",
+    "writes/plan.json": "1011d0872b18415194d396a24b467b4ccc2d0b91e16bf93590fa48a0996b8253"
+  },
+  "inputs": {
+    "generator": "5c6c30a4eb2c58ea8322760a4a7846a8fb6d49a40b90364eddcbfc1a45af3e1a",
+    "suites": {
+      "access": {
+        "specification": "0f6b3219df52ad878c6cd09ead6eee883a828fcf8debfa2f955465d2c8032869",
+        "targets": {
+          "node": "31ad724bf00a18aae50d20caefa126c023446b0c07f47de594753a37b8a6fc90"
+        }
+      },
+      "availability": {
+        "specification": "d92e6c67e559e9050ee45c1580f7fe0cb00afe465e813b698dce1df523273e66",
+        "targets": {
+          "node": "f44baa51bae97707f4bbe09b0d28885f6928570b1fe6ee614136db1e6762b97a"
+        }
+      },
+      "configuration": {
+        "specification": "60933a84e875dcd0113bc19f3224312fad977d76a1536735b97234d38214d403",
+        "targets": {
+          "node": "e5eceecf28511cd94233c7a2befe21327d9c4974c8372987fa14a1717c824448"
+        }
+      },
+      "coordination": {
+        "specification": "2cbbe21d6226b80fefba6efae81986d1ea23fe42877a3c146e3d859427531a08",
+        "targets": {
+          "ios-testing-tca": "bb6902e41f9cb09d3e1368bf150227d7ba2cbadf55f98e29baef4dc50671493a"
+        }
+      },
+      "delivery": {
+        "specification": "4a31c2cf6c19b21b9d64f9bb60f0687796765b3d994e2bd7cbd6b0f55af8fbbd",
+        "targets": {
+          "node": "cc299d9c99013f0b5459f9bd0e7bf915c44d46fc766d7d0fb26fce2783a01ac0"
+        }
+      },
+      "distance": {
+        "specification": "29a577b1f7b5e7450cf311b49cc4887c2781f142c083c7aa8c83800be439f4a4",
+        "targets": {
+          "apple": "553fa5d0abbec6af2c4b5c5e3cb4c9dafdb2b43ef2d2222fe781df7593aece11",
+          "bundle": "cac1a860e010c7d95e1c8ecd8201b753ff7ad0f276d57dca161abb453ea17143",
+          "dynamic": "b6788ef7ae3479aba6a28625b84f149478b1a6379095a2f10194e1620810792e",
+          "node": "f58c2eb097e9a5dfd92d1aeb28f45e444957229b26b8c61a782725298bcba623",
+          "python": "143b4a70c30d5c9f9da9b21ff7b3a4814a6660c209195b3343893d262e08e49f"
+        }
+      },
+      "editor": {
+        "specification": "f4e220854638ce33604997933a4aeb1c5a6fff2c0debfa16a6e5a25a0afe8a99",
+        "targets": {
+          "node": "1f32f7083f5e4262b6e03ddb4c23563f2f09bd8ac444e419f8f8f7c35b6dc6d9"
+        }
+      },
+      "export": {
+        "specification": "1102eaf40db8d97ba24fcd1dbb52583da264c14bd3617e9de152c4c1c110e198",
+        "targets": {
+          "node": "fa8c51ec26f07366d4bf474d1785fd2d3580944d56126c18b5c5ea1c0aca303e"
+        }
+      },
+      "feedback": {
+        "specification": "a0ebcac27fcaa692a1c4072ef8da2d74644e879e9d73d42a3c2a6cb8e81fd00a",
+        "targets": {
+          "node": "ec28922ff4fc60c26fbb841acb26ac8fa4d8137b21cef08df35d030ebdce06b5"
+        }
+      },
+      "feedback-client": {
+        "specification": "f04a40098a138dfe85387cb0e559423094082790fb567983a6612ec70c5fabed",
+        "targets": {
+          "ios-testing-tca": "637379b5e890a703fe2e067f96309f4c04b9df25dfeaf270f4b66c4a171885bb"
+        }
+      },
+      "handover": {
+        "specification": "8625d9e91cdd7d8dc36109d2a278e0f20ac80b76673fb381cff47565390111b9",
+        "targets": {
+          "node": "91c1744d2b62eb5af8736343ad23059a76afdcc9035a27753af53224c988aba7"
+        }
+      },
+      "history": {
+        "specification": "6ca597b630338c3f70f5a14259a782799b9d326b98e36fe198e03af5053a2238",
+        "targets": {
+          "node": "dd76259a31cc90672bfc1f27af7c728a59129640dde043ae733f3379c1223359"
+        }
+      },
+      "identity": {
+        "specification": "7b1480c90d0435b784f21174e8b1719c3aa2c9c379e488edca1b65ee4c14a48c",
+        "targets": {
+          "ios-testing-tca": "1a0b686b4f042f7f66698d893efad1abe86622486641744bb5a6aa8230187812"
+        }
+      },
+      "interaction": {
+        "specification": "811d862fdc8fb226c54972381dbde53c6929a7643642dec1bb016e1cfca65e0d",
+        "targets": {
+          "ios-testing-tca": "f408d8a941379f3f60a0fe70128504a8a5b9a6e753cd0e7aa0cd6c3527f92104"
+        }
+      },
+      "navigation": {
+        "specification": "a7316aa8cda240bbfb824f3b73375bdc49bbdedb3afb6abb353bc742bf3a0d91",
+        "targets": {
+          "ios-testing-tca": "65760f7b512af30d98a2336215023a9fa78d08a84ae80773c3e396a213917fef"
+        }
+      },
+      "network": {
+        "specification": "77e410a2c9225a4daed073404f805e23dbca800fcaec3ac0d2bbe79a7c14109b",
+        "targets": {
+          "node": "9e3230b0781327e0bb86ca4e77f50849a3ee67fb8e7c850e317cd50b7cb54512"
+        }
+      },
+      "phase": {
+        "specification": "0fab9194b133682d97b2aa77f033e41628e863c2977a24745e393dafc4555012",
+        "targets": {
+          "jsc": "70bf0afa845e533051e2110313706824d8a6c0ace92779ad5190d07101351b17",
+          "node": "87acc0f0dcc748ae8333544bb29b8851c8a9c305b5a7c52b9927d7088085158f",
+          "quickjs": "3aad45acfec02b1442db27857d7cd6595d1bffc185c900f0d04f5d8a0972e131"
+        }
+      },
+      "platform": {
+        "specification": "a2a82122f46ffcdfc14747c8a8d3e40a68f19ee77d20b8021119c4c4bca64df1",
+        "targets": {
+          "ios-testing-tca": "ebd12efd28601457eb6ea1ad6b2aeb6bfea0b8fa4e231979f79b89ed55dc679b"
+        }
+      },
+      "policy": {
+        "specification": "26cec6d1a7143e04b00c8021fc67eec300ab3adcca8e5de48cc294c50c67f4cd",
+        "targets": {
+          "node": "778354e06800247ca8148816e650cf9436c997e835fd171be8fe1cf5de9302a9"
+        }
+      },
+      "presence": {
+        "specification": "1d13ef62c9c36cb89c0f8e2478eb30b9f9b3852473b6f035a159a6a605f38848",
+        "targets": {
+          "node": "28acff86f20e119d4462a4239e7ae4b162450d07e4ccb108980d1c5a9616e56e"
+        }
+      },
+      "readiness": {
+        "specification": "52714c82b1e3f5d79ba2a354d75041386b055ae49db7757ae7cf516001582cef",
+        "targets": {
+          "node": "9146ff4a0e8f9375c7499454896e038f5a4550bc727d7d004e130cad62d595e6"
+        }
+      },
+      "reconnect": {
+        "specification": "7f7f8d9f775b37919326039ea7d18b8db39b818790bd155af1d806f54f1727e3",
+        "targets": {
+          "ios-testing-tca": "0c39116f24b51a8593a7d749efd6f24caa5b5e8da66ec21aadee4ae6f34121e4"
+        }
+      },
+      "retention": {
+        "specification": "d3e93eb0e3e169d462a057a9a907affadb4496ddabdcbf065f1957a19838c496",
+        "targets": {
+          "node": "6c22e95564f702ac57e701f1ffb9846500f7ee0c654f81d3336f2e0e8ffc311f"
+        }
+      },
+      "surface": {
+        "specification": "139adedae4814cb96366eee6aa95a3ea34941151b514cbd70ca727a10c72c561",
+        "targets": {
+          "node": "52d53cfe639d5bb52aa089860f8a79ed748b58efcb7d1ab78cf4c76b211b7286"
+        }
+      },
+      "wizard": {
+        "specification": "9cc2690c2f6b6af429525c9df28cab65f9e673509fd150872d8854c981c4b9ac",
+        "targets": {
+          "node": "5377f4c5b6c0ee2f846a0f4497b7fd142e33d64f44e086a81716a9b7bef6100a"
+        }
+      },
+      "worker": {
+        "specification": "1ddcbca884d693353877c81d594320ecb1159f788dffe6d35b2224f7dd690ae5",
+        "targets": {
+          "ios-testing-tca": "f31ca93fd7b23b0cb7a5cb02b8004adeb980abc3787aef27009805bc82a92ec9",
+          "portable-swift-core": "e8494328b228219e56a62d27b304a277800c823b6745c0e3296d26dc32acb198"
+        }
+      },
+      "workflow": {
+        "specification": "3721128f236b3ab95338c49f2838966ccc91123cfa71547c21ada6164bd69ffe",
+        "targets": {
+          "node": "2ae9bc1435d015700f06cf691110d7e9f8d811d729ca004e866c0aec1ec9197c"
+        }
+      },
+      "writes": {
+        "specification": "eb70687968f47d84c1e32798e6df5620419ca2fcc8e0b0d546fdaf7210fa81c3",
+        "targets": {
+          "node": "25625a0815b5cd97ceb65d0175c5a65313147d46030dbd594818d53dcedff3d5"
+        }
+      }
+    },
+    "tree": "e8afd0cd0cefac1cbb3211d00f09db5818235e16ad74c6acea7bb0e8d96272ed"
+  }
+}

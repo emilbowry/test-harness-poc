@@ -1,0 +1,18 @@
+import "../../../targets/testing-javascript.pkl" as testing
+
+targets {
+  node = (testing.localData) {
+    bindings {
+      actionAffordances = (testing.binding("@visaris/local-data", "actionAffordances")) {
+        arguments = new Listing { "state"; "actor"; "node" }
+      }
+    }
+    mutations = new Listing {
+      new {
+        file = "libraries/data-model/applied/local-data/src/action.ts"
+        includeHelpers = true
+        export = "actionAffordances"
+      }
+    }
+  }
+}

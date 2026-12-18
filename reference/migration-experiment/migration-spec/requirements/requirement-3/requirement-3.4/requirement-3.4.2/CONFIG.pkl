@@ -1,0 +1,39 @@
+amends "../CONFIG.pkl"
+id = "3.4.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/templates/recovery.mts"
+        operations {
+          ["screen"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; kind = "command" }
+          ["runtime"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataRuntime.swift"; export = "LocalDataRuntime"; kind = "command" }
+          ["cache"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/InspectionReferenceCache.swift"; export = "InspectionReferenceCache"; kind = "command" }
+          ["references"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/InspectionReferenceClient.swift"; export = "InspectionReferenceClient"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/templates/recovery.mts"
+        operations {
+          ["references"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/SurfaceEvent.swift"; export = "referencesToggled"; kind = "command" }
+          ["select"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/SurfaceEvent.swift"; export = "referenceSelected"; kind = "command" }
+          ["input"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Store/AppController.swift"; export = "send"; kind = "command" }
+          ["output"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Store/AppController.swift"; export = "snapshots"; kind = "command" }
+        }
+      }
+    }
+  }
+}

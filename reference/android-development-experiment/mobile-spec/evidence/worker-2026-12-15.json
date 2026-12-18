@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-15T15:40:22.407417+00:00",
+  "spec": "0a600e964bca688cb1d1d20a8e6879cf05a72b76",
+  "modified": false,
+  "observations": 1849,
+  "sha256": "1708f848602077634e8e3fdc343058ce5959b57e4d8a9c90bcce9e022073156f",
+  "passed": {
+    "ios-testing-tca": "c96c3a1919aede3645a0877c4ada42be2d0d758e",
+    "portable-swift-core": "a40ea46372c165f28cb0a36038c819500deb54e3"
+  },
+  "mutationControls": true
+}

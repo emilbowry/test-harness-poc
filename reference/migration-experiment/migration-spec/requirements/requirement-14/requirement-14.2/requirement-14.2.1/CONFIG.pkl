@@ -1,0 +1,47 @@
+amends "../CONFIG.pkl"
+id = "14.2.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/session/foreground.mts"
+        operations {
+          ["application"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/AppFeature.swift"; export = "AppFeature"; kind = "command" }
+          ["acquire"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Session/SessionRuntimeClient.swift"; export = "acquireWorkspace"; kind = "command" }
+          ["session"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Session/SessionClient.swift"; export = "SessionClient"; kind = "command" }
+          ["workspace"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/WorkspaceFeature.swift"; export = "WorkspaceFeature"; kind = "command" }
+          ["options"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/AuthoritySelection.swift"; export = "AuthoritySelectionOption"; kind = "command" }
+          ["scope"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Runtime/WorkerLocalDataClient.swift"; export = "workerScopes"; kind = "command" }
+          ["refresh"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Session/SessionRuntimeClient.swift"; export = "refreshWorkspace"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        accountFormat = module.targets[t].accountFormat
+        adapter = "support/adapters/session/foreground.mts"
+        operations {
+          ["application"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/AppFeature.swift"; export = "AppFeature"; kind = "command" }
+          ["acquire"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Session/SessionRuntimeClient.swift"; export = "acquireWorkspace"; kind = "command" }
+          ["session"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Platform/Session/SessionClient.swift"; export = "SessionClient"; kind = "command" }
+          ["resume"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/AppScreen.swift"; export = "becameActive"; kind = "command" }
+          ["workspace"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/WorkspaceFeature.swift"; export = "WorkspaceFeature"; kind = "command" }
+          ["prepare"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/WorkspacePreparation.swift"; export = "WorkspacePreparation"; kind = "command" }
+          ["account"] { source = "libraries/contracts/Sources/VisarisContracts/ContractTypes.swift"; export = if (module.targets[t].accountFormat == "role-set") "TenantAccount" else "CurrentAccount"; kind = "command" }
+          ["editor"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+        }
+      }
+    }
+  }
+}

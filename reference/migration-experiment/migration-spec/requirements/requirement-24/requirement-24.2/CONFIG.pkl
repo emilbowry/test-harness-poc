@@ -1,0 +1,20 @@
+amends "../CONFIG.pkl"
+id = "24.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Shared Swift"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/regression/rootPolicy.mts"
+      operations {
+        ["delivery"] { source = "libraries/contracts/Sources/VisarisContracts/RootConfiguration.swift"; export = "GlobalConfigurationDelivery"; kind = "command" }
+        ["scoped"] { source = "libraries/contracts/Sources/VisarisContracts/RootConfiguration.swift"; export = "ScopedGlobalConfiguration"; kind = "command" }
+        ["policy"] { source = "libraries/contracts/Sources/VisarisContracts/RootConfiguration.swift"; export = "projectPolicy"; kind = "command" }
+      }
+    }
+  }
+}

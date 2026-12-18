@@ -1,0 +1,59 @@
+import "../../CONFIG.pkl" as platform
+inScope = true
+regime = "pre-commit"
+requires = "offline"
+testClass = "contract"
+local swift = new {
+  backend = "swift"
+  adapter = "Bindings.swift"
+  records {
+    Preference = new Listing { "history" }
+    Interaction = new Listing { "action"; "value" }
+    Profile = new Listing { "canaryEnabled"; "showsProjectSelection"; "showsCompletedWorkflows"; "offersCosts"; "includesOnlineCompletedWorkflows"; "isConfirmingSignOut"; "isSigningOut" }
+    Clock = new Listing { "session"; "token"; "now" }
+    Connection = new Listing { "pool"; "client"; "url" }
+    Expiry = new Listing { "effective"; "expired" }
+    Decision = new Listing { "state"; "showsProjectStage"; "presentsCompletedWorkflows"; "offersCostsEnabled"; "usesDispatchCompletionScope"; "signOutRequested" }
+  }
+  fields {
+    ["Preference.history"] = "Interaction"
+    ["Decision.state"] = "Profile"
+    ["Interaction.action"] = ".case"
+  }
+  bindings {
+    settings { export = "observeSettings"; input = "Preference"; output = "Decision"; async = true }
+    session { export = "observeClock"; input = "Clock"; output = "Expiry" }
+    configuration { export = "observeConnection"; input = "Connection"; output = "[String: String]" }
+  }
+}
+targets {
+  ["ios-testing-tca"] = (swift) {
+    source = "../../../../development/core/testing"
+    revision = platform.baseline
+    packages = new Listing { "mobile/ios/VisarisInspect/Application" }
+    product = "VisarisInspectApplication"
+    legacy = true
+    mutations = new Listing {
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Settings/SettingsFeature.swift"; export = "observeSettings"; controlLine = 14; controlToken = "&&" }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Session/StoredSession.swift"; export = "observeClock"; controlLine = 15; controlToken = ">=" }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/RuntimeConfiguration/RuntimeConfiguration.swift"; export = "observeConnection"; controlLine = 52; controlToken = "==" }
+    }
+    expectedFail {
+      revision = platform.baseline
+      reason = "2035 window start, case-sensitive scheme and empty authority. See COMMENTARY.md"
+      count = 3
+      digest = "d8505c20b8fa302b199cd2563b49925c6fc8aaed3b0d3dbb5cbb40573bf67455"
+    }
+  }
+  ["portable-swift-core"] = (swift) {
+    source = "../../../../development/experimental/shared-swift-android"
+    revision = "HEAD"
+    packages = new Listing { "mobile/shared/VisarisInspectCore" }
+    product = "VisarisInspectCore"
+    mutations = new Listing {
+      new { file = "mobile/shared/VisarisInspectCore/Sources/VisarisInspectCore/Settings.swift"; export = "observeSettings"; controlLine = 12; controlToken = "&&" }
+      new { file = "mobile/shared/VisarisInspectCore/Sources/VisarisInspectCore/SessionClock.swift"; export = "observeClock"; controlLine = 15; controlToken = ">=" }
+      new { file = "mobile/shared/VisarisInspectCore/Sources/VisarisInspectCore/RuntimeConfiguration.swift"; export = "observeConnection"; controlLine = 46; controlToken = "==" }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "feedbackCapacity": {
+    "async": true,
+    "export": "feedbackCapacity",
+    "input": "Trace",
+    "output": "CapacityResult"
+  },
+  "feedbackForm": {
+    "async": true,
+    "export": "feedbackForm",
+    "input": "Trace",
+    "output": "FormResult"
+  },
+  "feedbackLength": {
+    "async": true,
+    "export": "feedbackLength",
+    "input": "Trace",
+    "output": "GateResult"
+  },
+  "feedbackPicker": {
+    "async": true,
+    "export": "feedbackPicker",
+    "input": "Trace",
+    "output": "PickerResult"
+  },
+  "feedbackPolicy": {
+    "export": "feedbackPolicy",
+    "input": "Bool",
+    "output": "String"
+  },
+  "feedbackReady": {
+    "async": true,
+    "export": "feedbackReady",
+    "input": "Trace",
+    "output": "Bool"
+  },
+  "feedbackReply": {
+    "async": true,
+    "export": "feedbackReply",
+    "input": "Trace",
+    "output": "ReplyResult"
+  },
+  "feedbackRequests": {
+    "async": true,
+    "export": "feedbackRequests",
+    "input": "Trace",
+    "output": "WireResult"
+  },
+  "feedbackSuspension": {
+    "async": true,
+    "export": "feedbackSuspension",
+    "input": "SuspensionProbe",
+    "output": "BusyResult"
+  }
+}

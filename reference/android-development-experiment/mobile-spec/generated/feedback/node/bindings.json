@@ -1,0 +1,18 @@
+{
+  "feedbackAttachments": {
+    "export": "observeAttachments",
+    "file": "Bindings.mjs"
+  },
+  "feedbackBody": {
+    "export": "observeBody",
+    "file": "Bindings.mjs"
+  },
+  "feedbackField": {
+    "export": "observeField",
+    "file": "Bindings.mjs"
+  },
+  "feedbackReport": {
+    "export": "observeReport",
+    "file": "Bindings.mjs"
+  }
+}

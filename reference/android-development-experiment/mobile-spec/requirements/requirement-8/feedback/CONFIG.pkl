@@ -1,0 +1,29 @@
+import "../../../CONFIG.pkl" as platform
+
+targets {
+  node {
+    backend = "javascript"
+    source = "../../../../../development/core/testing"
+    revision = platform.baseline
+    compiler = "tsgo"
+    packages = new Listing { "libraries/contracts" }
+    dependencies = new Mapping {
+      ["@types/node"] = "NODE_TYPES"
+      ["undici-types"] = "UNDICI_TYPES"
+    }
+    extraSources = new Listing { "services/feedback/src/report.ts"; "services/feedback/src/index.ts"; "services/feedback/package.json" }
+    adapter = "Bindings.mjs"
+    resources = new Listing { "requirements/requirement-8/feedback/Boundary.mjs" }
+    bindings {
+      feedbackField { file = "Bindings.mjs"; export = "observeField" }
+      feedbackReport { file = "Bindings.mjs"; export = "observeReport" }
+      feedbackAttachments { file = "Bindings.mjs"; export = "observeAttachments" }
+      feedbackBody { file = "Bindings.mjs"; export = "observeBody" }
+    }
+    mutations = new Listing {
+      new { file = "libraries/contracts/src/feedback.ts"; export = "decodeFeedbackRequest"; includeHelpers = true; operations = new Listing { "feedbackField"; "feedbackReport"; "feedbackAttachments"; "feedbackBody" } }
+      new { file = "services/feedback/src/report.ts"; export = "feedbackMessage"; includeHelpers = true; operations = new Listing { "feedbackField"; "feedbackReport"; "feedbackAttachments"; "feedbackBody" } }
+      new { file = "services/feedback/src/index.ts"; export = "handler"; operations = new Listing { "feedbackBody" } }
+    }
+  }
+}

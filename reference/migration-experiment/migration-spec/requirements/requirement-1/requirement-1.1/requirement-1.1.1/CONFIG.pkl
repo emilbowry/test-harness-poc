@@ -1,0 +1,20 @@
+amends "../CONFIG.pkl"
+id = "1.1.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Libraries"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/account.mts"
+        operations {
+          ["decode"] { source = "libraries/contracts/src/api-contract.ts"; export = "decodeTenantAccount" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+import "../../../CONFIG.pkl" as platform
+import "../../../targets/testing-javascript.pkl" as testing
+
+local function mutation(fileName: String, symbol: String) = new Dynamic {
+  file = "libraries/data-model/applied/local-data/src/\(fileName).ts"
+  includeHelpers = true
+  operations = new Listing { "itemAvailability" }
+  export = symbol
+}
+
+targets {
+  node = (testing.relational) {
+    expectedFail {
+      revision = platform.baseline
+      reason = "Reopened SQL cutoff orders mixed timestamp precision lexically. See ../COMMENTARY.md"
+      count = 4
+      digest = "6fe0f48455c0417aa391b08f94f7b9437e42cb43d515ca2ecc9a95c5b16ad4f9"
+    }
+    adapter = "Bindings.mjs"
+    bindings {
+      phaseCutoff { file = "Bindings.mjs"; export = "phaseCutoff" }
+      responseTime { file = "Bindings.mjs"; export = "responseTime" }
+      itemAvailability { file = "Bindings.mjs"; export = "itemAvailability" }
+    }
+    mutations = new Listing {
+      mutation("action", "actionAffordances")
+      mutation("status", "status")
+      mutation("status", "isOpen")
+      mutation("state", "project")
+      mutation("state", "workflowStateView")
+      mutation("relational/mutations", "save")
+      mutation("relational/mutations", "performAction")
+      mutation("relational/mutations", "signOff")
+      mutation("relational/repository", "observeWorkflows")
+      (mutation("state", "signOffReady")) { operations = new Listing { "responseTime" } }
+      (mutation("phase", "rootOccurrences")) { operations = new Listing { "itemAvailability"; "phaseCutoff"; "responseTime" } }
+      (mutation("phase", "subtreeRows")) { operations = new Listing { "itemAvailability"; "phaseCutoff"; "responseTime" } }
+      mutation("sign-off-presentation", "signOffPlan")
+      mutation("work-surface-presentation", "projectWorkSurface")
+    }
+  }
+}

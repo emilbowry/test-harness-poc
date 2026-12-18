@@ -1,0 +1,67 @@
+{
+  "name": "reconnect",
+  "requirements": [
+    "7.8.1",
+    "7.8.2",
+    "7.8.3",
+    "7.8.4",
+    "7.8.6",
+    "7.8.7",
+    "7.8.8",
+    "7.8.9",
+    "7.8.15",
+    "7.8.18",
+    "7.8.19"
+  ],
+  "wording": "7320c6a2761142aff0df490e195b9eb9609d5851b1ba7af464ced5d426beaf82",
+  "modules": [
+    "Reconnect",
+    "Suite"
+  ],
+  "counts": {
+    "lines": 4,
+    "retry": 10
+  },
+  "specMutations": [
+    {
+      "module": "Reconnect",
+      "definition": "admitted",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Reconnect",
+      "definition": "scheduled",
+      "layer": "law"
+    },
+    {
+      "module": "Reconnect",
+      "definition": "advance",
+      "layer": "witness"
+    },
+    {
+      "module": "Reconnect",
+      "definition": "waits",
+      "layer": "witness"
+    },
+    {
+      "module": "Suite",
+      "definition": "emit",
+      "layer": "witness"
+    },
+    {
+      "module": "Suite",
+      "definition": "interruption",
+      "layer": "law"
+    },
+    {
+      "module": "Suite",
+      "definition": "reason",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Suite",
+      "definition": "delivered",
+      "layer": "law"
+    }
+  ]
+}

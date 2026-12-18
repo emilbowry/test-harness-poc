@@ -1,0 +1,6 @@
+{
+  "phase": {
+    "export": "phase",
+    "module": "@visaris/ontology"
+  }
+}

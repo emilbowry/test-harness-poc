@@ -1,0 +1,3139 @@
+[
+  {
+    "cases": [
+      {
+        "active": [
+          "6.1.14"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "no numeric delta to zero"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "empty",
+        "input": [],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": -2
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "no numeric delta to zero"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 3
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 4
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.14"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "no numeric delta to zero"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "only-absent",
+        "input": [
+          {
+            "datum": "m",
+            "node": "B"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": -2
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "no numeric delta to zero"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 3
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 4
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.14"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "no numeric delta to zero"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "only-undefined",
+        "input": [
+          {
+            "datum": "m",
+            "delta": {
+              "$": "undefined"
+            },
+            "node": "B"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": -2
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "no numeric delta to zero"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 3
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 4
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "single",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "zero-alone",
+        "input": [
+          {
+            "datum": "z",
+            "delta": 0,
+            "node": "B"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          }
+        ],
+        "id": "negative-alone",
+        "input": [
+          {
+            "datum": "d",
+            "delta": -1,
+            "node": "B"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          }
+        ],
+        "id": "sum-within-node",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "y",
+            "delta": 1,
+            "node": "A"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          }
+        ],
+        "id": "replay-single-node",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "y",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "shared-contribution",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "y",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "B"
+          },
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "B"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "shared-reordered",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "B"
+          },
+          {
+            "datum": "y",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "B"
+          },
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "shared-unreplayed",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "y",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "B"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "absent-elsewhere",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "m",
+            "node": "B"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "undefined-elsewhere",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "m",
+            "delta": {
+              "$": "undefined"
+            },
+            "node": "B"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "zero-elsewhere",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "z",
+            "delta": 0,
+            "node": "B"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "empty-before-weight",
+        "input": [
+          {
+            "datum": "x",
+            "node": "A"
+          },
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "empty-after-weight",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "x",
+            "delta": {
+              "$": "undefined"
+            },
+            "node": "A"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "cancel",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "d",
+            "delta": -1,
+            "node": "A"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          }
+        ],
+        "id": "negative-minimum",
+        "input": [
+          {
+            "datum": "d",
+            "delta": -1,
+            "node": "B"
+          },
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "y",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "d",
+            "delta": -1,
+            "node": "B"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          }
+        ],
+        "id": "weighted",
+        "input": [
+          {
+            "datum": "big",
+            "delta": 5,
+            "node": "A"
+          },
+          {
+            "datum": "q",
+            "delta": -2,
+            "node": "A"
+          },
+          {
+            "datum": "y",
+            "delta": 4,
+            "node": "B"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          }
+        ],
+        "id": "independent-keys",
+        "input": [
+          {
+            "datum": "c",
+            "delta": 3,
+            "node": "ab"
+          },
+          {
+            "datum": "bc",
+            "delta": 2,
+            "node": "a"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          }
+        ],
+        "id": "prototype-keys",
+        "input": [
+          {
+            "datum": "constructor",
+            "delta": 2,
+            "node": "__proto__"
+          },
+          {
+            "datum": "__proto__",
+            "delta": 4,
+            "node": "toString"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "separate-namespaces",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "x"
+          },
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "y"
+          },
+          {
+            "datum": "y",
+            "delta": 2,
+            "node": "y"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "equal-minima",
+        "input": [
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "A"
+          },
+          {
+            "datum": "x",
+            "delta": 1,
+            "node": "B"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 9007199254740991
+          }
+        ],
+        "id": "safe-maximum",
+        "input": [
+          {
+            "datum": "max",
+            "delta": 9007199254740991,
+            "node": "A"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.11.1",
+          "6.1.11.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -9007199254740991
+          }
+        ],
+        "id": "safe-minimum",
+        "input": [
+          {
+            "datum": "min",
+            "delta": -9007199254740991,
+            "node": "A"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to negative phase"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to zero phase"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 3
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 4
+          },
+          {
+            "holds": [
+              true,
+              false,
+              false
+            ],
+            "transitions": [
+              "numeric delivery to positive phase"
+            ],
+            "value": 6
+          }
+        ]
+      }
+    ],
+    "codomain": "int",
+    "coverage": "Supplied eligible placements, small signed weights and safe bounds. No selection or settlement.",
+    "domain": {
+      "array": {
+        "optional": [
+          "delta"
+        ],
+        "record": {
+          "datum": "string",
+          "delta": {
+            "oneOf": [
+              "int",
+              "undefined"
+            ]
+          },
+          "node": "string"
+        }
+      }
+    },
+    "laws": [
+      "6.1.14",
+      "6.1.11.1",
+      "6.1.11.2"
+    ],
+    "name": "phase",
+    "oracle": "exact",
+    "partitions": {
+      "empty delivery": [
+        "empty"
+      ],
+      "explicit undefined": [
+        "only-undefined",
+        "undefined-elsewhere",
+        "empty-after-weight"
+      ],
+      "negative weight": [
+        "negative-alone",
+        "cancel",
+        "negative-minimum",
+        "weighted",
+        "safe-minimum"
+      ],
+      "numeric zero": [
+        "zero-alone",
+        "zero-elsewhere"
+      ],
+      "omitted delta": [
+        "only-absent",
+        "absent-elsewhere",
+        "empty-before-weight"
+      ],
+      "one datum on several nodes": [
+        "shared-contribution",
+        "shared-reordered",
+        "shared-unreplayed",
+        "separate-namespaces",
+        "equal-minima"
+      ],
+      "permuted delivery": [
+        "shared-contribution",
+        "shared-reordered"
+      ],
+      "repeated numeric placement": [
+        "replay-single-node",
+        "shared-contribution",
+        "shared-reordered",
+        "negative-minimum"
+      ],
+      "safe integer boundary": [
+        "safe-maximum",
+        "safe-minimum"
+      ]
+    },
+    "properties": {
+      "absolute results for every fixture": true,
+      "all deliveries are coherent and safe": true,
+      "cross-node replay": true,
+      "distinguish zero from absence": true,
+      "preserve representation": true,
+      "reject contradictory weights": true
+    },
+    "transitions": {
+      "no numeric delta to zero": [
+        "empty",
+        "only-absent",
+        "only-undefined"
+      ],
+      "numeric delivery to negative phase": [
+        "negative-alone",
+        "negative-minimum",
+        "safe-minimum"
+      ],
+      "numeric delivery to positive phase": [
+        "single",
+        "sum-within-node",
+        "replay-single-node",
+        "shared-contribution",
+        "shared-reordered",
+        "shared-unreplayed",
+        "absent-elsewhere",
+        "undefined-elsewhere",
+        "empty-before-weight",
+        "empty-after-weight",
+        "weighted",
+        "independent-keys",
+        "prototype-keys",
+        "separate-namespaces",
+        "equal-minima",
+        "safe-maximum"
+      ],
+      "numeric delivery to zero phase": [
+        "zero-alone",
+        "zero-elsewhere",
+        "cancel"
+      ]
+    }
+  }
+]

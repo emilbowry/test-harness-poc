@@ -1,0 +1,50 @@
+{
+  "clearRow": {
+    "async": true,
+    "export": "clearRow",
+    "input": "Removal",
+    "output": "EvidenceLog"
+  },
+  "editBreakdown": {
+    "async": true,
+    "export": "edit",
+    "input": "Breakdown",
+    "output": "Edit"
+  },
+  "editorFields": {
+    "async": true,
+    "export": "fields",
+    "input": "Access",
+    "output": "Fields"
+  },
+  "handoff": {
+    "async": true,
+    "export": "handoff",
+    "input": "Tap",
+    "output": "Marker"
+  },
+  "refresh": {
+    "async": true,
+    "export": "refresh",
+    "input": "Changes",
+    "output": "RefreshLog"
+  },
+  "rowAction": {
+    "async": true,
+    "export": "rowAction",
+    "input": "Choice",
+    "output": "DecisionLog"
+  },
+  "scope": {
+    "async": true,
+    "export": "scope",
+    "input": "Transfer",
+    "output": "Seen"
+  },
+  "vehicleSelection": {
+    "async": true,
+    "export": "movement",
+    "input": "Movement",
+    "output": "Display"
+  }
+}

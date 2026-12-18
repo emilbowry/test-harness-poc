@@ -1,0 +1,21 @@
+amends "../CONFIG.pkl"
+id = "24.8"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Shared Swift"
+    test = 0
+    production = new Production {
+      accountFormat = module.targets["dev"].accountFormat
+      adapter = "support/adapters/regression/retiredWorkspace.mts"
+      operations {
+        ["controller"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Store/AppController.swift"; export = "AppController"; kind = "command" }
+        ["workspace"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/WorkspaceFeature.swift"; export = "WorkspaceFeature"; kind = "command" }
+        ["interest"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Runtime/WorkerObservationInterest.swift"; export = "WorkerObservationInterest"; kind = "command" }
+      }
+    }
+  }
+}

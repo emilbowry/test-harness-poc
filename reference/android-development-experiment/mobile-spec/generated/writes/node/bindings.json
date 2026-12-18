@@ -1,0 +1,22 @@
+{
+  "availableWrites": {
+    "export": "availableWrites",
+    "file": "Bindings.mjs"
+  },
+  "localCommit": {
+    "export": "localCommit",
+    "file": "Bindings.mjs"
+  },
+  "phaseAtInstant": {
+    "export": "phaseAtInstant",
+    "file": "Bindings.mjs"
+  },
+  "visitTime": {
+    "export": "visitTime",
+    "file": "Bindings.mjs"
+  },
+  "writeContribution": {
+    "export": "writeContribution",
+    "file": "Bindings.mjs"
+  }
+}

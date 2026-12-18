@@ -1,0 +1,25 @@
+import "../../../targets/testing-javascript.pkl" as testing
+targets {
+  node = (testing.relational) {
+    adapter = "Bindings.mjs"
+    resources { "requirements/requirement-4/surface/Catalogue.mjs" }
+    bindings {
+      groupDraft { file = "Bindings.mjs"; export = "groupDraft" }
+      editor { file = "Bindings.mjs"; export = "editor" }
+      breakdown { file = "Bindings.mjs"; export = "breakdown" }
+    }
+    mutations = new Listing {
+      new { file = "libraries/data-model/applied/local-data/src/relational/mutations.ts"; export = "editorCreate"; includeHelpers = true; operations = new Listing { "groupDraft" } }
+      new { file = "libraries/data-model/applied/local-data/src/relational/mutations.ts"; export = "editorReviseSaved"; includeHelpers = true; operations = new Listing { "groupDraft" } }
+      new { file = "libraries/data-model/applied/local-data/src/relational/mutations.ts"; export = "edit"; includeHelpers = true; operations = new Listing { "groupDraft" } }
+      new { file = "libraries/data-model/applied/local-data/src/relational/mutations.ts"; export = "save"; includeHelpers = true; operations = new Listing { "groupDraft" } }
+      new { file = "libraries/data-model/applied/local-data/src/relational/mutations.ts"; export = "performAction"; includeHelpers = true; operations = new Listing { "groupDraft" } }
+      new { file = "libraries/data-model/applied/local-data/src/relational/mutations.ts"; export = "deleteItem"; includeHelpers = true; operations = new Listing { "groupDraft" } }
+      new { file = "libraries/data-model/applied/local-data/src/work-surface-presentation.ts"; export = "projectWorkSurface"; includeHelpers = true; operations = new Listing { "editor" } }
+      new { file = "libraries/data-model/applied/local-data/src/editor-presentation.ts"; export = "editorPresentation"; includeHelpers = true; operations = new Listing { "editor" } }
+      new { file = "libraries/data-model/applied/local-data/src/photo.ts"; export = "photoAllowance"; includeHelpers = true; operations = new Listing { "editor" } }
+      new { file = "libraries/data-model/core/ontology/src/note-meta.ts"; export = "composeNote"; includeHelpers = true; operations = new Listing { "breakdown" } }
+      new { file = "libraries/data-model/core/ontology/src/note-meta.ts"; export = "parseNote"; includeHelpers = true; operations = new Listing { "breakdown" } }
+    }
+  }
+}

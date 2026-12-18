@@ -1,0 +1,11 @@
+{
+  "distance": {
+    "arguments": [
+      "start",
+      "end"
+    ],
+    "export": "measure",
+    "file": "ruler.js",
+    "global": "Ruler"
+  }
+}

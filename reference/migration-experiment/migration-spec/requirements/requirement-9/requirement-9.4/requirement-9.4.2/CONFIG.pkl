@@ -1,0 +1,25 @@
+amends "../CONFIG.pkl"
+id = "9.4.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Libraries"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/localdata/move.mts"
+        operations {
+          ["prepare"] { source = "libraries/data-model/applied/local-data/src/relational/schema.ts"; export = "prepareRelationalStorage" }
+          ["pin"] { source = "libraries/data-model/core/configuration/src/identity.ts"; export = "configurationIdentity" }
+          ["identify"] { source = "libraries/data-model/core/ontology/src/identity.ts"; export = "deriveWorkflowId" }
+          ["open"] { source = "libraries/data-model/applied/local-data/src/relational/repository.ts"; export = "openWorkflow" }
+          ["read"] { source = "libraries/data-model/applied/local-data/src/relational/work-projection.ts"; export = "loadWorkProjectionState" }
+          ["move"] { source = "libraries/data-model/applied/local-data/src/relational/mutations.ts"; export = "editorMoveSaved" }
+        }
+      }
+    }
+  }
+}

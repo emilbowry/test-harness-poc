@@ -1,0 +1,19 @@
+amends "../CONFIG.pkl"
+id = "21.3"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Android"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/android/bridges.mts"
+      operations {
+        ["geometry"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/TrainGeometry.kt"; export = "projectedUnit"; kind = "command" }
+        ["drag"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidSnagDrag.kt"; export = "AndroidSnagDrag"; kind = "command" }
+      }
+    }
+  }
+}

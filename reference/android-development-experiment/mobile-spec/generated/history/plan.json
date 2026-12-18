@@ -1,0 +1,3784 @@
+[
+  {
+    "cases": [
+      {
+        "active": [
+          "6.1.15.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "identical spellings to zero"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "same",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "identical spellings to zero"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "different spellings of one instant to zero"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "whole-and-milliseconds",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00.000Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "different spellings of one instant to zero"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "different spellings of one instant to zero"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "suffix",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "different spellings of one instant to zero"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "different spellings of one instant to zero"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "trailing-zero",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00.100"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "different spellings of one instant to zero"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          }
+        ],
+        "id": "one-nanosecond",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00.000000001Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "nanosecond-reversed",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00.000000001Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          }
+        ],
+        "id": "prefix",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00.100"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00.100000001Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "prefix-reversed",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00.100000001Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "fractional-magnitude",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00.09Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          }
+        ],
+        "id": "second-carry",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:01Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "later-month",
+        "input": {
+          "left": {
+            "createdAt": "2025-03-01T07:08:09Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:01Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          }
+        ],
+        "id": "year-transition",
+        "input": {
+          "left": {
+            "createdAt": "2024-12-31T23:59:59.999999999Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      }
+    ],
+    "codomain": "int",
+    "coverage": "Twelve UTC pairs including spelling ties, nanosecond differences and a year transition",
+    "domain": {
+      "optional": [],
+      "record": {
+        "left": {
+          "optional": [],
+          "record": {
+            "createdAt": "string"
+          }
+        },
+        "right": {
+          "optional": [],
+          "record": {
+            "createdAt": "string"
+          }
+        }
+      }
+    },
+    "laws": [
+      "6.1.15.1",
+      "6.1.15.2",
+      "6.1.15.3"
+    ],
+    "name": "compareCreatedAt",
+    "oracle": "finite",
+    "partitions": {
+      "different whole seconds": [
+        "second-carry",
+        "later-month",
+        "year-transition"
+      ],
+      "different years": [
+        "year-transition"
+      ],
+      "distinct instants within one second": [
+        "one-nanosecond",
+        "nanosecond-reversed",
+        "prefix",
+        "prefix-reversed",
+        "fractional-magnitude"
+      ],
+      "one nanosecond apart": [
+        "one-nanosecond",
+        "nanosecond-reversed",
+        "prefix",
+        "prefix-reversed",
+        "year-transition"
+      ],
+      "same spelling": [
+        "same"
+      ],
+      "tie with different UTC suffix": [
+        "suffix",
+        "trailing-zero"
+      ],
+      "tie with different precision": [
+        "whole-and-milliseconds",
+        "trailing-zero"
+      ]
+    },
+    "properties": {
+      "UTC suffix": true,
+      "fractional equality": true,
+      "nanosecond distinction": true,
+      "whole second dominates": true,
+      "wire precision": true
+    },
+    "transitions": {
+      "different spellings of one instant to zero": [
+        "whole-and-milliseconds",
+        "suffix",
+        "trailing-zero"
+      ],
+      "earlier to minus one": [
+        "one-nanosecond",
+        "prefix",
+        "second-carry",
+        "year-transition"
+      ],
+      "identical spellings to zero": [
+        "same"
+      ],
+      "later to one": [
+        "nanosecond-reversed",
+        "prefix-reversed",
+        "fractional-magnitude",
+        "later-month"
+      ]
+    }
+  },
+  {
+    "cases": [
+      {
+        "active": [
+          "6.1.15.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "identical spellings to zero"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "same",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "identical spellings to zero"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "different spellings of one instant to zero"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "whole-and-milliseconds",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00.000Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "different spellings of one instant to zero"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "different spellings of one instant to zero"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "suffix",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "different spellings of one instant to zero"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "different spellings of one instant to zero"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "trailing-zero",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00.100"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "different spellings of one instant to zero"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          }
+        ],
+        "id": "one-nanosecond",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00.000000001Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "nanosecond-reversed",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00.000000001Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          }
+        ],
+        "id": "prefix",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00.100"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00.100000001Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "prefix-reversed",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00.100000001Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "fractional-magnitude",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00.09Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          }
+        ],
+        "id": "second-carry",
+        "input": {
+          "left": {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:01Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "later-month",
+        "input": {
+          "left": {
+            "createdAt": "2025-03-01T07:08:09Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:01Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "later to one"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.15.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          }
+        ],
+        "id": "year-transition",
+        "input": {
+          "left": {
+            "createdAt": "2024-12-31T23:59:59.999999999Z"
+          },
+          "right": {
+            "createdAt": "2025-01-01T00:00:00Z"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "earlier to minus one"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          }
+        ]
+      }
+    ],
+    "codomain": "int",
+    "coverage": "Twelve UTC pairs including spelling ties, nanosecond differences and a year transition",
+    "domain": {
+      "optional": [],
+      "record": {
+        "left": {
+          "optional": [],
+          "record": {
+            "createdAt": "string"
+          }
+        },
+        "right": {
+          "optional": [],
+          "record": {
+            "createdAt": "string"
+          }
+        }
+      }
+    },
+    "laws": [
+      "6.1.15.1",
+      "6.1.15.2",
+      "6.1.15.3"
+    ],
+    "name": "compareDatumPresentationOrder",
+    "oracle": "finite",
+    "partitions": {
+      "different whole seconds": [
+        "second-carry",
+        "later-month",
+        "year-transition"
+      ],
+      "different years": [
+        "year-transition"
+      ],
+      "distinct instants within one second": [
+        "one-nanosecond",
+        "nanosecond-reversed",
+        "prefix",
+        "prefix-reversed",
+        "fractional-magnitude"
+      ],
+      "one nanosecond apart": [
+        "one-nanosecond",
+        "nanosecond-reversed",
+        "prefix",
+        "prefix-reversed",
+        "year-transition"
+      ],
+      "same spelling": [
+        "same"
+      ],
+      "tie with different UTC suffix": [
+        "suffix",
+        "trailing-zero"
+      ],
+      "tie with different precision": [
+        "whole-and-milliseconds",
+        "trailing-zero"
+      ]
+    },
+    "properties": {
+      "UTC suffix": true,
+      "fractional equality": true,
+      "nanosecond distinction": true,
+      "whole second dominates": true,
+      "wire precision": true
+    },
+    "transitions": {
+      "different spellings of one instant to zero": [
+        "whole-and-milliseconds",
+        "suffix",
+        "trailing-zero"
+      ],
+      "earlier to minus one": [
+        "one-nanosecond",
+        "prefix",
+        "second-carry",
+        "year-transition"
+      ],
+      "identical spellings to zero": [
+        "same"
+      ],
+      "later to one": [
+        "nanosecond-reversed",
+        "prefix-reversed",
+        "fractional-magnitude",
+        "later-month"
+      ]
+    }
+  },
+  {
+    "cases": [
+      {
+        "active": [
+          "6.9.18.1",
+          "6.9.18.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "unique latest to original spelling"
+            ],
+            "value": "2025-01-01T00:00:00"
+          }
+        ],
+        "id": "singleton",
+        "input": [
+          {
+            "createdAt": "2025-01-01T00:00:00"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2030-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "unique latest to original spelling"
+            ],
+            "value": "2025-01-01T00:00:00"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.100"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.9.18.1",
+          "6.9.18.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "unique latest to original spelling"
+            ],
+            "value": "2025-03-01T07:08:09Z"
+          }
+        ],
+        "id": "latest-first",
+        "input": [
+          {
+            "createdAt": "2025-03-01T07:08:09Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:01Z"
+          },
+          {
+            "createdAt": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2030-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "holds": [
+              false,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00"
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "holds": [
+              false,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.100"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.9.18.1",
+          "6.9.18.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "unique latest to original spelling"
+            ],
+            "value": "2025-01-01T00:00:00.1Z"
+          }
+        ],
+        "id": "latest-middle",
+        "input": [
+          {
+            "createdAt": "2025-01-01T00:00:00Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.000000001Z"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2030-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "unique latest to original spelling"
+            ],
+            "value": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.100"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.9.18.1",
+          "6.9.18.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "unique latest to original spelling"
+            ],
+            "value": "2025-01-01T00:00:01Z"
+          }
+        ],
+        "id": "latest-last",
+        "input": [
+          {
+            "createdAt": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.000Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.000000001Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:01Z"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2030-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "holds": [
+              false,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00"
+          },
+          {
+            "holds": [
+              false,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "holds": [
+              false,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.100"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.9.18.1",
+          "6.9.18.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.100"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.1Z"
+          }
+        ],
+        "id": "equal-late",
+        "input": [
+          {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.100"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2030-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.100"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.9.18.1",
+          "6.9.18.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.100"
+          }
+        ],
+        "id": "equal-reversed",
+        "input": [
+          {
+            "createdAt": "2025-01-01T00:00:00.100"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2030-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.100"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.9.18.1",
+          "6.9.18.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.100"
+          }
+        ],
+        "id": "separated-equals",
+        "input": [
+          {
+            "createdAt": "2025-01-01T00:00:00Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.000000001Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.100"
+          },
+          {
+            "createdAt": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00Z"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2030-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.100"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.9.18.1",
+          "6.9.18.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00.000Z"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00Z"
+          }
+        ],
+        "id": "equal-whole",
+        "input": [
+          {
+            "createdAt": "2025-01-01T00:00:00"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.000Z"
+          },
+          {
+            "createdAt": "2024-12-31T23:59:59.999999999Z"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2030-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "distinct spellings to the same instant"
+            ],
+            "value": "2025-01-01T00:00:00"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.100"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.9.18.1",
+          "6.9.18.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "unique latest to original spelling"
+            ],
+            "value": "2025-01-01T00:00:00.100000001Z"
+          }
+        ],
+        "id": "non-maximal-tie",
+        "input": [
+          {
+            "createdAt": "2025-01-01T00:00:00.100"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.100000001Z"
+          },
+          {
+            "createdAt": "2024-12-31T23:59:59.999999999Z"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2030-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "holds": [
+              false,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00"
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.100"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.9.18.1",
+          "6.9.18.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "repeated latest to unchanged spelling"
+            ],
+            "value": "2025-01-01T00:00:01Z"
+          }
+        ],
+        "id": "replayed-boundary",
+        "input": [
+          {
+            "createdAt": "2025-01-01T00:00:01Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "createdAt": "2025-01-01T00:00:01Z"
+          }
+        ],
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "2030-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2024-12-31T23:59:59.999999999Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.1Z"
+          },
+          {
+            "holds": [
+              false,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "2025-01-01T00:00:00.100"
+          }
+        ]
+      }
+    ],
+    "codomain": "string",
+    "coverage": "Ten nonempty boundary sequences with ties, replays, precision changes and different input orders",
+    "domain": {
+      "array": {
+        "optional": [],
+        "record": {
+          "createdAt": "string"
+        }
+      }
+    },
+    "laws": [
+      "6.9.18.1",
+      "6.9.18.2",
+      "6.9.18.3"
+    ],
+    "name": "settledAt",
+    "oracle": "finite",
+    "partitions": {
+      "different spellings at an earlier instant": [
+        "non-maximal-tie"
+      ],
+      "latest repeated with identical spelling": [
+        "replayed-boundary"
+      ],
+      "latest tied with different spellings": [
+        "equal-late",
+        "equal-reversed",
+        "separated-equals",
+        "equal-whole"
+      ],
+      "singleton": [
+        "singleton"
+      ],
+      "unique latest among several boundaries": [
+        "latest-first",
+        "latest-middle",
+        "latest-last",
+        "non-maximal-tie"
+      ]
+    },
+    "properties": {
+      "both supplied spellings allowed": true,
+      "later than midnight": true,
+      "ties preserve the instant": true,
+      "unchanged singleton": true
+    },
+    "transitions": {
+      "distinct spellings to the same instant": [
+        "equal-late",
+        "equal-reversed",
+        "separated-equals",
+        "equal-whole"
+      ],
+      "repeated latest to unchanged spelling": [
+        "replayed-boundary"
+      ],
+      "unique latest to original spelling": [
+        "singleton",
+        "latest-first",
+        "latest-middle",
+        "latest-last",
+        "non-maximal-tie"
+      ]
+    }
+  },
+  {
+    "cases": [
+      {
+        "active": [
+          "6.1.16.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "empty history to no visits"
+            ],
+            "value": -1
+          }
+        ],
+        "id": "empty",
+        "input": [],
+        "probes": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "empty history to no visits"
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 2
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": 3
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.16.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "one distinct boundary to one visit"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "first",
+        "input": [
+          "a"
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "one distinct boundary to one visit"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 3
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.16.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "one distinct boundary to one visit"
+            ],
+            "value": 0
+          }
+        ],
+        "id": "replay",
+        "input": [
+          "a",
+          "a"
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "one distinct boundary to one visit"
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 3
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.16.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "two",
+        "input": [
+          "b",
+          "a"
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 3
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.16.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "repeated-non-adjacent",
+        "input": [
+          "a",
+          "b",
+          "a"
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 3
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.16.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 2
+          }
+        ],
+        "id": "three",
+        "input": [
+          "a",
+          "b",
+          "a",
+          "c",
+          "b"
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 3
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.16.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 2
+          }
+        ],
+        "id": "reordered",
+        "input": [
+          "c",
+          "a",
+          "b",
+          "b",
+          "a"
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 3
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.16.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 1
+          }
+        ],
+        "id": "case-sensitive",
+        "input": [
+          "a",
+          "A",
+          "a"
+        ],
+        "probes": [
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "transitions": [
+              "several distinct visits"
+            ],
+            "value": 3
+          }
+        ]
+      }
+    ],
+    "codomain": "int",
+    "coverage": "Eight direct lists of opaque root boundary IDs including an empty list and non-adjacent replay",
+    "domain": {
+      "array": "string"
+    },
+    "laws": [
+      "6.1.16.1",
+      "6.1.16.2"
+    ],
+    "name": "phaseIndex",
+    "oracle": "finite",
+    "partitions": {
+      "empty history": [
+        "empty"
+      ],
+      "non-adjacent replay": [
+        "repeated-non-adjacent",
+        "three",
+        "reordered",
+        "case-sensitive"
+      ],
+      "replayed boundary": [
+        "replay",
+        "repeated-non-adjacent",
+        "three",
+        "reordered",
+        "case-sensitive"
+      ],
+      "several distinct boundaries": [
+        "two",
+        "repeated-non-adjacent",
+        "three",
+        "reordered",
+        "case-sensitive"
+      ],
+      "single boundary": [
+        "first"
+      ]
+    },
+    "properties": {
+      "distinct identities": true,
+      "no occurrence": true,
+      "replayed first": true
+    },
+    "transitions": {
+      "empty history to no visits": [
+        "empty"
+      ],
+      "one distinct boundary to one visit": [
+        "first",
+        "replay"
+      ],
+      "several distinct visits": [
+        "two",
+        "repeated-non-adjacent",
+        "three",
+        "reordered",
+        "case-sensitive"
+      ]
+    }
+  },
+  {
+    "cases": [
+      {
+        "active": [
+          "6.1.10"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true
+            ],
+            "value": [
+              1,
+              1
+            ]
+          }
+        ],
+        "id": "two-placements",
+        "input": {
+          "nodes": [
+            "alpha",
+            "beta"
+          ],
+          "rows": [
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "alpha"
+            },
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "beta"
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false
+            ],
+            "value": [
+              1,
+              0
+            ]
+          },
+          {
+            "holds": [
+              false
+            ],
+            "value": [
+              2,
+              2
+            ]
+          },
+          {
+            "holds": [
+              false
+            ],
+            "value": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.10"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true
+            ],
+            "value": [
+              2,
+              1
+            ]
+          }
+        ],
+        "id": "replayed-at-one",
+        "input": {
+          "nodes": [
+            "alpha",
+            "beta"
+          ],
+          "rows": [
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "alpha"
+            },
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "beta"
+            },
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "alpha"
+            },
+            {
+              "datum": "extra",
+              "delta": 1,
+              "node": "alpha"
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false
+            ],
+            "value": [
+              1,
+              0
+            ]
+          },
+          {
+            "holds": [
+              false
+            ],
+            "value": [
+              2,
+              2
+            ]
+          },
+          {
+            "holds": [
+              false
+            ],
+            "value": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.10"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true
+            ],
+            "value": [
+              2,
+              0
+            ]
+          }
+        ],
+        "id": "replayed-at-both",
+        "input": {
+          "nodes": [
+            "alpha",
+            "beta"
+          ],
+          "rows": [
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "alpha"
+            },
+            {
+              "datum": "extra",
+              "delta": 1,
+              "node": "alpha"
+            },
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "beta"
+            },
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "alpha"
+            },
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "beta"
+            },
+            {
+              "datum": "correction",
+              "delta": -1,
+              "node": "beta"
+            },
+            {
+              "datum": "correction",
+              "delta": -1,
+              "node": "beta"
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false
+            ],
+            "value": [
+              1,
+              0
+            ]
+          },
+          {
+            "holds": [
+              false
+            ],
+            "value": [
+              2,
+              2
+            ]
+          },
+          {
+            "holds": [
+              false
+            ],
+            "value": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.10"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true
+            ],
+            "value": [
+              2,
+              0
+            ]
+          }
+        ],
+        "id": "different-order",
+        "input": {
+          "nodes": [
+            "alpha",
+            "beta"
+          ],
+          "rows": [
+            {
+              "datum": "correction",
+              "delta": -1,
+              "node": "beta"
+            },
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "beta"
+            },
+            {
+              "datum": "extra",
+              "delta": 1,
+              "node": "alpha"
+            },
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "beta"
+            },
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "alpha"
+            },
+            {
+              "datum": "correction",
+              "delta": -1,
+              "node": "beta"
+            },
+            {
+              "datum": "common",
+              "delta": 1,
+              "node": "alpha"
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false
+            ],
+            "value": [
+              1,
+              0
+            ]
+          },
+          {
+            "holds": [
+              false
+            ],
+            "value": [
+              2,
+              2
+            ]
+          },
+          {
+            "holds": [
+              false
+            ],
+            "value": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "array": "int"
+    },
+    "coverage": "Per-node totals with a shared contribution, repeated identities and reversal",
+    "domain": {
+      "optional": [],
+      "record": {
+        "nodes": {
+          "array": "string"
+        },
+        "rows": {
+          "array": {
+            "optional": [
+              "delta"
+            ],
+            "record": {
+              "datum": "string",
+              "delta": "int",
+              "node": "string"
+            }
+          }
+        }
+      }
+    },
+    "laws": [
+      "6.1.10"
+    ],
+    "name": "heldTotals",
+    "oracle": "finite",
+    "properties": {
+      "independent totals and coherent histories": true
+    }
+  }
+]

@@ -1,0 +1,20 @@
+amends "../CONFIG.pkl"
+id = "16.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Tooling"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/tooling/state.mts"
+        operations {
+          ["state"] { source = "scripts/project-state.sh"; export = "visaris_project_state"; kind = "command" }
+        }
+      }
+    }
+  }
+}

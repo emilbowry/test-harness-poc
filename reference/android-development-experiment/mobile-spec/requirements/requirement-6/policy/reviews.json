@@ -1,0 +1,61 @@
+{
+  "projectionDigest": "67cc4b99b87d91760979305fb842c33f585e544e76e6ec28a3fc1087931bf309",
+  "reviews": [
+    {
+      "id": "03cb49cabc6d1486a0aed8a2",
+      "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0",
+      "bindingDigest": "778354e06800247ca8148816e650cf9436c997e835fd171be8fe1cf5de9302a9",
+      "classification": "conditional-equivalence",
+      "assumptions": [
+        "The position is a safe integer.",
+        "Roles form an ordinary dense array without extra indexed or inherited properties, getters or proxies."
+      ],
+      "reasoning": "Both disjuncts cover every valid index. All additional reads outside [0, length) yield undefined.",
+      "evidence": {
+        "Theorems.fst": "6ec9bfdde3cf693a744ee6850fc54bf37e493cbba9778343db673722bde94c9b"
+      }
+    },
+    {
+      "id": "f3c1cf4b8131859a2b1286e7",
+      "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0",
+      "bindingDigest": "778354e06800247ca8148816e650cf9436c997e835fd171be8fe1cf5de9302a9",
+      "classification": "conditional-equivalence",
+      "assumptions": [
+        "The position is a safe integer.",
+        "Roles form an ordinary dense array without extra indexed or inherited properties, getters or proxies."
+      ],
+      "reasoning": "The safe integer disjunct always holds. Only negative reads are added, each yielding undefined.",
+      "evidence": {
+        "Theorems.fst": "6ec9bfdde3cf693a744ee6850fc54bf37e493cbba9778343db673722bde94c9b"
+      }
+    },
+    {
+      "id": "fee64e68c54bfa9d7f086acf",
+      "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0",
+      "bindingDigest": "778354e06800247ca8148816e650cf9436c997e835fd171be8fe1cf5de9302a9",
+      "classification": "conditional-equivalence",
+      "assumptions": [
+        "The position is a safe integer.",
+        "Roles form an ordinary dense array without extra indexed or inherited properties, getters or proxies."
+      ],
+      "reasoning": "The sole extra read is roles[-1], which is absent.",
+      "evidence": {
+        "Theorems.fst": "6ec9bfdde3cf693a744ee6850fc54bf37e493cbba9778343db673722bde94c9b"
+      }
+    },
+    {
+      "id": "073be8bc4c7dda965a2cee9d",
+      "sourceDigest": "3f0426d6d7ff31e1dc5b71b1becc4ab207eded2950161a53e1c6e4917d1989e0",
+      "bindingDigest": "778354e06800247ca8148816e650cf9436c997e835fd171be8fe1cf5de9302a9",
+      "classification": "conditional-equivalence",
+      "assumptions": [
+        "The position is a safe integer.",
+        "Roles form an ordinary dense array without extra indexed or inherited properties, getters or proxies."
+      ],
+      "reasoning": "Only the terminal position is added. roles[length] is absent.",
+      "evidence": {
+        "Theorems.fst": "6ec9bfdde3cf693a744ee6850fc54bf37e493cbba9778343db673722bde94c9b"
+      }
+    }
+  ]
+}

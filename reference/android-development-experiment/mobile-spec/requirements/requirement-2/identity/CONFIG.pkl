@@ -1,0 +1,58 @@
+import "../../../CONFIG.pkl" as platform
+
+targets {
+  ["ios-testing-tca"] {
+    source = "../../../../../development/core/testing"
+    revision = platform.baseline
+    packages = new Listing { "mobile/ios/VisarisInspect/Application" }
+    product = "VisarisInspectApplication"
+    legacy = true
+    backend = "swift"
+    adapter = "Bindings.swift"
+    fixtureKeyStore = "KeyStore.swift"
+    fixtureSessionStore = "SessionStore.swift"
+    records {
+      ActivationInput = new Listing { "authority"; "restore"; "project" }
+      Authorization = new Listing { "active"; "owner"; "identityUntil"; "sessionUntil"; "status"; "replyAt"; "subject" }
+      AuthorizationResult = new Listing { "supplied"; "failure"; "calls"; "refresh"; "retained"; "deadline"; "workspace"; "reusable" }
+      ProviderInput = new Listing { "omit"; "claims"; "healthy" }
+      ProviderResult = new Listing { "healthySubject"; "healthyExpiry"; "error" }
+      Login = new Listing { "actions" }
+      Interaction = new Listing { "kind"; "value" }
+      Form = new Listing { "button"; "email"; "password"; "showPassword"; "replacementHint"; "pending"; "message"; "request" }
+      Access = new Listing { "credential"; "workspace"; "expired"; "activations"; "action"; "departureError" }
+      Route = new Listing { "launch"; "activations"; "requested"; "screens"; "message"; "signedOut" }
+      Memberships = new Listing { "members"; "choose"; "steps" }
+      WorkspaceStep = new Listing { "command"; "enabled"; "index" }
+      Member = new Listing { "project"; "stage" }
+      Settings = new Listing { "selected"; "prepared"; "projects"; "labels"; "afterTabs"; "chooser"; "tabs"; "firstTab"; "lastTab"; "roles"; "marked"; "user"; "visibleOptions" }
+    }
+    fields {
+      ["Login.actions"] = "Interaction"
+      ["Interaction.kind"] = ".case"
+      ["Access.credential"] = ".case"
+      ["Access.workspace"] = ".case"
+      ["Access.action"] = ".case"
+      ["Memberships.steps"] = "WorkspaceStep"
+      ["WorkspaceStep.command"] = ".case"
+      ["Memberships.members"] = "Member"
+    }
+    bindings {
+      accountActivation { export = "observeActivation"; input = "ActivationInput"; output = "Bool"; async = true }
+      authorize { export = "authorize"; input = "Authorization"; output = "AuthorizationResult"; async = true }
+      provider { export = "observeProvider"; input = "ProviderInput"; output = "ProviderResult"; async = true }
+      login { export = "observeLogin"; input = "Login"; output = "Form"; async = true }
+      access { export = "observeAccess"; input = "Access"; output = "Route"; async = true }
+      membership { export = "observeMembership"; input = "Memberships"; output = "Settings"; async = true }
+    }
+    mutations = new Listing {
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Configuration/ConfigurationRuntime.swift"; export = "observeActivation" }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Session/SessionClient.swift"; export = "authorize" }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Session/CognitoIdentityClient.swift"; export = "observeProvider" }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Session/SessionTokenClaims.swift"; export = "observeProvider" }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Session/LoginFeature.swift"; export = "observeLogin" }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/AppFeature.swift"; export = "observeAccess" }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/WorkspaceFeature.swift"; export = "observeMembership" }
+    }
+  }
+}

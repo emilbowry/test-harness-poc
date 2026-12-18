@@ -1,0 +1,24 @@
+amends "../CONFIG.pkl"
+id = "24.6"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Shared Swift"
+    test = 0
+    production = new Production {
+      accountFormat = module.targets["dev"].accountFormat
+      adapter = "support/adapters/regression/workspaceSwitch.mts"
+      operations {
+        ["workspace"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/WorkspaceFeature.swift"; export = "WorkspaceFeature"; kind = "command" }
+        ["select"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/WorkspaceFeature.swift"; export = "select"; kind = "command" }
+        ["preparation"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/WorkspacePreparation.swift"; export = "WorkspacePreparation"; kind = "command" }
+        ["activate"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/WorkspacePreparation.swift"; export = "activate"; kind = "command" }
+        ["interest"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Runtime/WorkerObservationInterest.swift"; export = "lease"; kind = "command" }
+        ["repository"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Runtime/WorkerLocalDataRepository.swift"; export = "WorkerLocalDataRepository"; kind = "command" }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "lines": {
+    "async": true,
+    "export": "observeLines",
+    "input": "Stream",
+    "output": "String"
+  },
+  "retry": {
+    "async": true,
+    "export": "observeRetry",
+    "input": "Subscription",
+    "output": "Retry"
+  }
+}

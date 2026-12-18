@@ -1,0 +1,187 @@
+{
+  "name": "identity",
+  "requirements": [
+    "2.1.1",
+    "2.1.2",
+    "2.1.3",
+    "2.1.8",
+    "2.1.9",
+    "2.2.1",
+    "2.2.2",
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.2.7",
+    "2.2.8",
+    "2.2.9",
+    "2.2.10",
+    "2.2.11",
+    "2.3.2",
+    "2.3.3",
+    "2.3.4",
+    "2.3.5",
+    "2.3.6",
+    "2.4.1",
+    "2.4.8",
+    "2.4.10",
+    "2.4.11",
+    "2.4.12",
+    "2.5.2",
+    "2.5.3",
+    "2.5.4",
+    "2.5.5",
+    "2.7.1",
+    "2.7.2",
+    "2.7.3",
+    "2.7.4",
+    "2.7.7",
+    "2.7.10",
+    "2.8.5",
+    "2.8.6",
+    "2.8.7",
+    "2.9.1",
+    "2.9.5",
+    "2.9.9",
+    "2.9.10",
+    "2.9.13",
+    "2.10.1",
+    "2.10.3",
+    "2.10.5",
+    "2.11.1",
+    "2.11.2",
+    "2.11.3",
+    "2.11.4",
+    "2.11.6",
+    "2.11.7",
+    "2.11.8",
+    "2.11.9",
+    "2.11.10",
+    "2.11.11",
+    "2.11.12",
+    "2.12.6",
+    "2.12.7",
+    "10.1.1",
+    "10.1.2",
+    "10.1.3"
+  ],
+  "modules": [
+    "Login",
+    "Entry",
+    "Provider",
+    "Renewal",
+    "Authority",
+    "Suite"
+  ],
+  "counts": {
+    "login": 12,
+    "access": 17,
+    "membership": 8,
+    "provider": 7,
+    "authorize": 24,
+    "accountActivation": 4
+  },
+  "wording": "6cde854099bb720fc57262655e42437c4f96b024c242b90bd70f41267252c728",
+  "specMutations": [
+    {
+      "module": "Login",
+      "definition": "step",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Login",
+      "definition": "valid",
+      "layer": "law"
+    },
+    {
+      "module": "Login",
+      "definition": "answer",
+      "layer": "witness"
+    },
+    {
+      "module": "Entry",
+      "definition": "recovery",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Entry",
+      "definition": "valid",
+      "layer": "law"
+    },
+    {
+      "module": "Entry",
+      "definition": "answer",
+      "layer": "witness"
+    },
+    {
+      "module": "Suite",
+      "definition": "fallback",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Suite",
+      "definition": "valid",
+      "layer": "law"
+    },
+    {
+      "module": "Suite",
+      "definition": "answer",
+      "layer": "witness"
+    },
+    {
+      "module": "Provider",
+      "definition": "missing",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Provider",
+      "definition": "valid",
+      "layer": "law"
+    },
+    {
+      "module": "Provider",
+      "definition": "paired",
+      "layer": "witness"
+    },
+    {
+      "module": "Renewal",
+      "definition": "visible",
+      "layer": "law"
+    },
+    {
+      "module": "Renewal",
+      "definition": "kept",
+      "layer": "law"
+    },
+    {
+      "module": "Renewal",
+      "definition": "renew",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Renewal",
+      "definition": "valid_reply",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Renewal",
+      "definition": "response",
+      "layer": "witness"
+    },
+    {
+      "module": "Authority",
+      "definition": "roles",
+      "layer": "law"
+    },
+    {
+      "module": "Authority",
+      "definition": "allowed",
+      "layer": "law"
+    },
+    {
+      "module": "Authority",
+      "definition": "rejected",
+      "layer": "witness"
+    }
+  ]
+}

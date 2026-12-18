@@ -1,0 +1,14 @@
+{
+  "breakdown": {
+    "export": "breakdown",
+    "file": "Bindings.mjs"
+  },
+  "editor": {
+    "export": "editor",
+    "file": "Bindings.mjs"
+  },
+  "groupDraft": {
+    "export": "groupDraft",
+    "file": "Bindings.mjs"
+  }
+}

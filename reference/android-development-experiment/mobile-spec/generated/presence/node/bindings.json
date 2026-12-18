@@ -1,0 +1,10 @@
+{
+  "describe": {
+    "export": "describe",
+    "module": "@example/presence"
+  },
+  "negate": {
+    "export": "negate",
+    "module": "@example/presence"
+  }
+}

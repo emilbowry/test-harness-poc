@@ -1,0 +1,18 @@
+[
+  {"case": "describe/omitted", "id": "presence/describe/omitted", "law": "describe", "requirements": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "describe/undefined", "id": "presence/describe/undefined", "law": "describe", "requirements": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "describe/null", "id": "presence/describe/null", "law": "describe", "requirements": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "describe/zero", "id": "presence/describe/zero", "law": "describe", "requirements": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "describe/positive", "id": "presence/describe/positive", "law": "describe", "requirements": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "describe/negative", "id": "presence/describe/negative", "law": "describe", "requirements": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "describe/upper", "id": "presence/describe/upper", "law": "describe", "requirements": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "describe/lower", "id": "presence/describe/lower", "law": "describe", "requirements": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "negate/omitted", "id": "presence/negate/omitted", "law": "negate", "requirements": ["2.1", "2.2", "2.3", "2.4"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "negate/undefined", "id": "presence/negate/undefined", "law": "negate", "requirements": ["2.1", "2.2", "2.3", "2.4"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "negate/null", "id": "presence/negate/null", "law": "negate", "requirements": ["2.1", "2.2", "2.3", "2.4"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "negate/zero", "id": "presence/negate/zero", "law": "negate", "requirements": ["2.1", "2.2", "2.3", "2.4"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "negate/positive", "id": "presence/negate/positive", "law": "negate", "requirements": ["2.1", "2.2", "2.3", "2.4"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "negate/negative", "id": "presence/negate/negative", "law": "negate", "requirements": ["2.1", "2.2", "2.3", "2.4"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "negate/upper", "id": "presence/negate/upper", "law": "negate", "requirements": ["2.1", "2.2", "2.3", "2.4"], "suite": "presence", "targets": {"node": "cases.test.mjs"}},
+  {"case": "negate/lower", "id": "presence/negate/lower", "law": "negate", "requirements": ["2.1", "2.2", "2.3", "2.4"], "suite": "presence", "targets": {"node": "cases.test.mjs"}}
+]

@@ -1,0 +1,168 @@
+# Finding and opening work
+
+<requirements>
+- 3. The worker workspace shall let the worker find and open inspections within the active membership.
+    - 3.1. The Work tab shall prepare a wizard for the current project and role.
+        - 3.1.1. When the worker starts a fresh selection, the wizard shall offer choices from the project publication current at the start of that selection.
+        - 3.1.2. If the project default is missing, the wizard shall withhold new catalogue choices until an authorised publication is available.
+        - 3.1.3. If preparation fails, the wizard shall display the failure with Retry.
+        - 3.1.4. When an unprepared wizard reappears or comes online, the wizard shall retry preparation.
+        - 3.1.5. While initial configuration remains unavailable, the wizard shall keep the recovery choice available through unrelated work changes.
+        - 3.1.6. When the project default changes during selection, the wizard shall keep its captured catalogue for the current path.
+        - 3.1.7. When Work or Work History first appears, the workspace shall show work appropriate to the current membership and connectivity in both tabs.
+        - 3.1.8. When connectivity or local work changes or a workspace option changes, the workspace shall update both eligible lists.
+        - 3.1.9. While a final selection is opening, the wizard shall keep the selected target unchanged across connectivity and work updates.
+        - 3.1.10. When a newer selection supersedes a pending one, the wizard shall prevent a late success or failure from changing the current choices or showing an obsolete error.
+        - 3.1.11. If an ordinary recalculation fails, the wizard shall retain its previous presentation with an error and Retry.
+        - 3.1.12. When the worker retries a failed refresh, the wizard shall restore the still-valid choices without starting checkout.
+    - 3.2. The wizard shall restrict available paths to the worker's role.
+        - 3.2.1. Where the initial role has a project catalogue, the wizard shall offer its permitted paths regardless of connection or the completed-work option.
+        - 3.2.2. Where the worker has a later role or no catalogue is available, the wizard shall offer only existing current workflows.
+        - 3.2.3. While using existing workflows only, the wizard shall include every available workflow in progress for the worker's role.
+        - 3.2.4. While using existing workflows only, the wizard shall include local completed current workflows exactly when Show completed workflows is effective.
+        - 3.2.5. While using existing workflows only, the wizard shall exclude remote completed workflows.
+        - 3.2.6. The wizard shall exclude closed history as a source of current work.
+        - 3.2.7. The wizard shall distinguish inspection views that share the same physical target.
+    - 3.3. The configured paths shall follow the captured catalogue.
+        - 3.3.1. The wizard shall offer view dimensions in their declared order before hierarchy steps.
+        - 3.3.2. The wizard shall retain a dimension value in catalogue order if a permitted entry domain omits that dimension or contains the value.
+        - 3.3.3. The wizard shall offer only paths from the authorised project root to a dispatch target along permitted relationships.
+        - 3.3.4. The wizard shall exclude paths that revisit an ancestor.
+        - 3.3.5. When an entity supplies its own choices of a kind, the wizard shall omit inherited choices of that kind even if the supplied list is empty.
+        - 3.3.6. The wizard shall restrict children to those whose term, type and relationship all permit the selected view.
+        - 3.3.7. Where the configured Area selection designates a cab, the wizard shall offer only the distinct first and last eligible dispatch siblings in their configured order.
+        - 3.3.8. The wizard shall combine next choices only from paths matching all earlier stages and selections in order.
+        - 3.3.9. When next choices have the same stage and identity, the wizard shall keep only the first occurrence.
+        - 3.3.10. The wizard shall label each entity by its semantic name with the nominal identifier and then the entity identifier as fallbacks.
+        - 3.3.11. Where a configured parent supplies child order, the wizard shall list ranked choices in that order before unranked choices.
+        - 3.3.12. Where no parent order applies, the wizard shall preserve source order.
+    - 3.4. The wizard shall let the worker narrow the choices at the current step.
+        - 3.4.1. While choices exist before filtering, the wizard shall identify the current step with a search field.
+        - 3.4.2. When the worker types a search, the wizard shall immediately filter option labels by a localised case-insensitive substring.
+        - 3.4.3. The wizard shall ignore surrounding whitespace and newlines in a search.
+        - 3.4.4. When the search is blank, the wizard shall restore all current choices in their original order.
+        - 3.4.5. If no label matches a search among available choices, the wizard shall display a search-specific empty result.
+        - 3.4.6. If no choice is eligible before searching, the wizard shall show role guidance without a search field.
+        - 3.4.7. If no current stage exists, the wizard shall display Nothing to select.
+        - 3.4.8. The wizard shall leave the selection path and checkout state unchanged by search alone.
+        - 3.4.9. When a search among available options yields no matches, the wizard shall keep the query available for revision or clearing.
+    - 3.5. The wizard shall let the worker advance and revise the selection path.
+        - 3.5.1. When the worker taps an option, the wizard shall clear the search.
+        - 3.5.2. When the worker taps an available choice, the wizard shall select exactly the displayed target even if another choice shares its label.
+        - 3.5.3. If a tapped option is no longer eligible, the wizard shall show the remaining valid path without opening an inspection.
+        - 3.5.4. While a single option remains with a matching path that continues beyond it, the wizard shall advance through that option automatically.
+        - 3.5.5. Where every matching path accepting a sole option ends there, the wizard shall require a deliberate final choice.
+        - 3.5.6. Where the provisional project lifecycle profile applies, the step indicator shall include the project step exactly when Show project selection is effective.
+        - 3.5.7. Where the provisional project lifecycle profile applies, the step indicator shall omit subproject stages without removing their path selections.
+        - 3.5.8. The wizard shall preserve underlying eligibility when an indicator is hidden.
+        - 3.5.9. When the worker returns to the first completed stage of the full path, the wizard shall start a fresh selection.
+        - 3.5.10. When the worker returns to a later completed stage, the wizard shall display that stage for revision with earlier choices intact even if only one option remains.
+        - 3.5.11. When the worker goes back to a completed step, the wizard shall clear the search.
+        - 3.5.12. When recalculating an existing path, the wizard shall retain the longest consecutive prefix matching stage and choice identity.
+        - 3.5.13. When an ordinary refresh leaves the current step unchanged, the wizard shall retain its search.
+        - 3.5.14. When the current step changes, the wizard shall clear the search.
+        - 3.5.15. The step indicator shall distinguish completed, current and future positions.
+        - 3.5.16. The step indicator shall provide a return action for every visible completed position with a value.
+        - 3.5.17. When a search narrows several available choices to one result, the wizard shall wait for the worker to choose that result.
+    - 3.6. The Work History tab shall separate inspections by availability and progress for the worker.
+        - 3.6.1. The Work History tab shall include locally held work with its stored configuration.
+        - 3.6.2. While online, the Work History tab shall include available remote observations only for workflow identifiers absent locally.
+        - 3.6.3. While offline, the Work History tab shall omit online-only offers.
+        - 3.6.4. The Work History tab shall distinguish a nonempty current view from retained closed evidence even for the same workflow identifier.
+        - 3.6.5. The Work History tab shall classify a current view as in progress exactly when its phase matches the worker's configured role index.
+        - 3.6.6. The Work History tab shall classify every other local current view as Completed.
+        - 3.6.7. The Work History tab shall list a remote completed current view exactly when Show online work signed off is effective and the account's contribution set contains its identifier.
+        - 3.6.8. The Work History tab shall list retained local closed evidence under Closed.
+        - 3.6.9. The Work History tab shall order groups as Available Offline, Available Online, Completed and Closed.
+        - 3.6.10. The Work History tab shall order each group by ascending workflow identifier within local then remote entries.
+        - 3.6.11. If a reload fails, the Work History tab shall retain the available rows with a load error separate from any action error.
+        - 3.6.12. When Work History opens, the workspace shall show changes to local availability made since the previous visit.
+        - 3.6.13. If an online contribution lookup fails, the workspace shall keep eligible local history accessible.
+        - 3.6.14. When the account's contribution history changes, the workspace shall reflect the new eligibility of online completed entries without requiring a relaunch.
+    - 3.7. The history row shall identify the inspection view it opens.
+        - 3.7.1. The row title shall show the final three hierarchy labels or all available labels if fewer in root-to-target order.
+        - 3.7.2. The row shall show captured view values in order using their semantic names when available.
+        - 3.7.3. The row shall show the earliest witnessed root timestamp for that view with its nonempty witness when available.
+        - 3.7.4. Where the phase resolves to a configured role, the stage label shall show that role.
+        - 3.7.5. Where the view is closed or the phase equals the number of roles, the stage label shall show Closed.
+        - 3.7.6. If a different phase cannot be resolved, the stage label shall show Unknown phase.
+        - 3.7.7. The row shall show a Local badge exactly for locally held Completed or Closed entries.
+        - 3.7.8. If the inspection view lacks a witnessed root timestamp, the row shall identify the opening as still initialising.
+    - 3.8. The Work History tab shall apply availability, stage and text filters together.
+        - 3.8.1. When a fresh worker opens Work History, the filters shall start at All work, All stages and empty search.
+        - 3.8.2. When the worker chooses Available Offline, the list shall admit only locally held work in progress.
+        - 3.8.3. When the worker chooses Available Online, the list shall admit only online-only work in progress.
+        - 3.8.4. When the worker chooses Completed, the list shall admit only Completed and Closed entries.
+        - 3.8.5. The stage menu shall offer all distinct nonempty stage labels from the unfiltered rows in sorted order.
+        - 3.8.6. When a specific stage is selected, the list shall require an exact stage label match.
+        - 3.8.7. The search shall ignore surrounding whitespace and newlines.
+        - 3.8.8. Where the search is nonblank, the list shall require a localised case-insensitive substring in the title, stage or any individual metadata part.
+        - 3.8.9. When the worker changes or clears one filter, the list shall update locally without changing the others.
+        - 3.8.10. When a refresh completes after a filter or search change, the list shall show the refreshed rows matching the worker's current restrictions.
+        - 3.8.11. If both in-progress groups are empty and the worker has not restricted availability to Completed, the list shall report a single empty in-progress result.
+        - 3.8.12. Where availability is All work or Completed, the list shall report the Completed result separately even when only Closed entries remain.
+        - 3.8.13. When no Closed entries qualify, the list shall omit the Closed group.
+        - 3.8.14. When availability is restricted or a stage is selected, the history view shall indicate an active filter independently of the text search.
+    - 3.9. The wizard shall resolve a deliberate final choice to at most one inspection.
+        - 3.9.1. If the chosen path is incomplete, the wizard shall withhold checkout.
+        - 3.9.2. When a complete configured path has no known current workflow, the wizard shall target a fresh inspection for that hierarchy and view.
+        - 3.9.3. When an existing-only path is completed, the wizard shall target its selected workflow.
+        - 3.9.4. When a complete configured path matches a current workflow at phase zero, the wizard shall target that workflow.
+        - 3.9.5. When a configured path matches local work at another phase with multiple distinct current witnessed root occurrences, the wizard shall target that workflow.
+        - 3.9.6. If a known current workflow fails the configured opening conditions, the wizard shall retain the path with role guidance and no checkout.
+        - 3.9.7. The wizard shall withhold checkout on refresh alone.
+        - 3.9.8. While an opening request is pending for a visible final option, the wizard shall identify which option is opening.
+    - 3.10. The Work History tab shall open the selected workflow and evidence view.
+        - 3.10.1. If a selected entry has disappeared or represents nonlocal closed history, the Work History tab shall leave the current inspection unchanged.
+        - 3.10.2. When the worker selects the active workflow and evidence view again, the workspace shall show Work with the existing inspection and return route intact.
+        - 3.10.3. When the worker opens a different available entry, the workspace shall open its captured hierarchy and view in Work.
+        - 3.10.4. When the worker opens a Closed entry, the workspace shall present the retained closed evidence read-only.
+        - 3.10.5. When a later choice or connection change supersedes a history opening, the workspace shall prevent late success or failure from replacing the current destination or error.
+        - 3.10.6. When a valid history entry is chosen, the Work History tab shall clear the previous action error.
+        - 3.10.7. When the worker selects a history entry for opening, the history view shall identify the selected entry before the opening result arrives.
+    - 3.11. The loading screen shall keep the chosen target stable during checkout.
+        - 3.11.1. The loading screen shall identify the selected hierarchy and view.
+        - 3.11.2. While loading or awaiting Retry, the screen shall prevent inspection edits.
+        - 3.11.3. When the loading screen first appears, the workspace shall attempt to open the selected target once under the current connection conditions.
+        - 3.11.4. If the attempt fails, the screen shall retain the target with an explanation and Retry.
+        - 3.11.5. When the worker retries a stopped failed attempt, the workspace shall retry the same target with the latest connection state.
+        - 3.11.6. The workspace shall prevent additional attempts from tab revisits or connectivity changes alone.
+        - 3.11.7. When the worker leaves or replaces a loading screen, the workspace shall prevent a late result from reopening the inspection or displaying an obsolete failure.
+    - 3.12. The workspace shall validate fresh inspection admission.
+        - 3.12.1. The workspace shall require one permitted value per view dimension matching at least one complete domain where domains are supplied.
+        - 3.12.2. The workspace shall require an admissible root and child sequence through the configured dispatch entity.
+        - 3.12.3. If the attempt starts offline, the workspace shall explain the need to connect before initialisation without admitting local work.
+        - 3.12.4. When an eligible attempt starts online, the workspace shall retain the local opening with its checkout request.
+        - 3.12.5. While membership remains unconfirmed, the workspace shall withhold decisions and sign-off even when the provisional inspection is visible.
+        - 3.12.6. When a new inspection starts for a previously closed path, the workspace shall keep earlier closed evidence separate from current work.
+    - 3.13. The workspace shall open an existing inspection according to membership and local availability.
+        - 3.13.1. The workspace shall exclude closed history, unconfigured roles, other phases and the worker's current signed-off occurrence from membership requests.
+        - 3.13.2. When an eligible nonmember opens existing work, the workspace shall keep the join request eligible for delivery even if the local copy or connection is unavailable.
+        - 3.13.3. When a matching local record exists, the workspace shall use it without waiting for a membership acknowledgement.
+        - 3.13.4. If the attempt starts offline without a matching local record, the workspace shall report that the copy is unavailable.
+        - 3.13.5. While an online opening awaits a missing inspection, the workspace shall open the matching copy on arrival if the worker is still waiting.
+        - 3.13.6. When the worker leaves the wait, the workspace shall keep the current route unchanged if the missing copy arrives later.
+    - 3.14. The workspace shall return the worker to the route used to enter the inspection.
+        - 3.14.1. When the worker leaves a loading or ready inspection, the workspace shall preserve committed work without reopening it on late completion.
+        - 3.14.2. When returning from a wizard opening, the wizard shall rebuild the original valid path excluding its final choice even after a vehicle change.
+        - 3.14.3. When the wizard returns from an inspection, the wizard shall clear the search.
+        - 3.14.4. When returning from a history opening, the workspace shall select Work History.
+        - 3.14.5. If the return calculation fails, the wizard shall show a blank presentation with the failure and Retry.
+        - 3.14.6. If the return calculation fails after opening from history, the Work History tab shall display the action failure.
+    - 3.15. The Work History tab shall protect the scope of local removal.
+        - 3.15.1. Where a local current entry contains saved drafts, the row shall offer Clear Saved.
+        - 3.15.2. Where a local closed entry exists, the row shall offer Remove Local Copy.
+        - 3.15.3. When the worker invokes either action, the Work History tab shall request explicit confirmation for the selected row title and identity.
+        - 3.15.4. When the worker cancels, the Work History tab shall leave stored work unchanged.
+        - 3.15.5. If the confirmed entry has disappeared or changed between current and closed, the app shall leave work of the other kind untouched.
+        - 3.15.6. When Clear Saved completes on current work, the app shall delete only saved drafts for that workflow.
+        - 3.15.7. When Remove Local Copy completes, the app shall remove the local closed view without deleting service records.
+        - 3.15.8. When a current view shares the removed closed view's identifier, the app shall preserve the current inspection including its saved drafts.
+        - 3.15.9. The app shall retain any photograph still referenced by other local work.
+        - 3.15.10. When local removal completes, the Work History tab shall reflect the remaining work under the current filters.
+        - 3.15.11. If local removal or subsequent photo cleanup fails, the Work History tab shall report the action error.
+        - 3.15.12. When the worker confirms removal after the same path has reopened, the app shall preserve the new inspection and its evidence.
+        - 3.15.13. When initiating a local removal, the history view shall require deliberate selection of Clear Saved or Remove Local Copy before asking for confirmation.
+</requirements>
+
+The cab restriction is a configured exception under FORGE-267. Project-step visibility follows the provisional FORGE-250 profile. See the [selection rationale](COMMENTARY.md#configuration-and-history).

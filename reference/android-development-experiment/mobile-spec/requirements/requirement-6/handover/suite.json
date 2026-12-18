@@ -1,0 +1,91 @@
+{
+  "requirements": [
+    "6.8.1",
+    "6.8.2",
+    "6.8.3",
+    "6.8.4",
+    "6.8.5",
+    "6.8.6",
+    "6.8.7",
+    "6.8.8",
+    "6.8.9",
+    "6.9.1",
+    "6.9.2",
+    "6.9.3",
+    "6.9.4",
+    "6.9.5",
+    "6.9.6",
+    "6.9.7",
+    "6.9.11",
+    "6.9.12",
+    "6.9.15",
+    "6.9.17",
+    "6.9.19"
+  ],
+  "imports": {
+    "Phase": "../phase/Phase.fst",
+    "Policy": "../policy/Policy.fst",
+    "Packet": "../../requirement-7/delivery/Packet.fst",
+    "Pin": "../policy/Pin.fst"
+  },
+  "modules": [
+    "Phase",
+    "Policy",
+    "Pin",
+    "Packet",
+    "Handover",
+    "Suite"
+  ],
+  "counts": {
+    "admitContributions": 80,
+    "settle": 36
+  },
+  "wording": "190ab3a2a71daa8ab46dbe6ccfda04e4275aaffe124aa458a369e63a6c57854a",
+  "specMutations": [
+    {
+      "module": "Handover",
+      "definition": "weight",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Handover",
+      "definition": "effect_of",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Handover",
+      "definition": "join",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Handover",
+      "definition": "membership",
+      "layer": "law"
+    },
+    {
+      "module": "Handover",
+      "definition": "evidence_law",
+      "layer": "law"
+    },
+    {
+      "module": "Handover",
+      "definition": "settlement",
+      "layer": "law"
+    },
+    {
+      "module": "Handover",
+      "definition": "expect",
+      "layer": "witness"
+    },
+    {
+      "module": "Handover",
+      "definition": "conclude",
+      "layer": "witness"
+    },
+    {
+      "module": "Handover",
+      "definition": "item_after",
+      "layer": "vocabulary"
+    }
+  ]
+}

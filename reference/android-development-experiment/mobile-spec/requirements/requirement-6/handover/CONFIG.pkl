@@ -1,0 +1,36 @@
+import "../../../targets/testing-javascript.pkl" as testing
+
+testClass = "integration"
+targets {
+  node = (testing.localData) {
+    adapter = "Bindings.mjs"
+    resources = new Listing {
+      "requirements/requirement-6/handover/Storage.mjs"
+      "requirements/requirement-6/handover/Commands.lua"
+      "requirements/requirement-7/relational/Ports.mjs"
+      "requirements/requirement-7/relational/sample.json"
+    }
+    dependencies {
+      ["@opentelemetry/api"] = "CONFORMANCE_OTEL"
+    }
+    extraSources = new Listing {
+      "libraries/services-shared/work-hot-store/src"
+      "libraries/services-shared/work-archive-store/src/work-archive-store.ts"
+      "libraries/services-shared/workflow-runtime/src"
+      "libraries/services-shared/workflow-observation/src"
+      "libraries/services-shared/telemetry/src/index.ts"
+      "libraries/services-shared/workflow-cohort-settlement/src/index.ts"
+      "libraries/data-model/applied/workflow/settlement/src/boundary.ts"
+    }
+    bindings {
+      settle { file = "Bindings.mjs"; export = "settle" }
+      admitContributions { file = "Bindings.mjs"; export = "admitContributions" }
+    }
+    mutations = new Listing {
+      new { file = "libraries/services-shared/work-hot-store/src/store.ts"; export = "ValkeyHotStore"; includeHelpers = true; operations = new Listing { "admitContributions"; "settle" } }
+      new { file = "libraries/services-shared/work-archive-store/src/work-archive-store.ts"; export = "S3WorkArchiveStore"; includeHelpers = true; operations = new Listing { "settle" } }
+      new { file = "libraries/services-shared/workflow-cohort-settlement/src/index.ts"; export = "signOffWorkflowMember"; includeHelpers = true; operations = new Listing { "settle" } }
+      new { file = "libraries/data-model/applied/workflow/settlement/src/boundary.ts"; export = "createBoundaryDatum"; includeHelpers = true; operations = new Listing { "settle" } }
+    }
+  }
+}

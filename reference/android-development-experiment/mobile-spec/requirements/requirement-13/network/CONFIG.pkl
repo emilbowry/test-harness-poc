@@ -1,0 +1,76 @@
+import "../../../targets/testing-javascript.pkl" as testing
+
+targets {
+  node = (testing.localData) {
+    adapter = "Bindings.mjs"
+    resources = new Listing {
+      "requirements/requirement-6/handover/Storage.mjs"
+    }
+    dependencies {
+      ["@opentelemetry/api"] = "CONFORMANCE_OTEL"
+    }
+    extraSources = new Listing {
+      "services/administrative-archive-delivery/src/handler.ts"
+      "services/workflow-lambda/src/handler.ts"
+      "services/current-account/src/index.ts"
+      "libraries/services-shared/work-photo-store/src"
+      "libraries/services-shared/workflow-runtime/src/cold-access.ts"
+      "libraries/services-shared/account-directory/src"
+      "libraries/services-shared/lambda-environment/src"
+      "libraries/services-shared/api-gateway-boundary/src"
+      "libraries/services-shared/configuration-authoring/src"
+      "libraries/services-shared/captured-configuration-store-s3/src"
+      "libraries/services-shared/work-archive-store/src/work-archive-store.ts"
+      "libraries/services-shared/work-hot-store/src"
+      "libraries/services-shared/workflow-observation/src"
+      "libraries/services-shared/workflow-runtime/src/partial-workflow.ts"
+      "libraries/services-shared/telemetry/src/index.ts"
+    }
+    bindings {
+      archiveLinks { file = "Bindings.mjs"; export = "archiveLinks" }
+      workHistory { file = "Bindings.mjs"; export = "workHistory" }
+      currentAccount { file = "Bindings.mjs"; export = "currentAccount" }
+      workerCapacity { file = "Bindings.mjs"; export = "workerCapacity" }
+      leaseScope { file = "Bindings.mjs"; export = "leaseScope" }
+      observationFrames { file = "Bindings.mjs"; export = "observationFrames" }
+      leaseAccess { file = "Bindings.mjs"; export = "leaseAccess" }
+      leaseIsolation { file = "Bindings.mjs"; export = "leaseIsolation" }
+      leaseResume { file = "Bindings.mjs"; export = "leaseResume" }
+      gatewayClaims { file = "Bindings.mjs"; export = "gatewayClaims" }
+      gatewayPagination { file = "Bindings.mjs"; export = "gatewayPagination" }
+      emissionScheduling { file = "Bindings.mjs"; export = "emissionScheduling" }
+      publicationLifecycle { file = "Bindings.mjs"; export = "publicationLifecycle" }
+      archiveDelivery { file = "Bindings.mjs"; export = "archiveDelivery" }
+      observationControl { file = "Bindings.mjs"; export = "observationControl" }
+    }
+    mutations = new Listing {
+      new { file = "services/administrative-archive-delivery/src/handler.ts"; export = "createHandler"; includeHelpers = true; operations = new Listing { "archiveLinks" } }
+      new { file = "services/workflow-lambda/src/handler.ts"; export = "createContributionHistoryHandler"; includeHelpers = true; operations = new Listing { "workHistory" } }
+      new { file = "libraries/services-shared/work-photo-store/src/index.ts"; export = "WorkPhotoStore"; includeHelpers = true; operations = new Listing { "archiveLinks" } }
+      new { file = "libraries/services-shared/captured-configuration-store-s3/src/index.ts"; export = "S3PinnedConfigurationStore"; includeHelpers = true; operations = new Listing { "archiveLinks" } }
+      new { file = "libraries/services-shared/workflow-runtime/src/cold-access.ts"; export = "ColdWorkAccess"; includeHelpers = true; operations = new Listing { "workHistory" } }
+      new { file = "libraries/services-shared/account-directory/src/index.ts"; export = "createCurrentAccountReader"; includeHelpers = true; operations = new Listing { "currentAccount" } }
+      new { file = "libraries/services-shared/account-directory/src/index.ts"; export = "createWorkerAccountAdmission"; includeHelpers = true; operations = new Listing { "workerCapacity" } }
+      new { file = "libraries/services-shared/account-directory/src/operations.ts"; export = "createAccountOperations"; includeHelpers = true; operations = new Listing { "workerCapacity" } }
+      new { file = "libraries/services-shared/api-gateway-boundary/src/identity.ts"; export = "validateGatewayIdentityClaims"; includeHelpers = true; operations = new Listing { "gatewayClaims" } }
+      new { file = "libraries/services-shared/api-gateway-boundary/src/index.ts"; export = "gatewayHandler"; includeHelpers = true; operations = new Listing { "gatewayClaims" } }
+      new { file = "libraries/services-shared/api-gateway-boundary/src/index.ts"; export = "boundedPageLimit"; includeHelpers = true; operations = new Listing { "gatewayPagination" } }
+      new { file = "libraries/services-shared/api-gateway-boundary/src/index.ts"; export = "decodeOpaquePageCursor"; includeHelpers = true; operations = new Listing { "gatewayPagination" } }
+      new { file = "libraries/emission-scheduling/src/index.ts"; export = "EmissionSchedule"; includeHelpers = true; operations = new Listing { "emissionScheduling" } }
+      new { file = "libraries/emission-scheduling/src/index.ts"; export = "missingProbability"; includeHelpers = true; operations = new Listing { "emissionScheduling" } }
+      new { file = "libraries/emission-scheduling/src/index.ts"; export = "witnessGap"; includeHelpers = true; operations = new Listing { "emissionScheduling" } }
+      new { file = "libraries/emission-scheduling/src/index.ts"; export = "transmissionRates"; includeHelpers = true; operations = new Listing { "emissionScheduling" } }
+      new { file = "libraries/emission-scheduling/src/index.ts"; export = "phaseTransitions"; includeHelpers = true; operations = new Listing { "emissionScheduling" } }
+      new { file = "libraries/emission-scheduling/src/index.ts"; export = "phaseReturnProbability"; includeHelpers = true; operations = new Listing { "emissionScheduling" } }
+      new { file = "libraries/emission-scheduling/src/index.ts"; export = "hotRepairPacketsPerSecond"; includeHelpers = true; operations = new Listing { "emissionScheduling" } }
+      new { file = "libraries/services-shared/configuration-authoring/src/global-configuration.ts"; export = "prepareGlobalConfigurationImport"; includeHelpers = true; operations = new Listing { "publicationLifecycle" } }
+      new { file = "libraries/services-shared/configuration-authoring/src/global-configuration.ts"; export = "publishGlobalConfigurationImport"; includeHelpers = true; operations = new Listing { "publicationLifecycle" } }
+      new { file = "libraries/services-shared/configuration-authoring/src/global-configuration.ts"; export = "downloadRootConfiguration"; includeHelpers = true; operations = new Listing { "publicationLifecycle" } }
+      new { file = "libraries/services-shared/captured-configuration-store-s3/src/global-configuration.ts"; export = "S3GlobalConfigurationStore"; includeHelpers = true; operations = new Listing { "publicationLifecycle" } }
+      new { file = "libraries/services-shared/work-archive-store/src/work-archive-store.ts"; export = "S3WorkArchiveStore"; includeHelpers = true; operations = new Listing { "archiveDelivery"; "archiveLinks"; "workHistory" } }
+      new { file = "libraries/services-shared/workflow-observation/src/control.ts"; export = "WorkflowObservationControl"; includeHelpers = true; operations = new Listing { "observationControl" } }
+      new { file = "libraries/services-shared/workflow-observation/src/stream.ts"; export = "ObservationStream"; includeHelpers = true; operations = new Listing { "leaseAccess"; "leaseIsolation"; "leaseResume"; "observationFrames" } }
+      new { file = "libraries/services-shared/workflow-observation/src/index.ts"; export = "WorkflowObservation"; includeHelpers = true; operations = new Listing { "leaseScope"; "leaseResume"; "observationFrames" } }
+    }
+  }
+}

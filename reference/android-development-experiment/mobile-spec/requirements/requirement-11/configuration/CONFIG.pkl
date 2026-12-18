@@ -1,0 +1,36 @@
+import "../../../CONFIG.pkl" as platform
+import "../../../targets/testing-javascript.pkl" as testing
+
+targets {
+  node = (testing.localData) {
+    expectedFail {
+      revision = platform.baseline
+      reason = "Excluded view labels and ambiguous nominal identities. See ../COMMENTARY.md"
+      count = 6
+      digest = "320dfa2045d8343cfa331d8260f5d2287fd3f2397f43d095d152ed02529a3072"
+    }
+    adapter = "Bindings.mjs"
+    extraSources = new Listing {
+      "libraries/services-shared/configuration-authoring/src/persisted-configuration.ts"
+    }
+    bindings {
+      validateContainment { file = "Bindings.mjs"; export = "validateContainment" }
+      evaluateProjection { file = "Bindings.mjs"; export = "evaluateProjection" }
+      scopeAndFlatten { file = "Bindings.mjs"; export = "scopeAndFlatten" }
+      configurationIdentity { file = "Bindings.mjs"; export = "configurationIdentityCheck" }
+    }
+    mutations = new Listing {
+      new { file = "libraries/services-shared/configuration-authoring/src/persisted-configuration.ts"; export = "parsePersistedGlobalConfiguration"; includeHelpers = true; operations = new Listing { "validateContainment" } }
+      new { file = "libraries/data-model/core/configuration/src/entity-graph.ts"; export = "admissibleChildren"; includeHelpers = true; operations = new Listing { "evaluateProjection" } }
+      new { file = "libraries/data-model/core/configuration/src/entity-graph.ts"; export = "resolveDispatchPath"; includeHelpers = true; operations = new Listing { "evaluateProjection" } }
+      new { file = "libraries/data-model/core/configuration/src/entity-graph.ts"; export = "constituentIndex"; includeHelpers = true; operations = new Listing { "evaluateProjection"; "scopeAndFlatten" } }
+      new { file = "libraries/data-model/core/configuration/src/work-configuration.ts"; export = "deriveScopedGlobalConfiguration"; includeHelpers = true; operations = new Listing { "scopeAndFlatten"; "configurationIdentity"; "validateContainment" } }
+      new { file = "libraries/data-model/core/configuration/src/work-configuration.ts"; export = "projectRuntimeConfiguration"; includeHelpers = true; operations = new Listing { "scopeAndFlatten"; "configurationIdentity"; "validateContainment" } }
+      new { file = "libraries/data-model/core/configuration/src/work-configuration.ts"; export = "accountInputsForScope"; includeHelpers = true; operations = new Listing { "scopeAndFlatten" } }
+      new { file = "libraries/data-model/core/configuration/src/policy.ts"; export = "workerRoleDisplayLabel"; includeHelpers = true; operations = new Listing { "scopeAndFlatten" } }
+      new { file = "libraries/data-model/core/configuration/src/identity.ts"; export = "configurationIdentity"; includeHelpers = true; operations = new Listing { "configurationIdentity" } }
+      new { file = "libraries/data-model/core/configuration/src/identity.ts"; export = "globalConfigurationIdentity"; includeHelpers = true; operations = new Listing { "configurationIdentity" } }
+      new { file = "libraries/data-model/core/configuration/src/identity.ts"; export = "legacyGlobalConfigurationIdentity"; includeHelpers = true; operations = new Listing { "configurationIdentity" } }
+    }
+  }
+}

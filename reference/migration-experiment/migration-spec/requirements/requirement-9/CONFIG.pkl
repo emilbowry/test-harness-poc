@@ -1,0 +1,41 @@
+amends "../../CONFIG.pkl"
+id = "9"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/placement/moveNew.mts"
+        operations {
+          ["surface"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; kind = "command" }
+          ["screen"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfacePresentationMapping.swift"; export = "WorkSurfacePresentationMapping"; kind = "command" }
+          ["projection"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "workSurface"; kind = "command" }
+          ["editor"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+          ["move"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorFeature.swift"; export = "moveLocationTapped"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/placement/moveNew.mts"
+        operations {
+          ["surface"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; kind = "command" }
+          ["screen"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/WorkSurfacePresentationMapping.swift"; export = "snapshot"; kind = "command" }
+          ["projection"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "workSurface"; kind = "command" }
+          ["editor"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+          ["move"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorSnapshot.swift"; export = "moveLocationTapped"; kind = "command" }
+        }
+      }
+    }
+  }
+}

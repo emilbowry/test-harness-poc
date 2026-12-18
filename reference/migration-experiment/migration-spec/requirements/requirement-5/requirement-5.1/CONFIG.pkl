@@ -1,0 +1,23 @@
+amends "../CONFIG.pkl"
+id = "5.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Services"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/review/status.mts"
+        operations {
+          ["reader"] { source = "libraries/services-shared/work-archive-store/src/work-archive-store.ts"; export = "createExactWorkArchiveReader" }
+          ["gateway"] { source = "libraries/services-shared/api-gateway-boundary/src/index.ts"; export = "gatewayHandler" }
+          ["handler"] { source = "services/administrative-archive-review/src/handler.ts"; export = "createHandler" }
+          ["reviews"] { source = "services/administrative-archive-review/src/review-store.ts"; export = "createReviewStore" }
+        }
+      }
+    }
+  }
+}

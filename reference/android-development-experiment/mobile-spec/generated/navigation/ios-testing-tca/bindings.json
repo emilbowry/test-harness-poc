@@ -1,0 +1,38 @@
+{
+  "historyFilters": {
+    "async": true,
+    "export": "filters",
+    "input": "FilterInput",
+    "output": "FilterScreen"
+  },
+  "historyNavigation": {
+    "async": true,
+    "export": "navigate",
+    "input": "HistoryInput",
+    "output": "HistoryScreen"
+  },
+  "historyRemoval": {
+    "async": true,
+    "export": "removeHistory",
+    "input": "CleanupInput",
+    "output": "CleanupResult"
+  },
+  "initialCheckout": {
+    "async": true,
+    "export": "checkout",
+    "input": "CheckoutInput",
+    "output": "CheckoutResult"
+  },
+  "spreadsheetSharing": {
+    "async": true,
+    "export": "share",
+    "input": "ShareInput",
+    "output": "ShareResult"
+  },
+  "wizardSearch": {
+    "async": true,
+    "export": "browse",
+    "input": "BrowseInput",
+    "output": "BrowseScreen"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "batchReview": {
+    "async": true,
+    "export": "batchReview",
+    "input": "ReviewSteps",
+    "output": "ReviewFrame"
+  },
+  "checkout": {
+    "async": true,
+    "export": "observeCheckout",
+    "input": "Checkout",
+    "output": "Retained"
+  },
+  "delivery": {
+    "async": true,
+    "export": "observeDelivery",
+    "input": "Delivery",
+    "output": "Outcome"
+  },
+  "rowDecision": {
+    "async": true,
+    "export": "rowDecision",
+    "input": "Taps",
+    "output": "RowResult"
+  },
+  "uploads": {
+    "async": true,
+    "export": "observeUploads",
+    "input": "Changes",
+    "output": "Uploads"
+  }
+}

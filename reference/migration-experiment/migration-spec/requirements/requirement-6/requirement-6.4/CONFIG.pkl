@@ -1,0 +1,20 @@
+amends "../CONFIG.pkl"
+id = "6.4"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Services"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/delivery/delivery.mts"
+        operations {
+          ["deliver"] { source = "libraries/services-shared/configuration-notifications/src/handoff-environment.ts"; export = "handoffDeliveryFromEnvironment" }
+        }
+      }
+    }
+  }
+}

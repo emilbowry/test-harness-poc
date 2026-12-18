@@ -1,0 +1,21 @@
+amends "../CONFIG.pkl"
+id = "4.3"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Infra"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/infra/lifecycle.mts"
+        operations {
+          ["plan"] { source = "infra/main.go"; export = "main"; kind = "command" }
+          ["worker"] { source = "services/hot-buffer-lifecycle/package.json"; export = "dist/function.zip"; kind = "resource" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+amends "../CONFIG.pkl"
+id = "6.5.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/navigation/overlappingHandoffs.mts"
+        operations {
+          ["payload"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/HandoffNotification.swift"; export = "HandoffNotification"; kind = "command" }
+          ["application"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/AppFeature.swift"; export = "AppFeature"; kind = "command" }
+          ["workspace"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/WorkspaceFeature.swift"; export = "WorkspaceFeature"; kind = "command" }
+          ["worker"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkerFeature.swift"; export = "WorkerFeature"; kind = "command" }
+          ["history"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkHistory/WorkHistoryFeature.swift"; export = "WorkHistoryFeature"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/navigation/overlappingHandoffs.mts"
+        operations {
+          ["handoff"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/AppScreen.swift"; export = "handoffTapped"; kind = "command" }
+          ["input"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Store/AppController.swift"; export = "send"; kind = "command" }
+          ["output"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Store/AppController.swift"; export = "snapshots"; kind = "command" }
+        }
+      }
+    }
+  }
+}

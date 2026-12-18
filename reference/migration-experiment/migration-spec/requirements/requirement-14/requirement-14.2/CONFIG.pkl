@@ -1,0 +1,42 @@
+amends "../CONFIG.pkl"
+id = "14.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/session/noWorker.mts"
+        operations {
+          ["application"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/AppFeature.swift"; export = "AppFeature"; kind = "command" }
+          ["acquire"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Session/SessionRuntimeClient.swift"; export = "acquireWorkspace"; kind = "command" }
+          ["session"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Session/SessionClient.swift"; export = "SessionClient"; kind = "command" }
+          ["denial"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Session/SessionRuntimeClient.swift"; export = "unsupportedMessage"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        accountFormat = module.targets[t].accountFormat
+        adapter = "support/adapters/session/noWorker.mts"
+        operations {
+          ["controller"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Store/AppController.swift"; export = "AppController"; kind = "command" }
+          ["application"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/AppFeature.swift"; export = "AppFeature"; kind = "command" }
+          ["acquire"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Session/SessionRuntimeClient.swift"; export = "acquireWorkspace"; kind = "command" }
+          ["session"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Platform/Session/SessionClient.swift"; export = "SessionClient"; kind = "command" }
+          ["activate"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Platform/Configuration/ConfigurationRuntime.swift"; export = "activate"; kind = "command" }
+          ["selection"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/AppScreen.swift"; export = "WorkspaceSnapshot"; kind = "command" }
+        }
+      }
+    }
+  }
+}

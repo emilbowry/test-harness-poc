@@ -1,0 +1,17 @@
+import "../../../targets/testing-javascript.pkl" as testing
+
+local calculation = (testing.ontology) {
+  bindings {
+    phase = testing.binding("@visaris/ontology", "phase")
+  }
+  mutations = new Listing {
+    testing.phaseMutation("phase")
+  }
+}
+
+targets {
+  node = calculation
+  // Host engines using the same public operation, independent of native app callers.
+  jsc = (calculation) { runtime = "javascriptcore" }
+  quickjs = (calculation) { runtime = "quickjs-ng" }
+}

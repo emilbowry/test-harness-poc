@@ -1,0 +1,25 @@
+amends "../../CONFIG.pkl"
+id = "22"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Libraries"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/localdata/visitBoundaries.mts"
+      operations {
+        ["prepare"] { source = "libraries/data-model/applied/local-data/src/relational/schema.ts"; export = "prepareRelationalStorage" }
+        ["pin"] { source = "libraries/data-model/core/configuration/src/identity.ts"; export = "configurationIdentity" }
+        ["identify"] { source = "libraries/data-model/core/ontology/src/identity.ts"; export = "deriveWorkflowId" }
+        ["open"] { source = "libraries/data-model/applied/local-data/src/relational/repository.ts"; export = "openWorkflow" }
+        ["read"] { source = "libraries/data-model/applied/local-data/src/relational/work-projection.ts"; export = "loadWorkProjectionState" }
+        ["perform"] { source = "libraries/data-model/applied/local-data/src/javascriptcore.ts"; export = "performAction" }
+        ["signOff"] { source = "libraries/data-model/applied/local-data/src/javascriptcore.ts"; export = "signOff" }
+        ["save"] { source = "libraries/data-model/applied/local-data/src/relational/mutations.ts"; export = "save" }
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+import "../../../CONFIG.pkl" as platform
+import "../../../targets/testing-javascript.pkl" as testing
+
+targets {
+  node = (testing.relational) {
+    expectedFail {
+      revision = platform.baseline
+      reason = "Closure removes staged history and retains obsolete private rows. See ../COMMENTARY.md"
+      count = 8
+      digest = "60dd3777777c59fed5a09ac19e7ac4cdefdc9bbe0db2f59dc360d8b03f5864e6"
+    }
+    adapter = "Bindings.mjs"
+    bindings {
+      receiveClosure { file = "Bindings.mjs"; export = "receiveClosure" }
+      retainedCredit { file = "Bindings.mjs"; export = "retainedCredit" }
+      stageFacts { file = "Bindings.mjs"; export = "stageFacts" }
+      retention { file = "Bindings.mjs"; export = "retention" }
+    }
+    mutations = new Listing {
+      new { file = "libraries/data-model/applied/local-data/src/relational/datum-statements.ts"; export = "observedDatumWriteStatements"; includeHelpers = true; operations = new Listing { "retainedCredit"; "stageFacts" } }
+      new { file = "libraries/data-model/applied/local-data/src/relational/information.ts"; export = "informationRequests"; includeHelpers = true; operations = new Listing { "stageFacts"; "retention" } }
+      new { file = "libraries/data-model/applied/local-data/src/relational/information.ts"; export = "materializedFactStatements"; includeHelpers = true; operations = new Listing { "stageFacts"; "retention" } }
+      new {
+        file = "libraries/data-model/applied/local-data/src/relational/repository.ts"
+        export = "closeWorkflow"
+        operations = new Listing { "retention" }
+        includeHelpers = true
+      }
+      new {
+        file = "libraries/data-model/applied/local-data/src/relational/repository.ts"
+        export = "observeWorkflows"
+        operations = new Listing { "retention"; "receiveClosure"; "stageFacts" }
+        includeHelpers = true
+      }
+    }
+  }
+}

@@ -1,0 +1,462 @@
+id	line	chapter	action	candidate_groups	scope	boundaries	build2_media	build12_code	binding
+identity.open-app	39	identity.md#opening-the-app	Open app	2,9	access	core,native	png	U	unbound
+identity.restoring	40	identity.md#opening-the-app	Restoring	2,9	access	core,native	none	U	unbound
+identity.no-matching-session	41	identity.md#opening-the-app	No matching session	2	access	core	none	U	unbound
+identity.expired-on-launch	42	identity.md#opening-the-app	Expired on launch	1.2,2	access	core	none	U	unbound
+identity.resume-account	43	identity.md#opening-the-app	Resume account	1.2,2	access	core	png	U	unbound
+identity.email	44	identity.md#email-and-password	Email	2,9	access	core,native	png	U	unbound
+identity.next	45	identity.md#email-and-password	Next	2,9	access	core,native	gif+png	U	unbound
+identity.password	46	identity.md#email-and-password	Password	2,9	access	core,native	png	U	unbound
+identity.log-in	47	identity.md#email-and-password	Log In	2	access	core	png	U	unbound
+identity.signing-in	48	identity.md#email-and-password	Signing In	2,9	access	core,native	none	U	unbound
+identity.set-password	49	identity.md#email-and-password	Set Password	2,9	access	core,native	none	U	unbound
+identity.answer-challenge	50	identity.md#email-and-password	Answer challenge	2	access	core	none	U	unbound
+identity.unrecognised-challenge	51	identity.md#email-and-password	Unrecognised challenge	2	access	core	none	U	unbound
+identity.authentication-failure	52	identity.md#email-and-password	Authentication failure	2	access	core	png	U	unbound
+identity.privacy-policy	53	identity.md#email-and-password	Privacy Policy	2,9	access	native	png	U	unbound
+identity.account-established	54	identity.md#account-membership-and-project-data	Account established	1.2,2	access	core	none	U	unbound
+identity.no-tenant-memberships	55	identity.md#account-membership-and-project-data	No tenant memberships	2	access	core,service	none	U	unbound
+identity.administrator	56	identity.md#account-membership-and-project-data	Administrator	2	access	core	png	U	unbound
+identity.maintainer	57	identity.md#account-membership-and-project-data	Maintainer	2	access	core	none	U	unbound
+identity.unable-to-open-your-workspace	58	identity.md#unable-to-open-your-workspace	Unable to open your workspace	2	access	core	none	U	unbound
+identity.retry	59	identity.md#unable-to-open-your-workspace	Retry	2	access	core	none	U	unbound
+identity.sign-out-from-recovery	60	identity.md#unable-to-open-your-workspace	Sign out from recovery	2	access	core	none	U	unbound
+identity.load-each-project	61	identity.md#account-membership-and-project-data	Load each project	2,7	worker	core,localdata	none	U	unbound
+identity.prepare-membership-names	62	identity.md#choosing-a-membership	Prepare membership names	2	worker	core,localdata	none	U	unbound
+identity.no-role-assigned	63	identity.md#choosing-a-membership	No role assigned	2	inactive	none	none	X	unbound
+identity.one-membership	64	identity.md#choosing-a-membership	One membership	2	worker	core,native	none	U	unbound
+identity.select-workspace	65	identity.md#choosing-a-membership	Select Workspace	2	worker	core,native	none	U	unbound
+identity.choose-membership	66	identity.md#choosing-a-membership	Choose Membership	2,7	worker	core	none	U	unbound
+identity.prepare-work-and-work-history	67	identity.md#choosing-a-membership	Prepare Work and Work History	2,3	worker	core	none	U	unbound
+identity.work	68	identity.md#worker-tabs	Work	2,3	worker	core	png	U	unbound
+identity.work-history	69	identity.md#worker-tabs	Work History	2,3	worker	core	png	U	unbound
+identity.settings	70	identity.md#worker-tabs	Settings	2	worker	core	none	U	unbound
+identity.switch-membership	71	identity.md#choosing-a-membership	Switch membership	2	worker	core	none	U	unbound
+identity.active-workflows-and-reports	72	identity.md#account-membership-and-project-data	Active Workflows and Reports	10	inactive	none	none	X	unbound
+identity.active-scene	73	identity.md#session-clock-and-foreground-checks	Active scene	1.2,2,9	worker	core,native	none	U	unbound
+identity.renew-id-token	74	identity.md#session-clock-and-foreground-checks	Renew ID token	1.2,2	worker	core	none	U	unbound
+identity.session-expires	75	identity.md#session-clock-and-foreground-checks	Session expires	1.2,2	worker	core	none	U	unbound
+identity.confirmed-sign-out	76	identity.md#signing-out	Confirmed Sign Out	2,7	worker	core	none	U	unbound
+identity.sign-out-result	77	identity.md#signing-out	Sign-out result	2,7	worker	core	png	U	unbound
+settings.settings-tab	85	settings.md#entering-and-leaving-settings	Settings tab	2,9	worker	core,native	none	U	unbound
+settings.user	86	settings.md#user-project-and-membership	User	2,9	worker	core,native	none	U	unbound
+settings.project	87	settings.md#user-project-and-membership	Project	2,9	worker	core,native	none	U	unbound
+settings.membership-labels	88	settings.md#user-project-and-membership	Membership labels	2,9	worker	core,native	none	U	unbound
+settings.missing-unique-or-repeated-role-name	89	settings.md#user-project-and-membership	Missing, unique or repeated role name	2	worker	core,localdata	none	U	unbound
+settings.change-membership	90	settings.md#user-project-and-membership	Change Membership	2,7	worker	core	none	U	unbound
+settings.advanced-options-options	91	settings.md#advanced-options	Advanced Options → Options	1.1,9	worker	core,native	none	U	unbound
+settings.show-project-selection	92	settings.md#advanced-options	Show project selection	1.1,3	worker	core,localdata	none	U	unbound
+settings.show-completed-workflows	93	settings.md#advanced-options	Show completed workflows	1.1,3	worker	core,localdata	none	U	unbound
+settings.offer-costs	94	settings.md#advanced-options	Offer Costs	1.1,5	worker	core,localdata	png	U	unbound
+settings.show-online-work-signed-off	95	settings.md#advanced-options	Show online work signed off	1.1,3	worker	core	none	U	unbound
+settings.change-any-option	96	settings.md#advanced-options	Change any option	1.1,3	worker	core	none	U	unbound
+settings.support-send-feedback	97	settings.md#support	Support → Send feedback	8	worker	core,native	png	U	unbound
+settings.type	98	settings.md#support	Type	8	worker	core,native	gif+png	U	unbound
+settings.your-name-title-and-description	99	settings.md#support	Your name, Title and Description	8	worker	core,native	png	U	unbound
+settings.steps-to-reproduce-expected-result-and-actual-result	100	settings.md#support	Steps to reproduce, Expected result and Actual result	8	worker	core,native	gif+png	U	unbound
+settings.photos-attach-screenshots	101	settings.md#support	Photos → Attach screenshots	8,9	worker	core,native	png	U	unbound
+settings.photo-import	102	settings.md#support	Photo import	8,9	worker	core,native	png	U	unbound
+settings.attached-photo-and-remove-photo	103	settings.md#support	Attached photo and Remove photo	8,9	worker	core,native	png	U	unbound
+settings.send-feedback-validation	104	settings.md#support	Send feedback → validation	8	worker	core	none	U	unbound
+settings.send-feedback-request	105	settings.md#support	Send feedback → request	8	worker	core	none	U	unbound
+settings.feedback-service-and-email	106	settings.md#support	Feedback → service and email	8	service	service	none	U	unbound
+settings.send-failure-and-retry	107	settings.md#support	Send failure and retry	8	worker	core,native	none	U	unbound
+settings.feedback-sent-reference	108	settings.md#support	Feedback sent → Reference	8	worker	core,native	none	U	unbound
+settings.send-another-report	109	settings.md#support	Send another report	8	worker	core,native	none	U	unbound
+settings.support-privacy-policy	110	settings.md#support	Support → Privacy Policy	8,9	worker	native	none	U	unbound
+settings.sign-out-sign-out	111	settings.md#sign-out	Sign Out → Sign out?	1.1,9	worker	core,native	none	U	unbound
+settings.cancel-or-dismiss-sign-out	112	settings.md#sign-out	Cancel or dismiss sign-out	1.1,9	worker	core,native	none	U	unbound
+settings.confirm-sign-out	113	settings.md#sign-out	Confirm Sign Out	1.1,2,9	worker	core,native	png	U	unbound
+selection.work-first-preparation	121	selection.md#entry-and-retained-state	Work • first preparation	3,7	worker	core,localdata	none	U	unbound
+selection.work-loading-a-default	122	selection.md#entry-and-retained-state	Work • loading a default	3,7	worker	core,localdata	none	U	unbound
+selection.work-refreshed-paths	123	selection.md#work	Work • refreshed paths	3	worker	core,localdata	none	U	unbound
+selection.work-configured-steps	124	selection.md#work	Work • configured steps	3	worker	core,localdata	png	U	unbound
+selection.work-restricted-vehicles	125	selection.md#work	Work • restricted vehicles	3	worker	core,localdata	none	U	unbound
+selection.work-existing-paths	126	selection.md#work	Work • existing paths	3	worker	core,localdata	png	U	unbound
+selection.work-step-progress	127	selection.md#work	Work • step progress	3,9	worker	core,native	png	U	unbound
+selection.work-project-and-subproject	128	selection.md#work	Work • Project and Subproject	1.1,3	worker	core,localdata	none	U	unbound
+selection.work-option-rows	129	selection.md#work	Work • option rows	3,9	worker	core,native	png	U	unbound
+selection.work-search-and-clear	130	selection.md#work	Work • search and clear	3,9	worker	core,native	gif+png	U	unbound
+selection.work-search-empty	131	selection.md#work	Work • search empty	3,9	worker	core,native	none	U	unbound
+selection.work-no-path-or-no-options	132	selection.md#work	Work • no path or no options	3,9	worker	core,native	png	U	unbound
+selection.work-backtrack-to-start	133	selection.md#work	Work • backtrack to start	3	worker	core,localdata	none	U	unbound
+selection.work-backtrack-within-path	134	selection.md#work	Work • backtrack within path	3	worker	core,localdata	none	U	unbound
+selection.work-repeat-input-or-refresh	135	selection.md#work	Work • repeat input or refresh	3	worker	core,localdata	gif+png	U	unbound
+selection.work-error-and-retry	136	selection.md#work	Work • error and Retry	3,7	worker	core	none	U	unbound
+selection.work-final-tap-and-spinner	137	selection.md#work	Work • final tap and spinner	3	worker	core,localdata	gif+png	U	unbound
+selection.work-existing-final-option-with-no-handoff	138	selection.md#work	Work • existing final option with no handoff	3	worker	core,localdata	none	U	unbound
+selection.work-new-target-offline	139	selection.md#opening-work	Work • new target offline	3,7	worker	core,localdata	none	U	unbound
+selection.work-new-target-online	140	selection.md#opening-work	Work • new target online	3,7	worker	core,localdata	none	U	unbound
+selection.work-same-path-after-closure	141	selection.md#opening-work	Work • same path after closure	3,7	worker	localdata,service	png	U	unbound
+selection.work-or-work-history-checkout	142	selection.md#opening-work	Work or Work History • checkout	3,7	worker	core,localdata	none	U	unbound
+selection.work-or-work-history-available-locally	143	selection.md#opening-work	Work or Work History • available locally	3,7	worker	core,localdata	none	U	unbound
+selection.work-or-work-history-download	144	selection.md#opening-work	Work or Work History • download	3,7	worker	core,localdata	none	U	unbound
+selection.work-loading-presentation	145	selection.md#opening-work	Work • loading presentation	3,4,9	worker	core,native	gif+png	U	unbound
+selection.work-loading-failure-and-retry	146	selection.md#opening-work	Work • loading failure and Retry	3,4	worker	core	none	U	unbound
+selection.work-wizard-on-loading-or-ready-surface	147	selection.md#returning	Work • Wizard on loading or ready surface	3,4	worker	core	png	U	unbound
+selection.work-return-failure	148	selection.md#returning	Work • return failure	3,4	worker	core	none	U	unbound
+selection.work-history-appearance-or-reload	149	selection.md#work-history	Work History • appearance or reload	3,7	worker	core,localdata	none	U	unbound
+selection.work-history-load-or-action-messages	150	selection.md#work-history	Work History • load or action messages	3	worker	core	none	U	unbound
+selection.work-history-in-progress	151	selection.md#work-history	Work History • in progress	3	worker	core,localdata	none	U	unbound
+selection.work-history-completed	152	selection.md#work-history	Work History • Completed	1.1,3	worker	core,localdata	none	U	unbound
+selection.work-history-closed	153	selection.md#work-history	Work History • Closed	3	worker	core,localdata	png	U	unbound
+selection.work-history-row-details	154	selection.md#work-history	Work History • row details	3,9	worker	core,native	none	U	unbound
+selection.work-history-search-and-clear	155	selection.md#work-history	Work History • search and clear	3,9	worker	core,native	png	U	unbound
+selection.work-history-filter-and-availability	156	selection.md#work-history	Work History • Filter and Availability	3,9	worker	core,native	png	U	unbound
+selection.work-history-stage	157	selection.md#work-history	Work History • Stage	3,9	worker	core,native	png	U	unbound
+selection.work-history-empty-lists	158	selection.md#work-history	Work History • empty lists	3,9	worker	core,native	png	U	unbound
+selection.work-history-select-or-revisit	159	selection.md#work-history	Work History • select or revisit	3,4	worker	core	png	U	unbound
+selection.work-history-replace-open-work	160	selection.md#work-history	Work History • replace open work	3,4	worker	core	none	U	unbound
+selection.work-history-trailing-swipe	161	selection.md#removing-local-data	Work History • trailing swipe	3,9	worker	core,native	none	U	unbound
+selection.work-history-remove-downloaded-work	162	selection.md#removing-local-data	Work History • Remove downloaded work?	3,7	worker	core,localdata	none	U	unbound
+selection.work-history-clear-all-saved-drafts	163	selection.md#removing-local-data	Work History • Clear all saved drafts?	3,7	worker	core,localdata	none	U	unbound
+selection.work-history-clean-up-outcome	164	selection.md#removing-local-data	Work History • clean-up outcome	3,7	worker	core,localdata	none	U	unbound
+selection.previous-and-next-in-history	165	selection.md#controls-outside-these-routes	Previous and Next in history	3	inactive	none	none	X	unbound
+surface.enter-work-surface-from-work	173	surface.md#opening-and-leaving	Enter Work Surface from Work	3,4	worker	core	gif+png	U	unbound
+surface.enter-work-surface-from-work-history	174	surface.md#opening-and-leaving	Enter Work Surface from Work History	3,4	worker	core	png	U	unbound
+surface.loading-shell	175	surface.md#opening-and-leaving	Loading shell	4,9	worker	core,native	gif	U	unbound
+surface.initialise-from-wizard	176	surface.md#opening-and-leaving	Initialise from Wizard	4,7	worker	core,localdata	none	U	unbound
+surface.open-an-existing-workflow	177	surface.md#opening-and-leaving	Open an existing workflow	4,7	worker	core,localdata	none	U	unbound
+surface.wait-for-local-workflow	178	surface.md#opening-and-leaving	Wait for local workflow	4,7	worker	core,localdata	none	U	unbound
+surface.retry-loading	179	surface.md#opening-and-leaving	Retry loading	4	worker	core	none	U	unbound
+surface.load-completion	180	surface.md#opening-and-leaving	Load completion	4	worker	core	gif+png	U	unbound
+surface.ready-header	181	surface.md#opening-and-leaving	Ready header	4	worker	core	png	U	unbound
+surface.export-current-work	182	surface.md#opening-and-leaving	Export current work	10	ios-export	ios	png	U	unbound
+surface.create-and-edit-selector	183	surface.md#what-the-worker-can-do	Create and Edit selector	4	worker	core,localdata	png	U	unbound
+surface.edit-alone	184	surface.md#what-the-worker-can-do	Edit alone	4	worker	core,localdata	none	U	unbound
+surface.change-mode	185	surface.md#what-the-worker-can-do	Change mode	4	worker	core,localdata	png	U	unbound
+surface.vehicle-candidates	186	surface.md#changing-vehicles	Vehicle candidates	4	worker	core,localdata	none	U	unbound
+surface.vehicle-diagram	187	surface.md#changing-vehicles	Vehicle diagram	4,9	worker	core,native	png	U	unbound
+surface.vehicle-selector	188	surface.md#changing-vehicles	Vehicle selector	4,9	worker	core,native	png	U	unbound
+surface.swipe-vehicles	189	surface.md#changing-vehicles	Swipe vehicles	4,9	worker	core,native	none	U	unbound
+surface.tap-another-diagram-box	190	surface.md#changing-vehicles	Tap another diagram box	4,9	worker	core,native	none	U	unbound
+surface.interrupt-a-switch	191	surface.md#changing-vehicles	Interrupt a switch	4	worker	core	none	U	unbound
+surface.switch-completion	192	surface.md#changing-vehicles	Switch completion	4	worker	core	png	U	unbound
+surface.local-or-advertised-neighbour	193	surface.md#changing-vehicles	Local or advertised neighbour	4,7	worker	core,localdata	none	U	unbound
+surface.browse-only	194	surface.md#changing-vehicles	Browse only	4,7	worker	core,localdata	none	U	unbound
+surface.neighbour-with-membership	195	surface.md#changing-vehicles	Neighbour with membership	4,7	worker	core,localdata	none	U	unbound
+surface.neighbour-awaiting-membership	196	surface.md#changing-vehicles	Neighbour awaiting membership	4,7	worker	core,localdata	none	U	unbound
+surface.neighbour-without-facts	197	surface.md#changing-vehicles	Neighbour without facts	4,7	worker	core,localdata	none	U	unbound
+surface.observation-of-vehicles	198	surface.md#changing-vehicles	Observation of vehicles	4,7	worker	core	none	U	unbound
+surface.start-inspection-on-preview	199	surface.md#joining-from-the-diagram	Start inspection on preview	4	worker	core,native	none	U	unbound
+surface.create-before-joining	200	surface.md#joining-from-the-diagram	Create before joining	4	worker	core,native	none	U	unbound
+surface.cancel-vehicle-join	201	surface.md#joining-from-the-diagram	Cancel vehicle join	4	worker	core,native	png	U	unbound
+surface.join-and-contribute	202	surface.md#joining-from-the-diagram	Join and contribute	4,7	worker	core,localdata	none	U	unbound
+surface.recheck-membership-on-confirmation	203	surface.md#joining-from-the-diagram	Recheck membership on confirmation	4,7	worker	core,localdata	none	U	unbound
+surface.join-wait	204	surface.md#joining-from-the-diagram	Join wait	4,7	worker	core,localdata	none	U	unbound
+surface.join-completion	205	surface.md#joining-from-the-diagram	Join completion	4,5	worker	core	none	U	unbound
+surface.create-at-a-point	206	surface.md#using-the-diagram	Create at a point	4,5,9	worker	core,native	gif+png	U	unbound
+surface.record-work-item-in-grid-square	207	surface.md#using-the-diagram	Record work item in grid square	4,5,9	worker	core,native	none	U	unbound
+surface.pinch-diagram	208	surface.md#using-the-diagram	Pinch diagram	4,9	worker	native	none	U	unbound
+surface.double-tap-diagram	209	surface.md#using-the-diagram	Double-tap diagram	4,9	worker	native	none	U	unbound
+surface.tap-in-edit	210	surface.md#using-the-diagram	Tap in Edit	4,9	worker	core,native	none	U	unbound
+surface.overlapping-pins	211	surface.md#using-the-diagram	Overlapping pins	4,9	worker	core,native	none	U	unbound
+surface.hold-and-slide	212	surface.md#using-the-diagram	Hold and slide	4,9	worker	core,native	none	U	unbound
+surface.held-pin-callout	213	surface.md#using-the-diagram	Held pin callout	4,9	worker	core,native	none	U	unbound
+surface.activate-pin-with-accessibility	214	surface.md#using-the-diagram	Activate pin with accessibility	4,9	worker	core,native	none	U	unbound
+surface.draft-or-selected-pin	215	surface.md#using-the-diagram	Draft or selected pin	4,9	worker	core,native	png	U	unbound
+surface.work-item-count-and-empty-state	216	surface.md#reading-the-list	Work item count and empty state	4	worker	core,localdata	png	U	unbound
+surface.group-quantity	217	surface.md#reading-the-list	Group quantity	4	worker	core,localdata	png	U	unbound
+surface.order-and-number-work	218	surface.md#reading-the-list	Order and number work	4	worker	core,localdata	none	U	unbound
+surface.list-row	219	surface.md#reading-the-list	List row	4	worker	core,localdata	png	U	unbound
+surface.open-list-row-or-pin	220	surface.md#reading-the-list	Open list row or pin	4,5	worker	core	png	U	unbound
+surface.open-row-thumbnail	221	surface.md#reading-the-list	Open row thumbnail	4,5,9	worker	core,native	png	U	unbound
+surface.saved-other-menu	222	surface.md#filtering	Saved/Other menu	4	worker	core,native	none	U	unbound
+surface.component-menu	223	surface.md#filtering	Component menu	4	worker	core,native	png	U	unbound
+surface.defect-menu	224	surface.md#filtering	Defect menu	4	worker	core,native	png	U	unbound
+surface.severity-menu	225	surface.md#filtering	Severity menu	4	worker	core,native	png	U	unbound
+surface.grid-number-menu	226	surface.md#filtering	Grid Number menu	4	worker	core,native	png	U	unbound
+surface.search-filter-options	227	surface.md#filtering	Search filter options	4	worker	core,native	png	U	unbound
+surface.toggle-filter-options	228	surface.md#filtering	Toggle filter options	4	worker	core,native	png	U	unbound
+surface.select-all-and-dismiss	229	surface.md#filtering	Select All and dismiss	4	worker	core,native	none	U	unbound
+surface.apply-filters	230	surface.md#filtering	Apply filters	4	worker	core,native	png	U	unbound
+surface.filter-bar-changes	231	surface.md#filtering	Filter bar changes	4,9	worker	native	none	U	unbound
+surface.leading-row-swipe	232	surface.md#acting-on-a-row	Leading row swipe	4,6,9	worker	core,native	none	U	unbound
+surface.trailing-row-swipe	233	surface.md#acting-on-a-row	Trailing row swipe	4,6,9	worker	core,native	none	U	unbound
+surface.complete	234	surface.md#acting-on-a-row	Complete	4,6	worker	core,localdata	none	U	unbound
+surface.pass-or-fail	235	surface.md#acting-on-a-row	Pass or Fail	4,6	worker	core,localdata	none	U	unbound
+surface.repeat-row-action	236	surface.md#acting-on-a-row	Repeat row action	4	worker	core	none	U	unbound
+surface.clear-then-keep	237	surface.md#acting-on-a-row	Clear then Keep	4	worker	core	none	U	unbound
+surface.clear-then-delete	238	surface.md#acting-on-a-row	Clear then Delete	4,5	worker	core,localdata	none	U	unbound
+surface.refresh-surface	239	surface.md#changes-while-the-surface-is-open	Refresh surface	4,7	worker	core	none	U	unbound
+surface.refresh-an-open-editor	240	surface.md#changes-while-the-surface-is-open	Refresh an open editor	4,5	worker	core	none	U	unbound
+surface.surface-issue	241	surface.md#changes-while-the-surface-is-open	Surface issue	4	worker	core,native	none	U	unbound
+surface.closed-history	242	surface.md#changes-while-the-surface-is-open	Closed history	4	worker	core,native	png	U	unbound
+surface.record-disappears	243	surface.md#changes-while-the-surface-is-open	Record disappears	4	worker	core,native	none	U	unbound
+surface.wizard-back-button-or-destination-dismissal	244	surface.md#opening-and-leaving	Wizard back button or destination dismissal	3,4	worker	core	none	U	unbound
+surface.return-projection-fails	245	surface.md#opening-and-leaving	Return projection fails	3,4	worker	core	none	U	unbound
+surface.change-tab	246	surface.md#opening-and-leaving	Change tab	3,4	worker	core	none	U	unbound
+surface.bodyside-handles	247	surface.md#using-the-diagram	Bodyside handles	4,9	inactive	none	none	X	unbound
+contributions.new-work-from-diagram	255	contributions.md#opening-the-editor	New Work from diagram	4,5	worker	core,native	gif+png	U	unbound
+contributions.existing-item-from-pin-or-list	256	contributions.md#opening-the-editor	Existing item from pin or list	4,5	worker	core,native	png	U	unbound
+contributions.contribution-sheet-height	257	contributions.md#sheet-and-draft	Contribution sheet height	5,9	ios	ios	png	U	unbound
+contributions.create-loading-and-failure	258	contributions.md#opening-the-editor	Create loading and failure	5	worker	core,native	none	U	unbound
+contributions.retained-item-before-load	259	contributions.md#opening-the-editor	Retained item before load	5	worker	core,native	none	U	unbound
+contributions.closed-history-and-read-only	260	contributions.md#opening-the-editor	Closed history and read-only	5	worker	core,native	none	U	unbound
+contributions.join-to-add-a-contribution	261	contributions.md#opening-the-editor	Join to add a contribution	4,5	worker	core,native	none	U	unbound
+contributions.join-this-workflow	262	contributions.md#opening-the-editor	Join this workflow?	4,5	worker	core,native	none	U	unbound
+contributions.joining-workflow	263	contributions.md#opening-the-editor	Joining workflow…	4,5,7	worker	core,localdata	none	U	unbound
+contributions.adopt-saved-values	264	contributions.md#sheet-and-draft	Adopt saved values	5	worker	core,localdata	png	U	unbound
+contributions.refresh-an-open-item	265	contributions.md#sheet-and-draft	Refresh an open item	5	worker	core,localdata	none	U	unbound
+contributions.title-on-selecting-or-changing-levels	266	contributions.md#catalogue-severity-and-quantity	Title on selecting or changing levels	5	worker	core,localdata	png	U	unbound
+contributions.required-catalogue-level	267	contributions.md#catalogue-severity-and-quantity	Required catalogue level	5	worker	core,localdata	png	U	unbound
+contributions.catalogue-list-and-search	268	contributions.md#catalogue-severity-and-quantity	Catalogue list and search	5	worker	core,native	gif+png	U	unbound
+contributions.catalogue-submit-or-back	269	contributions.md#catalogue-severity-and-quantity	Catalogue submit or back	5	worker	core,native	none	U	unbound
+contributions.severity-in-handback	270	contributions.md#catalogue-severity-and-quantity	Severity in Handback	5	worker	core,native	png	U	unbound
+contributions.quantity-blank	271	contributions.md#catalogue-severity-and-quantity	Quantity blank	5	worker	core,localdata	png	U	unbound
+contributions.quantity-supplied-or-cleared	272	contributions.md#catalogue-severity-and-quantity	Quantity supplied or cleared	5	worker	core,localdata	png	U	unbound
+contributions.grouped-occurrences	273	contributions.md#catalogue-severity-and-quantity	Grouped occurrences	5	worker	core,localdata	none	U	unbound
+contributions.notes-edit-or-clear	274	contributions.md#notes-and-breakdown	Notes edit or clear	5	worker	core,native	png	U	unbound
+contributions.add-breakdown	275	contributions.md#notes-and-breakdown	Add Breakdown	1.1,5	worker	core,localdata	png	U	unbound
+contributions.breakdown-materials	276	contributions.md#notes-and-breakdown	Breakdown materials	5	worker	core,native	png	U	unbound
+contributions.breakdown-hours-and-close	277	contributions.md#notes-and-breakdown	Breakdown hours and Close	5	worker	core,native	png	U	unbound
+contributions.breakdown-conversion	278	contributions.md#notes-and-breakdown	Breakdown conversion	5	worker	core,localdata	none	U	unbound
+contributions.photos-allowance	279	contributions.md#photos	Photos allowance	5	worker	core,localdata	png	U	unbound
+contributions.take-photo	280	contributions.md#photos	Take Photo	5,9	worker	core,native	png	U	unbound
+contributions.camera-handoff	281	contributions.md#photos	Camera handoff	5,9	worker	core,native	none	U	unbound
+contributions.library-handoff	282	contributions.md#photos	Library handoff	5,9	worker	core,native	png	U	unbound
+contributions.prepare-and-append	283	contributions.md#photos	Prepare and append	5,9	worker	core,native	png	U	unbound
+contributions.thumbnail-and-overflow	284	contributions.md#photos	Thumbnail and overflow	5,9	worker	core,native	png	U	unbound
+contributions.draft-viewer	285	contributions.md#photos	Draft viewer	5,9	worker	core,native	none	U	unbound
+contributions.card-and-report-viewer	286	contributions.md#photos	Card and report viewer	5,9	worker	core,native	none	U	unbound
+contributions.row-viewer	287	contributions.md#photos	Row viewer	5,9	worker	core,native	png	U	unbound
+contributions.page-photos	288	contributions.md#photos	Page photos	5,9	worker	core,native	png	U	unbound
+contributions.zoom-failure-and-close-photo	289	contributions.md#photos	Zoom, failure and Close photo	5,9	worker	core,native	png	U	unbound
+contributions.delete-this-photo	290	contributions.md#photos	Delete this photo?	5,9	worker	core,native	none	U	unbound
+contributions.latest-contribution-card	291	contributions.md#earlier-contributions	Latest contribution card	5	worker	core,native	none	U	unbound
+contributions.view-more	292	contributions.md#earlier-contributions	View More	5	worker	core,native	none	U	unbound
+contributions.contribution-report	293	contributions.md#earlier-contributions	Contribution report	5	worker	core,native	none	U	unbound
+contributions.save-availability	294	contributions.md#what-the-buttons-do	Save availability	5,7	worker	core,localdata	png	U	unbound
+contributions.save-new-work	295	contributions.md#what-the-buttons-do	Save new work	5,7	worker	core,localdata	png	U	unbound
+contributions.save-on-an-existing-item	296	contributions.md#what-the-buttons-do	Save on an existing item	5,7	worker	core,localdata	none	U	unbound
+contributions.revise-a-saved-catalogue-or-severity	297	contributions.md#what-the-buttons-do	Revise a saved catalogue or severity	5,7	worker	core,localdata	none	U	unbound
+contributions.complete-new-work	298	contributions.md#what-the-buttons-do	Complete new work	5,6,7	worker	core,localdata	png	U	unbound
+contributions.complete-an-item	299	contributions.md#what-the-buttons-do	Complete an item	5,6,7	worker	core,localdata	none	U	unbound
+contributions.pass-or-fail	300	contributions.md#what-the-buttons-do	Pass or Fail	5,6,7	worker	core,localdata	none	U	unbound
+contributions.working-rejected-and-unchanged	301	contributions.md#what-the-buttons-do	Working, rejected and unchanged	5,6,7	worker	core,localdata	none	U	unbound
+contributions.close-or-interactive-dismissal	302	contributions.md#closing-discarding-and-clearing	Close or interactive dismissal	5	worker	core,native	none	U	unbound
+contributions.discard-this-contribution	303	contributions.md#closing-discarding-and-clearing	Discard this contribution?	5	worker	core,native	none	U	unbound
+contributions.surface-replacement-or-workflow-loss	304	contributions.md#closing-discarding-and-clearing	Surface replacement or workflow loss	4,5	worker	core	none	U	unbound
+contributions.add-a-free-text-catalogue-option	305	contributions.md#catalogue-severity-and-quantity	Add a free-text catalogue option	5	inactive	none	none	X	unbound
+handover.work-or-work-history-item-decisions	313	handover.md#which-controls-appear	Work or Work History → item decisions	4,6	worker	core,localdata	png	U	unbound
+handover.awaiting-opening	314	handover.md#which-controls-appear	Awaiting opening	4,6	worker	core,localdata	none	U	unbound
+handover.vehicle-preview-and-join	315	handover.md#which-controls-appear	Vehicle preview and join	4,6	worker	core,localdata	png	U	unbound
+handover.current-phase-authority	316	handover.md#which-controls-appear	Current phase authority	6	worker	localdata	png	U	unbound
+handover.item-status-absence-and-closed	317	handover.md#how-an-item-gets-its-status	Item status • absence and Closed	6	worker	localdata	none	U	unbound
+handover.item-status-saved-and-pending-sync	318	handover.md#how-an-item-gets-its-status	Item status • Saved and Pending Sync	6	worker	localdata	png	U	unbound
+handover.item-status-another-phase	319	handover.md#how-an-item-gets-its-status	Item status • another phase	6	worker	localdata	none	U	unbound
+handover.item-status-behind	320	handover.md#how-an-item-gets-its-status	Item status • behind	6	worker	localdata	none	U	unbound
+handover.item-status-open-and-completed	321	handover.md#how-an-item-gets-its-status	Item status • Open and Completed	6	worker	localdata	none	U	unbound
+handover.save-from-editor	322	handover.md#save-complete-pass-and-fail	Save from editor	5,6	worker	core,localdata	png	U	unbound
+handover.complete-from-creation	323	handover.md#save-complete-pass-and-fail	Complete from creation	5,6	worker	core,localdata	png	U	unbound
+handover.complete-from-existing-item	324	handover.md#save-complete-pass-and-fail	Complete from existing item	5,6	worker	core,localdata	none	U	unbound
+handover.pass-or-fail-from-editor	325	handover.md#save-complete-pass-and-fail	Pass or Fail from editor	5,6	worker	core,localdata	none	U	unbound
+handover.leading-row-swipe	326	handover.md#save-complete-pass-and-fail	Leading row swipe	4,6,9	worker	core,native	none	U	unbound
+handover.trailing-row-swipe-fail	327	handover.md#save-complete-pass-and-fail	Trailing row swipe • Fail	4,6,9	worker	core,native	none	U	unbound
+handover.trailing-row-swipe-clear	328	handover.md#save-complete-pass-and-fail	Trailing row swipe • Clear	4,6,9	worker	core,native	none	U	unbound
+handover.row-action-pending-repeated-or-failed	329	handover.md#save-complete-pass-and-fail	Row action pending, repeated or failed	4,6	worker	core	none	U	unbound
+handover.decision-without-saved-data	330	handover.md#save-complete-pass-and-fail	Decision without saved data	6	worker	localdata	none	U	unbound
+handover.decision-with-saved-data	331	handover.md#save-complete-pass-and-fail	Decision with saved data	6	worker	localdata	none	U	unbound
+handover.sign-off-absent	332	handover.md#sign-off	Sign Off absent	6	worker	core,localdata	png	U	unbound
+handover.sign-off-disabled	333	handover.md#sign-off	Sign Off disabled	6	worker	core,localdata	none	U	unbound
+handover.review-all-snags-alert	334	handover.md#sign-off	Review all snags alert	6	worker	core,localdata	gif+png	U	unbound
+handover.sign-off-without-saved-items	335	handover.md#sign-off	Sign Off without saved items	6	worker	core,native	gif+png	U	unbound
+handover.saved-items-sheet	336	handover.md#sign-off	Saved items sheet	6	worker	core,native	png	U	unbound
+handover.saved-items-close-or-dismiss	337	handover.md#sign-off	Saved items • Close or dismiss	6	worker	core,native	none	U	unbound
+handover.complete-all-ask	338	handover.md#sign-off	Complete All • ask	6	worker	core,native	png	U	unbound
+handover.complete-all-cancel	339	handover.md#sign-off	Complete All • Cancel	6	worker	core,native	gif	U	unbound
+handover.complete-all-confirm	340	handover.md#sign-off	Complete All • confirm	6,7	worker	core,localdata	none	U	unbound
+handover.local-sign-off-failure-or-repeat	341	handover.md#sign-off	Local sign-off • failure or repeat	6,7	worker	core,localdata	gif+png	U	unbound
+handover.pending-handover-offline-or-unwitnessed	342	handover.md#from-this-device-to-other-workers	Pending handover • offline or unwitnessed	6,7	worker	core,localdata	none	U	unbound
+handover.peer-decisions-on-one-item	343	handover.md#simultaneous-decisions-on-one-item	Peer decisions on one item	6	worker	service	none	U	unbound
+handover.one-worker-leaves	344	handover.md#leaving-the-cohort	One worker leaves	6	worker	service	png	U	unbound
+handover.last-worker-leaves	345	handover.md#how-the-shared-stage-changes	Last worker leaves	6	worker	service	gif+png	U	unbound
+handover.no-findings	346	handover.md#how-the-shared-stage-changes	No findings	6	worker	service	gif+png	U	unbound
+handover.same-role-again	347	handover.md#what-the-worker-sees-on-returning	Same role again	6	worker	core,localdata	png	U	unbound
+handover.cohort-administration	348	handover.md#leaving-the-cohort	Cohort administration	6,10	administration	service	none	U	unbound
+handover.closure-received	349	handover.md#what-the-worker-sees-on-returning	Closure received	6,7	worker	core,localdata	png	U	unbound
+handover.closed-copy-removed-while-open	350	handover.md#what-the-worker-sees-on-returning	Closed copy removed while open	6,7	worker	core,localdata	none	U	unbound
+handover.later-inspection-at-the-same-coordinates	351	handover.md#what-the-worker-sees-on-returning	Later inspection at the same coordinates	6,7	worker	localdata,service	png	U	unbound
+handover.blocker-caption-and-progress	352	handover.md#sign-off	Blocker caption and progress	6	inactive	none	none	X	unbound
+outputs.work-export-current-work	360	outputs.md#finding-the-menu	Work › Export current work	10	ios-export	ios	png	U	unbound
+outputs.export-toolbar-menu	361	outputs.md#finding-the-menu	Export › Toolbar menu	10	ios-export	ios	png	U	unbound
+outputs.export-spreadsheet-xlsx	362	outputs.md#finding-the-menu	Export › Spreadsheet (.xlsx)	10	ios-export	ios	png	U	unbound
+outputs.export-pdf-pdf	363	outputs.md#finding-the-menu	Export › PDF (.pdf)	10	ios-export	ios	png	U	unbound
+outputs.export-preparing-export	364	outputs.md#finding-the-menu	Export › Preparing export…	10	ios-export	ios	none	U	unbound
+outputs.export-availability-offline-or-read-only	365	outputs.md#finding-the-menu	Export › Availability offline or read-only	10	ios-export	ios	none	U	unbound
+outputs.export-vehicle-change	366	outputs.md#finding-the-menu	Export › Vehicle change	10	ios-export	ios	none	U	unbound
+outputs.export-filters	367	outputs.md#what-goes-into-both-files	Export › Filters	10	ios-export	ios	none	U	unbound
+outputs.export-closed-and-current-history	368	outputs.md#what-goes-into-both-files	Export › Closed and current history	10	ios-export	ios	none	U	unbound
+outputs.export-preview-or-no-state	369	outputs.md#what-goes-into-both-files	Export › Preview or no state	10	ios-export	ios	none	U	unbound
+outputs.export-eligible-items	370	outputs.md#what-goes-into-both-files	Export › Eligible items	10	ios-export	ios	none	U	unbound
+outputs.export-order-and-quantity	371	outputs.md#what-goes-into-both-files	Export › Order and quantity	10	ios-export	ios	png	U	unbound
+outputs.export-saved	372	outputs.md#what-goes-into-both-files	Export › Saved	10	ios-export	ios	png	U	unbound
+outputs.export-pending-sync	373	outputs.md#what-goes-into-both-files	Export › Pending sync	10	ios-export	ios	none	U	unbound
+outputs.export-submitted	374	outputs.md#what-goes-into-both-files	Export › Submitted	10	ios-export	ios	none	U	unbound
+outputs.export-severity-location-and-notes	375	outputs.md#what-goes-into-both-files	Export › Severity, location and notes	10	ios-export	ios	png	U	unbound
+outputs.export-photos	376	outputs.md#what-goes-into-both-files	Export › Photos	10	ios-export	ios	none	U	unbound
+outputs.spreadsheet-current-work	377	outputs.md#spreadsheet	Spreadsheet › Current work	10	ios-export	ios	none	U	unbound
+outputs.spreadsheet-photo-drawings	378	outputs.md#spreadsheet	Spreadsheet › Photo drawings	10	ios-export	ios	none	U	unbound
+outputs.pdf-pages-and-count	379	outputs.md#pdf	PDF › Pages and count	10	ios-export	ios	png	U	unbound
+outputs.pdf-photos	380	outputs.md#pdf	PDF › Photos	10	ios-export	ios	none	U	unbound
+outputs.sharing-present-file	381	outputs.md#sharing-and-returning	Sharing › Present file	10	ios-export	ios	png	U	unbound
+outputs.sharing-complete-or-cancel	382	outputs.md#sharing-and-returning	Sharing › Complete or cancel	10	ios-export	ios	none	U	unbound
+outputs.sharing-file-or-presenter-unavailable	383	outputs.md#sharing-and-returning	Sharing › File or presenter unavailable	10	ios-export	ios	none	U	unbound
+outputs.export-preparation-failed	384	outputs.md#sharing-and-returning	Export › Preparation failed	10	ios-export	ios	none	U	unbound
+outputs.export-back-or-interruption	385	outputs.md#sharing-and-returning	Export › Back or interruption	10	ios-export	ios	none	U	unbound
+outputs.administrative-destinations-activation	386	outputs.md#administrative-code-outside-the-worker-routes	Administrative destinations › Activation	10	inactive	none	none	X	unbound
+outputs.active-workflows-list-and-refresh	387	outputs.md#administrative-code-outside-the-worker-routes	Active Workflows › List and refresh	10	inactive	none	none	X	unbound
+outputs.active-workflows-select-or-done	388	outputs.md#administrative-code-outside-the-worker-routes	Active Workflows › Select or Done	10	inactive	none	none	X	unbound
+outputs.active-workflows-close-selected-or-evict-all	389	outputs.md#administrative-code-outside-the-worker-routes	Active Workflows › Close Selected or Evict All	10	inactive	none	none	X	unbound
+outputs.active-workflows-administration-result	390	outputs.md#administrative-code-outside-the-worker-routes	Active Workflows › Administration result	10	inactive	none	none	X	unbound
+outputs.active-workflows-cohort-sheet	391	outputs.md#administrative-code-outside-the-worker-routes	Active Workflows › Cohort sheet	10	inactive	none	none	X	unbound
+outputs.cohort-evict-participant	392	outputs.md#administrative-code-outside-the-worker-routes	Cohort › Evict participant	10	inactive	none	none	X	unbound
+outputs.cohort-close-workflow	393	outputs.md#administrative-code-outside-the-worker-routes	Cohort › Close Workflow	10	inactive	none	none	X	unbound
+outputs.reports-catalogue	394	outputs.md#administrative-code-outside-the-worker-routes	Reports › Catalogue	10	inactive	none	none	X	unbound
+outputs.reports-load-more	395	outputs.md#administrative-code-outside-the-worker-routes	Reports › Load More	10	inactive	none	none	X	unbound
+outputs.reports-detail-sheet	396	outputs.md#administrative-code-outside-the-worker-routes	Reports › Detail sheet	10	inactive	none	none	X	unbound
+outputs.reports-try-again	397	outputs.md#administrative-code-outside-the-worker-routes	Reports › Try Again	10	inactive	none	none	X	unbound
+outputs.reports-search-this-workflow	398	outputs.md#administrative-code-outside-the-worker-routes	Reports › Search this workflow	10	inactive	none	none	X	unbound
+outputs.reports-by-phase-or-by-component	399	outputs.md#administrative-code-outside-the-worker-routes	Reports › By phase or By component	10	inactive	none	none	X	unbound
+outputs.reports-filter-popovers	400	outputs.md#administrative-code-outside-the-worker-routes	Reports › Filter popovers	10	inactive	none	none	X	unbound
+outputs.reports-table-and-sort	401	outputs.md#administrative-code-outside-the-worker-routes	Reports › Table and sort	10	inactive	none	none	X	unbound
+outputs.reports-photo-cover	402	outputs.md#administrative-code-outside-the-worker-routes	Reports › Photo cover	10	inactive	none	none	X	unbound
+outputs.reports-export-spreadsheet	403	outputs.md#administrative-code-outside-the-worker-routes	Reports › Export spreadsheet	10	inactive	none	none	X	unbound
+model.workspace-project-defaults	411	model.md#from-the-account-to-a-choice-of-work	Workspace → project defaults	2,7	worker	core,localdata	none	U	unbound
+model.configuration-import-candidate	412	model.md#which-version-applies	Configuration import → candidate	7	service	service	none	S	unbound
+model.publish-candidate-current-release	413	model.md#which-version-applies	Publish candidate → current release	7	service	service	none	S	unbound
+model.project-scoped-download	414	model.md#which-version-applies	Project → scoped download	2,7	worker	core,service	none	U	unbound
+model.download-retained-configuration	415	model.md#which-version-applies	Download → retained configuration	7	service	service	none	S	unbound
+model.root-response-ios-default	416	model.md#which-version-applies	Root response → iOS default	2,7	worker	core,localdata	none	U	unbound
+model.work-catalogue-or-known-work	417	model.md#how-the-catalogue-determines-the-route	Work → catalogue or known work	3	worker	localdata	png	U	unbound
+model.work-admissible-terms	418	model.md#how-the-catalogue-determines-the-route	Work → admissible terms	3	worker	localdata	none	U	unbound
+model.work-dispatch	419	model.md#how-the-catalogue-determines-the-route	Work → dispatch	3	worker	localdata	gif+png	U	unbound
+model.dispatch-workflow-identity	420	model.md#opening-and-retaining-an-inspection	Dispatch → workflow identity	3	worker	localdata	none	U	unbound
+model.new-inspection-local-acquisition	421	model.md#opening-and-retaining-an-inspection	New inspection → local acquisition	3,7	worker	core,localdata	none	U	unbound
+model.vehicle-preview-new-join	422	model.md#opening-and-retaining-an-inspection	Vehicle preview → new join	4,7	worker	core,localdata	none	U	unbound
+model.existing-work-fork	423	model.md#opening-and-retaining-an-inspection	Existing work → fork	7	worker	localdata	none	U	unbound
+model.observed-prefix-local-pin-change	424	model.md#opening-and-retaining-an-inspection	Observed prefix → local pin change	7	worker	localdata	none	U	unbound
+model.opening-boundary-local-phase	425	model.md#opening-and-retaining-an-inspection	Opening boundary → local phase	6	worker	localdata	none	U	unbound
+model.new-item-occurrence	426	model.md#an-item-its-name-and-its-quantity	New item → occurrence	5	worker	localdata	none	U	unbound
+model.open-item-identify-catalogue-path	427	model.md#an-item-its-name-and-its-quantity	Open item → identify catalogue path	5	worker	localdata	none	U	unbound
+model.quantity-shared-evidence	428	model.md#an-item-its-name-and-its-quantity	Quantity → shared evidence	5	worker	localdata	png	U	unbound
+model.draft-saved-contribution	429	model.md#what-happens-to-a-contribution	Draft → saved contribution	5,7	worker	localdata	png	U	unbound
+model.revise-saved-item-replacement-paths	430	model.md#what-happens-to-a-contribution	Revise saved item → replacement paths	5,7	worker	localdata	none	U	unbound
+model.action-pending-contribution	431	model.md#what-happens-to-a-contribution	Action → pending contribution	5,6,7	worker	localdata	none	U	unbound
+model.admission-witness	432	model.md#what-happens-to-a-contribution	Admission → witness	7	service	service	none	S	unbound
+model.observation-peer-visibility	433	model.md#what-happens-to-a-contribution	Observation → peer visibility	7	worker	localdata,service	png	U	unbound
+model.phase-closed-history	434	model.md#phase-closure-and-the-next-inspection	Phase → closed history	3,6,7	worker	localdata	png	U	unbound
+model.terminal-inspection-restart	435	model.md#phase-closure-and-the-next-inspection	Terminal inspection → restart	3,6,7	worker	localdata,service	png	U	unbound
+sync.prepare-local-data-after-workspace-selection	443	sync.md#when-work-starts-and-stops	Prepare local data after workspace selection	2,7	worker	core,localdata	none	U	unbound
+sync.enter-work-or-work-history-for-the-first-time	444	sync.md#when-work-starts-and-stops	Enter Work or Work History for the first time	3,7	worker	core	none	U	unbound
+sync.receive-a-satisfied-network-path	445	sync.md#when-work-starts-and-stops	Receive a satisfied network path	7,9	worker	core,native	none	U	unbound
+sync.lose-the-network-path	446	sync.md#when-work-starts-and-stops	Lose the network path	7,9	worker	core,native	none	U	unbound
+sync.return-to-the-foreground	447	sync.md#when-work-starts-and-stops	Return to the foreground	7,9	worker	core,native	none	U	unbound
+sync.change-workspace	448	sync.md#when-work-starts-and-stops	Change workspace	2,7	worker	core	none	U	unbound
+sync.initialise-on-the-wizard-path	449	sync.md#opening-and-joining	Initialise on the wizard path	3,7	worker	core,localdata	none	U	unbound
+sync.open-an-existing-workflow	450	sync.md#opening-and-joining	Open an existing workflow	3,7	worker	core,localdata	none	U	unbound
+sync.cancel-a-wait-for-an-observed-record	451	sync.md#opening-and-joining	Cancel a wait for an observed record	3,7	worker	core,localdata	none	U	unbound
+sync.join-from-a-vehicle-preview	452	sync.md#opening-and-joining	Join from a vehicle preview	4,7	worker	core,localdata	none	U	unbound
+sync.wait-for-vehicle-membership	453	sync.md#opening-and-joining	Wait for vehicle membership	4,7	worker	core,localdata	none	U	unbound
+sync.commit-a-local-change	454	sync.md#what-persists	Commit a local change	7	worker	localdata	none	U	unbound
+sync.save-an-editable-contribution	455	sync.md#what-persists	Save an editable contribution	5,7	worker	localdata	png	U	unbound
+sync.make-a-contribution-ready-to-send	456	sync.md#sending-changes	Make a contribution ready to send	5,7	worker	localdata	none	U	unbound
+sync.request-completion-or-sign-off	457	sync.md#sending-changes	Request completion or sign-off	6,7	worker	core	none	U	unbound
+sync.run-a-retry-cycle	458	sync.md#sending-changes	Run a retry cycle	7	worker	core,localdata	none	U	unbound
+sync.pack-workflow-requests	459	sync.md#sending-changes	Pack workflow requests	7	worker	localdata	none	U	unbound
+sync.send-photographs-and-work	460	sync.md#sending-changes	Send photographs and work	7	worker	core,native	none	U	unbound
+sync.retry-a-provisional-prefix	461	sync.md#sending-changes	Retry a provisional prefix	7	worker	localdata	none	U	unbound
+sync.retry-a-retained-fork	462	sync.md#sending-changes	Retry a retained fork	7	worker	localdata	none	U	unbound
+sync.recover-an-initial-checkout	463	sync.md#what-happens-at-the-service	Recover an initial checkout	7	worker	localdata	none	U	unbound
+sync.submit-sign-off-to-the-service	464	sync.md#sending-changes	Submit sign-off to the service	6,7	worker	localdata	none	U	unbound
+sync.seek-an-opening-on-the-service	465	sync.md#opening-and-joining	Seek an opening on the service	7	service	service	none	U	unbound
+sync.admit-work-on-the-service	466	sync.md#what-happens-at-the-service	Admit work on the service	7	service	service	none	U	unbound
+sync.show-or-hide-work	467	sync.md#receiving-changes	Show or hide Work	7	worker	core	none	U	unbound
+sync.renew-observation	468	sync.md#receiving-changes	Renew observation	7	worker	core	none	U	unbound
+sync.read-the-observation-stream	469	sync.md#receiving-changes	Read the observation stream	7	worker	core,native	none	U	unbound
+sync.ask-for-contribution-history	470	sync.md#receiving-changes	Ask for contribution history	3,7	worker	core	none	U	unbound
+sync.receive-availability	471	sync.md#receiving-changes	Receive availability	7	worker	service	gif+png	U	unbound
+sync.receive-photo-bearing-data	472	sync.md#receiving-changes	Receive photo-bearing data	7	worker	service	png	U	unbound
+sync.receive-a-partial-workflow	473	sync.md#applying-incoming-information	Receive a partial workflow	7	worker	localdata	none	U	unbound
+sync.receive-a-full-opening	474	sync.md#applying-incoming-information	Receive a full opening	7	worker	localdata	none	U	unbound
+sync.receive-facts-out-of-order	475	sync.md#applying-incoming-information	Receive facts out of order	7	worker	localdata	none	U	unbound
+sync.repair-missing-data	476	sync.md#applying-incoming-information	Repair missing data	7	worker	localdata	none	U	unbound
+sync.receive-a-witness	477	sync.md#applying-incoming-information	Receive a witness	7	worker	core,localdata	none	U	unbound
+sync.receive-a-closure	478	sync.md#applying-incoming-information	Receive a closure	7	worker	core,localdata	png	U	unbound
+sync.refresh-the-open-inspection	479	sync.md#applying-incoming-information	Refresh the open inspection	4,7	worker	core	none	U	unbound
+sync.clear-saved-content-or-remove-local-history	480	sync.md#what-persists	Clear saved content or remove local history	3,7	worker	core,localdata	none	U	unbound
+sync.activate-configuration	481	sync.md#project-updates-and-background-notifications	Activate configuration	2,7	worker	core,localdata	none	U	unbound
+sync.retry-initial-configuration	482	sync.md#project-updates-and-background-notifications	Retry initial configuration	2,7	worker	core,localdata	none	U	unbound
+sync.register-for-background-notifications	483	sync.md#project-updates-and-background-notifications	Register for background notifications	7,9	ios	ios	none	U	unbound
+sync.bind-installation-to-account	484	sync.md#project-updates-and-background-notifications	Bind installation to account	7,9	ios	ios	none	U	unbound
+sync.receive-a-configuration-notification	485	sync.md#project-updates-and-background-notifications	Receive a configuration notification	7,9	ios	ios	none	U	unbound
+sync.apply-a-changed-default	486	sync.md#project-updates-and-background-notifications	Apply a changed default	7	worker	core,localdata	none	U	unbound
+sync.end-an-account-session	487	sync.md#project-updates-and-background-notifications	End an account session	2,7	worker	core,native	none	U	unbound
+design.launch-and-recovery-branding	495	design.md#from-launch-to-the-tabs	Launch and recovery branding	9	ios	ios	none	U	unbound
+design.logo-and-appearance	496	design.md#colours-lettering-and-assets	Logo and appearance	9	ios	ios	png	U	unbound
+design.text-size	497	design.md#colours-lettering-and-assets	Text size	9	ios	ios	none	U	unbound
+design.light-and-dark-colours	498	design.md#colours-lettering-and-assets	Light and dark colours	9	ios	ios	png	U	unbound
+design.login-focus-and-submission	499	design.md#buttons-inputs-and-focus	Login focus and submission	2,9	access	native	gif+png	U	unbound
+design.login-panel-and-hint	500	design.md#buttons-inputs-and-focus	Login panel and hint	2,9	access	native	png	U	unbound
+design.shared-action-buttons	501	design.md#buttons-inputs-and-focus	Shared action buttons	9	worker	native	png	U	unbound
+design.workspace-selection	502	design.md#from-launch-to-the-tabs	Workspace selection	2,9	worker	core,native	none	U	unbound
+design.tab-appearance	503	design.md#from-launch-to-the-tabs	Tab appearance	2,9	worker	core,native	png	U	unbound
+design.retained-tab-and-membership	504	design.md#from-launch-to-the-tabs	Retained tab and membership	2,9	worker	core,native	none	U	unbound
+design.navigation-bars	505	design.md#from-launch-to-the-tabs	Navigation bars	9	worker	native	none	U	unbound
+design.settings-list	506	design.md#buttons-inputs-and-focus	Settings list	9	worker	native	none	U	unbound
+design.advanced-options	507	design.md#buttons-inputs-and-focus	Advanced Options	1.1,9	worker	core,native	none	U	unbound
+design.feedback-form	508	design.md#buttons-inputs-and-focus	Feedback form	8,9	worker	native	png	U	unbound
+design.wizard-sizing	509	design.md#step-strip-and-history	Wizard sizing	3,9	worker	core,native	png	U	unbound
+design.wizard-progress-and-back-target	510	design.md#step-strip-and-history	Wizard progress and back target	3,9	worker	core,native	png	U	unbound
+design.wizard-option	511	design.md#step-strip-and-history	Wizard option	3,9	worker	core,native	png	U	unbound
+design.history-row-selection	512	design.md#step-strip-and-history	History row selection	3,9	worker	core,native	none	U	unbound
+design.history-filters	513	design.md#step-strip-and-history	History filters	3,9	worker	core,native	png	U	unbound
+design.common-work-row	514	design.md#reading-a-work-row	Common work row	9	worker	core,native	png	U	unbound
+design.status-dot	515	design.md#reading-a-work-row	Status dot	9	worker	core,native	none	U	unbound
+design.phase-badge	516	design.md#reading-a-work-row	Phase badge	9	worker	core,native	png	U	unbound
+design.history-status-and-local	517	design.md#reading-a-work-row	History status and Local	3,9	worker	core,native	none	U	unbound
+design.work-surface-status-and-pin	518	design.md#reading-a-work-row	Work surface status and pin	4,9	worker	core,native	png	U	unbound
+design.severity-badge	519	design.md#reading-a-work-row	Severity badge	4,9	worker	core,native	png	U	unbound
+design.swipe-actions	520	design.md#reading-a-work-row	Swipe actions	4,9	worker	core,native	none	U	unbound
+design.loading-and-ready-toolbar	521	design.md#the-work-surface-at-different-sizes	Loading and ready toolbar	4,9	worker	core,native	gif+png	U	unbound
+design.export-failure-inset	522	design.md#the-work-surface-at-different-sizes	Export failure inset	10	ios-export	ios	none	U	unbound
+design.mode-space	523	design.md#the-work-surface-at-different-sizes	Mode space	4,9	worker	core,native	png	U	unbound
+design.segmented-controls	524	design.md#the-work-surface-at-different-sizes	Segmented controls	4,9	worker	core,native	png	U	unbound
+design.vehicle-centring	525	design.md#the-work-surface-at-different-sizes	Vehicle centring	4,9	worker	core,native	gif+png	U	unbound
+design.grid-and-pin-accessibility	526	design.md#the-work-surface-at-different-sizes	Grid and pin accessibility	4,9	worker	core,native	none	U	unbound
+design.list-and-filter-scrolling	527	design.md#the-work-surface-at-different-sizes	List and filter scrolling	4,9	worker	core,native	none	U	unbound
+design.status-menu	528	design.md#the-work-surface-at-different-sizes	Status menu	4,9	worker	core,native	none	U	unbound
+design.multi-select-trigger	529	design.md#the-work-surface-at-different-sizes	Multi-select trigger	4,9	worker	core,native	png	U	unbound
+design.multi-select-popover	530	design.md#the-work-surface-at-different-sizes	Multi-select popover	4,9	worker	core,native	png	U	unbound
+design.retained-vehicle-filters	531	design.md#the-work-surface-at-different-sizes	Retained vehicle filters	4,9	worker	core,native	none	U	unbound
+design.sign-off-footer-and-sheet	532	design.md#the-work-surface-at-different-sizes	Sign-off footer and sheet	6,9	worker	core,native	png	U	unbound
+design.sheet-geometry	533	design.md#sheet-height-and-rotation	Sheet geometry	9	ios	ios	png	U	unbound
+design.editor-sheet-height	534	design.md#sheet-height-and-rotation	Editor sheet height	9	ios	ios	png	U	unbound
+design.rotation-and-correction	535	design.md#sheet-height-and-rotation	Rotation and correction	9	ios	ios	png	U	unbound
+design.editor-layout	536	design.md#sheet-height-and-rotation	Editor layout	5,9	worker	core,native	png	U	unbound
+design.join-overlay	537	design.md#sheet-height-and-rotation	Join overlay	5,9	worker	core,native	none	U	unbound
+design.catalogue-selection	538	design.md#sheet-height-and-rotation	Catalogue selection	5,9	worker	core,native	png	U	unbound
+design.catalogue-transition	539	design.md#sheet-height-and-rotation	Catalogue transition	5,9	worker	core,native	none	U	unbound
+design.quantity-and-notes	540	design.md#sheet-height-and-rotation	Quantity and Notes	5,9	worker	core,native	png	U	unbound
+design.breakdown	541	design.md#sheet-height-and-rotation	Breakdown	5,9	worker	core,native	png	U	unbound
+design.verdict-controls	542	design.md#sheet-height-and-rotation	Verdict controls	5,6,9	worker	core,native	none	U	unbound
+design.contribution-card	543	design.md#sheet-height-and-rotation	Contribution card	5,9	worker	core,native	none	U	unbound
+design.contribution-report	544	design.md#sheet-height-and-rotation	Contribution report	5,9	worker	core,native	none	U	unbound
+design.thumbnail-stack	545	design.md#thumbnails-and-full-screen-photos	Thumbnail stack	5,9	worker	core,native	png	U	unbound
+design.photo-viewer	546	design.md#thumbnails-and-full-screen-photos	Photo viewer	5,9	worker	core,native	png	U	unbound
+design.photo-navigation-and-deletion	547	design.md#thumbnails-and-full-screen-photos	Photo navigation and deletion	5,9	worker	core,native	none	U	unbound
+design.administrative-list-styling	548	design.md#disconnected-presentations-in-the-pinned-source	Administrative list styling	9,10	inactive	none	none	X	unbound
+design.cohort-layout	549	design.md#disconnected-presentations-in-the-pinned-source	Cohort layout	9,10	inactive	none	none	X	unbound
+design.report-and-table-layout	550	design.md#disconnected-presentations-in-the-pinned-source	Report and table layout	9,10	inactive	none	none	X	unbound
+sources.rotate-iphone	551	sources.md#what-identifies-the-source	Rotate iPhone	9	ios	ios	png	U	unbound
+sources.rotate-ipad	552	sources.md#what-identifies-the-source	Rotate iPad	9	ios	ios	gif+png	U	unbound
+journeys.first-pair-overlaps	560	journeys.md#visit-with-findings	First pair overlaps	5,7	worker	localdata,service	png	U	unbound
+journeys.independent-departure	561	journeys.md#visit-with-findings	Independent departure	6,7	worker	service	gif+png	U	unbound
+journeys.second-pair-overlaps	562	journeys.md#visit-with-findings	Second pair overlaps	6,7	worker	localdata,service	png	U	unbound
+journeys.third-pair-overlaps	563	journeys.md#visit-with-findings	Third pair overlaps	6,7	worker	localdata,service	png	U	unbound
+journeys.repeated-stages	564	journeys.md#visit-with-findings	Repeated stages	6,7	worker	localdata,service	gif+png	U	unbound
+journeys.opposing-verdicts	565	journeys.md#visit-with-concurrent-verdicts	Opposing verdicts	6,7	worker	localdata,service	none	U	unbound
+journeys.empty-visit	566	journeys.md#visit-without-findings	Empty visit	6,7	worker	localdata,service	png	U	unbound
+journeys.later-visit	567	journeys.md#later-visit-at-the-same-place	Later visit	3,6,7	worker	localdata,service	png	U	unbound
+journeys.interruption-before-or-after-save	568	journeys.md#interruption-and-delay	Interruption before or after Save	5,7	worker	core,localdata	png	U	unbound
+journeys.reconnect-and-delayed-visibility	569	journeys.md#interruption-and-delay	Reconnect and delayed visibility	5,7	worker	core,localdata,service	none	U	unbound

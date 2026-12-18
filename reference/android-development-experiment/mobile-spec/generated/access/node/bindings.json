@@ -1,0 +1,11 @@
+{
+  "actionAffordances": {
+    "arguments": [
+      "state",
+      "actor",
+      "node"
+    ],
+    "export": "actionAffordances",
+    "module": "@visaris/local-data"
+  }
+}

@@ -1,0 +1,8 @@
+// swift-tools-version: 6.2
+import PackageDescription
+let package = Package(
+    name: "Checkpoint", platforms: [.macOS(.v26)],
+    dependencies: [.package(path: "../source/mobile/ios/VisarisInspect/Application"), .package(path: "../source/swift-composable-architecture")],
+    targets: [.testTarget(name: "OperationTests", dependencies: [.product(name: "VisarisInspectApplication", package: "Application"), .product(name: "ComposableArchitecture", package: "swift-composable-architecture")],
+                          swiftSettings: [.define("LEGACY")])]
+)

@@ -1,0 +1,95 @@
+{
+  "wording": "c7443b823f463a36b882d8cfd854f8a4384a5169740a79ad47f46506aea7bf5f",
+  "requirements": [
+    "10.3.1",
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "10.3.5",
+    "10.3.6",
+    "10.3.9",
+    "10.4.1",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "10.4.5",
+    "10.4.6",
+    "10.4.7",
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.5.4",
+    "10.5.5",
+    "10.5.6",
+    "10.5.7",
+    "10.5.8",
+    "10.5.9",
+    "10.5.10",
+    "10.5.11",
+    "10.5.12",
+    "10.5.13",
+    "10.5.14",
+    "10.5.15",
+    "10.5.16",
+    "10.5.17",
+    "10.5.18"
+  ],
+  "imports": {
+    "Address": "../../requirement-12/workflow/Address.fst",
+    "Policy": "../../requirement-6/policy/Policy.fst",
+    "Pin": "../../requirement-6/policy/Pin.fst",
+    "Chronology": "../../requirement-6/history/Chronology.fst"
+  },
+  "modules": [
+    "Address",
+    "Chronology",
+    "Policy",
+    "Pin",
+    "Report",
+    "Examples",
+    "ExportCodec",
+    "Suite"
+  ],
+  "counts": {
+    "reportContent": 55,
+    "listAndReport": 10,
+    "resumeExport": 4
+  },
+  "specMutations": [
+    {
+      "module": "Report",
+      "definition": "valid",
+      "layer": "law"
+    },
+    {
+      "module": "Report",
+      "definition": "witness",
+      "layer": "witness"
+    },
+    {
+      "module": "Report",
+      "definition": "witnessed",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Report",
+      "definition": "sum_deltas",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Report",
+      "definition": "when_written",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Report",
+      "definition": "eligible",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Report",
+      "definition": "visible",
+      "layer": "vocabulary"
+    }
+  ]
+}

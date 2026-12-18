@@ -1,0 +1,21 @@
+amends "../CONFIG.pkl"
+id = "7.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Libraries"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/scanner.mts"
+        operations {
+          ["keys"] { source = "libraries/data-model/applied/local-data/src/scan-match.ts"; export = "scanIdentifierKeys" }
+          ["match"] { source = "libraries/data-model/applied/local-data/src/javascriptcore.ts"; export = "matchScanIdentifiers" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+amends "../CONFIG.pkl"
+id = "22.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Libraries"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/localdata/cabAndCatalogue.mts"
+      operations {
+        ["prepare"] { source = "libraries/data-model/applied/local-data/src/relational/schema.ts"; export = "prepareRelationalStorage" }
+        ["encodeDelivery"] { source = "libraries/contracts/src/api-contract.ts"; export = "encodeGlobalConfigurationDelivery" }
+        ["deliver"] { source = "libraries/data-model/applied/local-data/src/javascriptcore.ts"; export = "receiveConfigurationDelivery" }
+        ["wizard"] { source = "libraries/data-model/applied/local-data/src/javascriptcore.ts"; export = "wizardProjection" }
+        ["join"] { source = "libraries/data-model/applied/local-data/src/javascriptcore.ts"; export = "joinVehicle" }
+        ["exists"] { source = "libraries/data-model/applied/local-data/src/relational/repository.ts"; export = "workflowExists" }
+      }
+    }
+  }
+}

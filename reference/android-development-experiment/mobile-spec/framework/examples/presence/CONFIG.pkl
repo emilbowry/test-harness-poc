@@ -1,0 +1,24 @@
+local function operation(symbol: String) = new Dynamic {
+  `module` = "@example/presence"
+  export = symbol
+}
+
+targets {
+  node {
+    backend = "javascript"
+    source = "../../.."
+    revision = "HEAD"
+    packages = new Listing { "framework/examples/presence/native" }
+    build = false
+    bindings {
+      describe = operation("describe")
+      negate = operation("negate")
+    }
+    mutations = new Listing {
+      new {
+        file = "framework/examples/presence/native/index.js"
+        export = "describe"
+      }
+    }
+  }
+}

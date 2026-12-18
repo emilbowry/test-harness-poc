@@ -1,0 +1,67 @@
+open module Migration
+
+class Target {
+  path: String
+  revision: String
+  accountFormat: "single-role"|"role-set"
+  resumeCommand: "resume"|"resume --cache-maintenance-quiesced" = "resume"
+  hierarchyFilters: Boolean = true
+}
+class Test {
+  number: Int(this >= 0)
+  runner: String
+}
+class Operation {
+  source: String(!isEmpty)
+  export: String(!isEmpty)
+  kind: "function"|"value"|"entry"|"command"|"resource" = "function"
+}
+
+class Production {
+  hierarchyFilters: Boolean? = null
+  requiresOnline: Boolean = false
+  requiresSimulator: Boolean = false
+  accountFormat: ("single-role"|"role-set")? = null
+  adapter: String(!isEmpty)
+  operations: Mapping<String, Operation>(!isEmpty)
+}
+
+class Binding {
+  target: String
+  scope: String
+  test: Int(this >= 0)
+  production: Production? = null
+}
+
+targets: Mapping<String, Target> = new {
+  ["archived-dev"] {
+    path = "../../development/milestones/pre-shared-swift-migration"
+    revision = "c0edc798f33c2d7afc203b392204cda7b42606b2"
+    accountFormat = "role-set"
+    resumeCommand = "resume --cache-maintenance-quiesced"
+  }
+  ["testing"] {
+    path = "../../development/core/testing"
+    revision = "c96c3a1919aede3645a0877c4ada42be2d0d758e"
+    accountFormat = "single-role"
+  }
+  ["experimental"] {
+    path = "../../development/experimental/shared-swift-android"
+    revision = "0f927fbe152827702b6cea9982ffb931a4c0f5e0"
+    accountFormat = "single-role"
+    hierarchyFilters = false
+  }
+  // Describe the revision under test. Change these independently as each feature lands.
+  ["dev"] {
+    path = "../../development/core/dev"
+    revision = "0f927fbe152827702b6cea9982ffb931a4c0f5e0"
+    accountFormat = "single-role"
+    hierarchyFilters = false
+  }
+}
+runners: Mapping<String, Listing<String>> = new {
+  ["mts"] { "node"; "support/run.mts" }
+}
+id: String = ""
+tests: Listing<Test> = new {}
+bindings: Listing<Binding> = new {}

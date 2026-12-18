@@ -1,0 +1,83 @@
+# Current work exports and administrative access
+
+<requirements>
+- 10. The mobile app shall restrict reporting to authorised work in the active workspace.
+    - 10.1. The mobile app shall keep administrative work outside the worker workspace.
+        - 10.1.1. If a fresh or restored account has administrator authority, the app shall prevent workspace activation.
+        - 10.1.2. If a fresh or restored account has maintainer authority, the app shall prevent workspace activation.
+        - 10.1.3. The worker workspace shall exclude the Active Workflows destination.
+        - 10.1.4. The worker workspace shall exclude controls for removing participants or closing a cohort administratively.
+        - 10.1.5. The worker workspace shall exclude the Reports catalogue and its archive exports.
+    - 10.2. The Work Surface shall offer local work export for a ready inspection.
+        - 10.2.1. When the worker chooses a format on an idle ready surface, the surface shall start one export of the workflow ready at that instant.
+        - 10.2.2. The surface shall allow export while offline.
+        - 10.2.3. The surface shall allow export from a read-only inspection.
+        - 10.2.4. The surface shall allow export before any contribution is recorded.
+        - 10.2.5. While the export awaits preparation or a sharing result, the surface shall reject repeat export requests.
+        - 10.2.6. When a vehicle switch finishes after format selection, the export shall retain its original target.
+        - 10.2.7. While the surface lacks a ready record, the surface shall withhold export.
+        - 10.2.8. When the worker requests the available formats, the surface shall offer Spreadsheet (.xlsx) and PDF (.pdf) without starting an export.
+        - 10.2.9. When the worker dismisses the format choice without selecting a format, the surface shall preserve the current export state and any existing error.
+        - 10.2.10. While an export awaits preparation or sharing, the surface shall indicate that the export is in progress.
+    - 10.3. The local work exporter shall represent one consistent view of local work for the selected account and membership.
+        - 10.3.1. When local work exists, the exporter shall use that work with its retained configuration.
+        - 10.3.2. If only a retained initialisation preview exists, the exporter shall produce a report with zero contributions.
+        - 10.3.3. If neither local work nor a preview exists, the exporter shall report a preparation failure.
+        - 10.3.4. The exporter shall restrict the snapshot to the requested workflow's dispatch subtree.
+        - 10.3.5. The exporter shall ignore list filters when selecting contributions.
+        - 10.3.6. The exporter shall exclude edits held only in an open editor.
+        - 10.3.7. When work changes during export, the report shall keep the item's details, status and evidence consistent with one point in time.
+        - 10.3.8. The exporter shall leave the worker's list filters unchanged.
+        - 10.3.9. The exporter shall leave persisted work and pending actions unchanged.
+        - 10.3.10. The exporter shall prepare the report without initiating a network request.
+    - 10.4. The local work exporter shall select eligible items before listing their contributions.
+        - 10.4.1. The exporter shall group immediate dispatch children sharing evidence according to the work list quantity rule.
+        - 10.4.2. The exporter shall identify each quantity group by the same representative item as the unfiltered work list.
+        - 10.4.3. If a representative lacks a status under the exporting worker's role, the exporter shall omit that group.
+        - 10.4.4. The exporter shall order eligible items by descending creation time of the earliest entry held directly on each representative.
+        - 10.4.5. The exporter shall include one row per contribution at each of its placements at or below the representative item.
+        - 10.4.6. The exporter shall order each item's rows from earliest to latest contribution.
+        - 10.4.7. The exporter shall repeat the group quantity on every row of that item.
+    - 10.5. The local work report shall identify the scope and provenance of the exported work.
+        - 10.5.1. The header shall identify the workflow by its path through the dispatch node.
+        - 10.5.2. The header shall identify the captured views in configured dimension order.
+        - 10.5.3. The header shall show the current workflow phase with Closed for a wholly closed root.
+        - 10.5.4. When a contribution lacks both witness and delta, the row shall show Saved.
+        - 10.5.5. When a contribution lacks a witness but has a delta including zero, the row shall show Pending sync.
+        - 10.5.6. When a contribution lacks a witness, the row shall attribute it to On this device.
+        - 10.5.7. When a contribution lacks a witness, the row shall use the current workflow phase.
+        - 10.5.8. When a contribution has a witness, the row shall show Submitted even after closure.
+        - 10.5.9. When a contribution has a witness, the row shall attribute it to that witness.
+        - 10.5.10. When a contribution has a witness, the row shall show its attributed phase at creation.
+        - 10.5.11. The row shall identify the representative item's path below the dispatch node.
+        - 10.5.12. The row shall include the representative item's severity independently of on-screen visibility.
+        - 10.5.13. The row shall give the grid number of the contribution's holding when positioned.
+        - 10.5.14. If the holding has no position, the row shall leave the location blank.
+        - 10.5.15. The row shall include the contribution's creation time.
+        - 10.5.16. The row shall preserve the contribution's note text after removal of a recognised leading metadata block.
+        - 10.5.17. The row shall include each locally available photo once in ascending order of its content digest.
+        - 10.5.18. If a referenced photo is missing locally, the row shall omit it without a placeholder.
+        - 10.5.19. The report shall disclose that it reflects information available on the exporting device.
+    - 10.6. The exporter shall preserve the contribution evidence and provenance required for each supported file format.
+        - 10.6.1. If any included photo cannot be decoded, the PDF exporter shall fail preparation before sharing.
+        - 10.6.2. When exporting a spreadsheet, the exporter shall preserve the original creation timestamp as text.
+        - 10.6.3. When exporting a spreadsheet, the exporter shall associate each embedded photograph with its own contribution.
+        - 10.6.4. When exporting a PDF, the exporter shall count contribution rows independently of item quantities.
+        - 10.6.5. If no rows qualify, the PDF shall state that no contributions have been recorded.
+        - 10.6.6. If a creation timestamp cannot be parsed, the PDF shall retain its original text.
+        - 10.6.7. When a note spans several pages, the PDF shall preserve its entire text in reading order.
+        - 10.6.8. The PDF shall disclose that saved and pending contributions are included and identify the local export date and time.
+    - 10.7. The exporter shall isolate export attempts across navigation, account changes, failure and relaunch.
+        - 10.7.1. When a new export starts, the surface shall clear any earlier export error.
+        - 10.7.2. When the worker returns from the surface before sharing begins, the app shall leave the export behind without presenting a share sheet on the destination screen.
+        - 10.7.3. When the worker leaves the account before sharing begins, the app shall prevent a later handoff of that account's file.
+        - 10.7.4. When the worker exports a report, the app shall make only the complete file for that export available to the receiving application.
+        - 10.7.5. If an export fails, the surface shall re-enable format selection.
+        - 10.7.6. When the worker retries, the exporter shall read a fresh snapshot.
+        - 10.7.7. When the app relaunches, the app shall leave prior export attempts inactive.
+        - 10.7.8. When a file is ready for a current export, the app shall offer only that single complete file for sharing.
+        - 10.7.9. When sharing completes or is cancelled, the app shall retire the temporary copy from further sharing.
+        - 10.7.10. When sharing completes or is cancelled, the surface shall allow another export without showing a receipt or error.
+        - 10.7.11. If local reading or rendering fails for a reason other than cancellation, the surface shall report a preparation error.
+        - 10.7.12. If the file or the means to share it is unavailable at handoff, the surface shall report a sharing error.
+</requirements>

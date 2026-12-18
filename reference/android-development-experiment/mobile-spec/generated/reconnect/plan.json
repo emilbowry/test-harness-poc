@@ -1,0 +1,1384 @@
+[
+  {
+    "cases": [
+      {
+        "active": [
+          "7.8.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              "{\"configurations\":[],\"workflows\":[],\"partial\":[]}"
+            ]
+          }
+        ],
+        "id": "before-close",
+        "input": {
+          "chunks": [
+            "{\"configurations\":[],\"workflows\":[],\"partial\":[]}\n"
+          ],
+          "holdOpen": true
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": []
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.8.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              "{\"configurations\":[],\"workflows\":[],\"partial\":[]}"
+            ]
+          }
+        ],
+        "id": "split-before-close",
+        "input": {
+          "chunks": [
+            "{\"configurations\":[],",
+            "\"workflows\":[],\"partial\":[]}\n"
+          ],
+          "holdOpen": true
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": [
+              "partial",
+              "{\"configurations\":[],\"workflows\":[],\"partial\":[]}"
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.8.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": []
+          }
+        ],
+        "id": "heartbeat-only",
+        "input": {
+          "chunks": [
+            "\n",
+            "\n"
+          ],
+          "holdOpen": false
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.8.4"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": [
+              "{\"configurations\":[],\"workflows\":[],\"partial\":[],\"facts\":[]}",
+              "{\"configurations\":[],\"workflows\":[],\"partial\":[]}",
+              "{\"configurations\":[],\"workflows\":[],\"partial\":[]}"
+            ]
+          }
+        ],
+        "id": "split-blank-repeat",
+        "input": {
+          "chunks": [
+            "{\"configurations\":[],\"workflows\":[],\"partial\":[],\"facts\":[]}\n",
+            "\n",
+            "{\"configurations\":[],",
+            "\"workflows\":[],\"partial\":[]}\n",
+            "{\"configurations\":[],\"workflows\":[],\"partial\":[]}\n"
+          ],
+          "holdOpen": false
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": [
+              "extra",
+              "{\"configurations\":[],\"workflows\":[],\"partial\":[],\"facts\":[]}",
+              "{\"configurations\":[],\"workflows\":[],\"partial\":[]}",
+              "{\"configurations\":[],\"workflows\":[],\"partial\":[]}"
+            ]
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "array": "string"
+    },
+    "coverage": "HTTP 200 NDJSON at the production line reader, including a response held open",
+    "domain": {
+      "optional": [],
+      "record": {
+        "chunks": {
+          "array": "string"
+        },
+        "holdOpen": "bool"
+      }
+    },
+    "laws": [
+      "7.8.1",
+      "7.8.2",
+      "7.8.3",
+      "7.8.4"
+    ],
+    "name": "lines",
+    "oracle": "finite",
+    "properties": {
+      "blank has no payload": true,
+      "no partial delivery": true,
+      "reject reversal": true,
+      "retain repeated frames": true
+    }
+  },
+  {
+    "cases": [
+      {
+        "active": [
+          "7.8.6",
+          "7.8.7",
+          "7.8.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                2,
+                4
+              ]
+            }
+          }
+        ],
+        "id": "successive-loss",
+        "input": {
+          "responses": [
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "",
+              "status": 0
+            },
+            {
+              "body": "",
+              "status": 200
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                2,
+                2,
+                4
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                3,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.8.6",
+          "7.8.7",
+          "7.8.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                30,
+                30
+              ]
+            }
+          }
+        ],
+        "id": "saturating-loss",
+        "input": {
+          "responses": [
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "",
+              "status": 0
+            },
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "",
+              "status": 0
+            },
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "",
+              "status": 0
+            },
+            {
+              "body": "",
+              "status": 200
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                2,
+                2,
+                4,
+                8,
+                16,
+                30,
+                30
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                3,
+                4,
+                8,
+                16,
+                30,
+                30
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.8.6",
+          "7.8.7",
+          "7.8.15",
+          "7.8.8",
+          "7.8.9"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": true,
+              "seconds": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "id": "reset-at-ceiling",
+        "input": {
+          "responses": [
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "",
+              "status": 0
+            },
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "",
+              "status": 0
+            },
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "{\"configurations\":[],\"workflows\":[],\"partial\":[]}\n",
+              "status": 200
+            },
+            {
+              "body": "",
+              "status": 0
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": true,
+              "seconds": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": true,
+              "seconds": [
+                2,
+                2,
+                4,
+                8,
+                16,
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": true,
+              "seconds": [
+                1,
+                3,
+                4,
+                8,
+                16,
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": true,
+              "seconds": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                2,
+                2
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.8.6",
+          "7.8.7",
+          "7.8.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "id": "blank-preserves-delay",
+        "input": {
+          "responses": [
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "\n",
+              "status": 200
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                2,
+                2
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.8.6",
+          "7.8.7",
+          "7.8.15",
+          "7.8.9"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": true,
+              "seconds": [
+                1,
+                1
+              ]
+            }
+          }
+        ],
+        "id": "valid-resets",
+        "input": {
+          "responses": [
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "{\"configurations\":[],\"workflows\":[],\"partial\":[]}\n",
+              "status": 200
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": true,
+              "seconds": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": true,
+              "seconds": [
+                2,
+                1
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": true,
+              "seconds": [
+                1,
+                2
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.8.6",
+          "7.8.7",
+          "7.8.19"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "id": "invalid-json",
+        "input": {
+          "responses": [
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "{\n",
+              "status": 200
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                2,
+                2
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.8.6",
+          "7.8.7",
+          "7.8.8",
+          "7.8.19"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                2,
+                4
+              ]
+            }
+          }
+        ],
+        "id": "incomplete-observation",
+        "input": {
+          "responses": [
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "",
+              "status": 0
+            },
+            {
+              "body": "{}\n",
+              "status": 200
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                2,
+                2,
+                4
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                3,
+                4
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                2,
+                5
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.8.6",
+          "7.8.7",
+          "7.8.18"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "id": "wrong-success-code",
+        "input": {
+          "responses": [
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "{\"configurations\":[],\"workflows\":[],\"partial\":[]}\n",
+              "status": 202
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                2,
+                2
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.8.6",
+          "7.8.7",
+          "7.8.18"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "id": "unauthorised",
+        "input": {
+          "responses": [
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "{\"configurations\":[],\"workflows\":[],\"partial\":[]}\n",
+              "status": 401
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                2,
+                2
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "7.8.6",
+          "7.8.7",
+          "7.8.18"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "id": "unavailable",
+        "input": {
+          "responses": [
+            {
+              "body": "",
+              "status": 200
+            },
+            {
+              "body": "{\"configurations\":[],\"workflows\":[],\"partial\":[]}\n",
+              "status": 503
+            }
+          ]
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                2,
+                2
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "historyRequested": false,
+              "seconds": [
+                1,
+                3
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "optional": [],
+      "record": {
+        "historyRequested": "bool",
+        "seconds": {
+          "array": "int"
+        }
+      }
+    },
+    "coverage": "Online worker stream interruptions and history requests after the first empty response",
+    "domain": {
+      "optional": [],
+      "record": {
+        "responses": {
+          "array": {
+            "optional": [],
+            "record": {
+              "body": "string",
+              "status": "int"
+            }
+          }
+        }
+      }
+    },
+    "laws": [
+      "7.8.6",
+      "7.8.7",
+      "7.8.15",
+      "7.8.3",
+      "7.8.8",
+      "7.8.9",
+      "7.8.18",
+      "7.8.19"
+    ],
+    "name": "retry",
+    "oracle": "finite",
+    "properties": {
+      "malformed cannot reset": true,
+      "only a decoded 200 resets": true,
+      "reject valid payload after HTTP error": true,
+      "saturate": true
+    }
+  }
+]

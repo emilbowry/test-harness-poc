@@ -1,0 +1,22 @@
+amends "../CONFIG.pkl"
+id = "6.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Services"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/settlement/handoff.mts"
+        operations {
+          ["archives"] { source = "libraries/services-shared/work-archive-store/src/work-archive-store.ts"; export = "S3WorkArchiveStore"; kind = "value" }
+          ["cold"] { source = "libraries/services-shared/workflow-runtime/src/cold-access.ts"; export = "ColdWorkAccess"; kind = "value" }
+          ["signOff"] { source = "libraries/services-shared/workflow-cohort-settlement/src/index.ts"; export = "signOffWorkflowMember" }
+        }
+      }
+    }
+  }
+}

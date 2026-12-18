@@ -1,0 +1,180 @@
+# Offline work, storage and synchronisation
+
+<requirements>
+- 7. The mobile runtime shall preserve committed worker evidence through interruption.
+    - 7.1. The workspace shall confine local work to the activated storage scope.
+        - 7.1.1. When a worker selects a membership, the workspace shall use its tenant within the signed-in account.
+        - 7.1.2. When the role changes within the same account and project, the workspace shall retain that worker's local evidence.
+        - 7.1.3. When the role changes, the workspace shall evaluate subsequent actions under the newly selected role.
+        - 7.1.4. While a different account is active, the workspace shall hide the previous account's private drafts.
+        - 7.1.5. While a different tenant is active, the workspace shall exclude the previous tenant's evidence from delivery.
+        - 7.1.6. When the session ends, the app shall initiate no further deliveries for that session.
+        - 7.1.7. When the session ends, the runtime shall retain local checkouts for their owner.
+        - 7.1.8. If a previous workspace finishes loading after the worker has changed membership, the workspace shall preserve the active membership's work and permissions.
+        - 7.1.9. When a replacement workspace starts opening, the app shall stop initiating deliveries for the departing workspace.
+        - 7.1.10. When a worker returns to a previously used membership, the app shall keep the returning worker's current inspection independent of late results from the previous activation.
+        - 7.1.11. When two identity issuers supply the same subject and tenant, the workspace shall isolate their local work, evidence, defaults and outstanding deliveries through restart.
+    - 7.2. The workspace shall allow offline access to locally retained inspections within a valid session.
+        - 7.2.1. While offline, the workspace shall exclude online-only offers from the available work list.
+        - 7.2.2. While offline, the workspace shall refuse to initialise a new inspection from the wizard.
+        - 7.2.3. When a downloaded inspection reopens offline, the workspace shall present its retained contributions.
+        - 7.2.4. When a downloaded inspection reopens offline, the workspace shall make its retained photographs viewable.
+        - 7.2.5. When a worker starts a selection, the wizard shall use the publication current for that account and project at the start of selection.
+        - 7.2.6. When a replacement default arrives, the wizard shall retain the publication used by the selection in progress.
+        - 7.2.7. When a replacement default arrives, the runtime shall preserve the configuration pin of each established inspection.
+        - 7.2.8. When an established inspection reopens, the runtime shall use the configuration identified by that inspection's pin.
+        - 7.2.9. When an online wizard checkout succeeds locally, the app shall retain both the provisional inspection and its outstanding membership request across a restart.
+        - 7.2.10. When a worker cancels a wait for missing work, the app shall stop advertising viewing interest solely associated with that wait.
+        - 7.2.11. When a worker cancels the wait for missing local work, the runtime shall retain the outstanding fork request.
+        - 7.2.12. When the same configuration delivery is repeated, the runtime shall leave the current default unchanged.
+        - 7.2.13. When the account activates, the app shall request missing defaults only for authorised roots without duplicating a request for a shared root.
+        - 7.2.14. If initial checkout is interrupted before it can be saved, the app shall leave neither a partial inspection nor an orphaned request for it after restart.
+        - 7.2.15. When an interrupted checkout is retried for the same publication and target, the workspace shall present one inspection without duplicating membership.
+        - 7.2.16. When a permitted initial-stage checkout loses connectivity after local creation but before service confirmation, the workspace shall retain its provisional opening and locally authorised work for later reconciliation.
+        - 7.2.17. When a witnessed root contribution with a delta arrives for the provisional opening, the workspace shall retire the temporary opening without counting it towards the confirmed phase.
+    - 7.3. The local runtime shall distinguish a saved draft from a pending submission.
+        - 7.3.1. While the inspection has no witnessed opening, the app shall withhold Save and all item decisions.
+        - 7.3.2. While the selected role is outside the inspection's active stage, the app shall keep the inspection read-only.
+        - 7.3.3. While the worker is absent from the active cohort, the app shall withhold Complete even on a finding they can save.
+        - 7.3.4. If the selected finding no longer allows the requested decision, the app shall create no submission for that decision.
+        - 7.3.5. When the worker saves a draft, the app shall show Saved and keep the draft editable under the same authority.
+        - 7.3.6. When the worker reopens that draft offline after process termination, the app shall restore its saved contents.
+        - 7.3.7. When the worker edits and saves a draft, the app shall show the revised evidence at all its placements without retaining an extra copy of the original.
+        - 7.3.8. When Complete promotes an unchanged draft from the current visit, the app shall preserve its contribution identifier through delivery.
+        - 7.3.9. When Complete promotes a draft at a node without a delta, the app shall submit a delta of one for that contribution.
+        - 7.3.10. When Complete promotes a draft at a node already holding a delta, the app shall submit a delta of zero for that contribution.
+        - 7.3.11. While a submitted contribution lacks a witness, the app shall retain it as pending even for a zero delta.
+        - 7.3.12. While a contribution is pending, the editor shall prohibit editing it as a saved draft.
+        - 7.3.13. When the worker reopens pending work offline after process termination, the app shall retain the submission under its existing identifier without requiring another decision.
+        - 7.3.14. While a draft remains private, the app shall exclude it from shared history and phase advancement.
+        - 7.3.15. When the app accepts Complete for the current visit, the outgoing evidence shall belong to that visit and have a creation time strictly later than its opening.
+        - 7.3.16. When the service has witnessed a submission, the app shall preserve the worker's evidence and attribution even if the service assigns a different delta.
+        - 7.3.17. If the current visit or worker changes before submission, the app shall prevent the earlier action from submitting evidence for the replacement visit or worker.
+    - 7.4. The local runtime shall publish changes at the boundary of the outermost transaction.
+        - 7.4.1. While a local change is uncommitted, the app shall exclude that change from other views and outgoing work.
+        - 7.4.2. When a local change succeeds, the app shall reflect all its effects on the affected inspection without requiring the worker to reopen it.
+        - 7.4.3. If a local change fails, the app shall expose no new submission or departure request from that change.
+        - 7.4.4. If a local change fails, the app shall restore the previously committed evidence and placements on reopening.
+        - 7.4.5. If delivery is interrupted after local completion, the app shall keep that submission pending until its witness arrives without reverting it to a draft.
+        - 7.4.6. If adding a photograph fails before the contribution is saved, the app shall keep the image out of saved evidence and uploads.
+    - 7.5. The storage adapter shall protect the scope's persisted evidence against unintended replacement.
+        - 7.5.1. The app shall keep the contents of each project's local workflow database unreadable without its owner's encryption key.
+        - 7.5.2. When the worker restarts with the original valid key, the app shall restore the existing inspection evidence and outstanding work.
+        - 7.5.3. If the key for existing local work is unavailable, the app shall report that recovery is needed without replacing that work.
+        - 7.5.4. If an incorrect key is supplied, the app shall withhold access to the existing local work.
+        - 7.5.5. If an attempt to open intact local work fails, the app shall preserve the ability to recover it with the original key.
+        - 7.5.6. The app shall identify each photograph exchanged with the service by the SHA-256 digest of its bytes.
+        - 7.5.7. When a worker clears saved work on an active inspection, the runtime shall remove only that inspection's drafts.
+        - 7.5.8. When a worker removes a closed copy, the runtime shall preserve current work at the same workflow identifier.
+        - 7.5.9. When a worker removes a local copy, the runtime shall leave the service archive intact.
+        - 7.5.10. When local removal succeeds, the app shall keep every photograph needed by other retained evidence available.
+        - 7.5.11. When local removal and photo cleanup succeed, the app shall release local copies of photographs used solely by the removed work.
+        - 7.5.12. If cleanup fails after commit, the runtime shall preserve the committed removal.
+        - 7.5.13. Where a device stores work for multiple accounts or projects, the app shall deny access to one scope's work using another scope's key.
+        - 7.5.14. When the worker removes a terminal copy, the app shall stop requesting membership of that completed inspection.
+        - 7.5.15. When local application data alone is copied to another device, the app shall prevent access to the original device's protected work through that copy.
+    - 7.6. The delivery planner shall derive outstanding work from retained facts.
+        - 7.6.1. When the process restarts, the app shall offer eligible uploads without another worker submission.
+        - 7.6.2. The planner shall exclude private drafts from work packets.
+        - 7.6.3. The planner shall exclude photographs referenced solely by private drafts from upload.
+        - 7.6.4. The planner shall exclude contributions by other subjects from the local author's upload set.
+        - 7.6.5. The app shall exclude a provisional opening from submitted worker evidence.
+        - 7.6.6. The planner shall exclude closed contributions from active uploads.
+        - 7.6.7. The app shall exclude contributions from an earlier visit from the current visit's targeted uploads.
+        - 7.6.8. When an outstanding contribution is due, the planner shall include its placement information with the contribution.
+        - 7.6.9. When a selected contribution lacks a witness, the planner shall offer each available referenced photograph once per delivery cycle.
+        - 7.6.10. If a referenced photograph is unavailable locally, the outgoing work shall still identify the photograph by its digest.
+        - 7.6.11. When a retry is due, the app shall send the original pending contribution with the same identifier and placements.
+        - 7.6.12. When the worker signs off locally, the app shall keep the departure request associated with that opening through restart.
+        - 7.6.13. While a local submission for this opening lacks a witness, the app shall withhold departure even between retries and even for a zero delta.
+        - 7.6.14. If the departure request belongs to a previous opening, the planner shall exclude it.
+        - 7.6.15. If the worker is no longer a member, the planner shall exclude the departure request.
+        - 7.6.16. When the worker remains a member and all their current submissions are witnessed, the app shall send the recorded departure for that opening on the next eligible attempt without a second sign-off.
+        - 7.6.17. If a selected bundle would take a non-empty packet above 500000 encoded bytes, the planner shall start a new packet with that entire bundle.
+        - 7.6.18. If a selected bundle would take the current packet to exactly 500000 encoded bytes, the planner shall include that bundle in the current packet.
+        - 7.6.19. When a witnessed contribution still lacks confirmation of a placement path, the app shall include the missing path information at the next due attempt.
+        - 7.6.20. When an outstanding membership request is due, the app shall send it even if no contribution is due.
+        - 7.6.21. When membership is confirmed for the local worker, the app shall stop sending the corresponding join request.
+        - 7.6.22. When provisional opening evidence is due, the app shall offer it even if no membership request is due.
+        - 7.6.23. When the planner selects a contribution eligible for initial checkout recovery, the planner shall include its witnessed opening.
+        - 7.6.24. When the planner selects a contribution eligible for initial checkout recovery, the planner shall include its complete placement paths.
+        - 7.6.25. If evidence is submitted again after local sign-off but before departure, the app shall withhold the outstanding departure until that evidence is witnessed.
+        - 7.6.26. When an author witness arrives, the app shall stop uploading that contribution's photos solely for that submission.
+        - 7.6.27. When a targeted upload includes pending evidence by a stage-zero member with exactly one witnessed zero-delta root opening, the planner shall include recovery for that original opening and its placements.
+        - 7.6.28. If the sender is outside stage zero, lacks membership or lacks a unique witnessed initial opening, the planner shall omit initial checkout recovery.
+        - 7.6.29. If a packet contains no pending local contributions, the planner shall omit initial checkout recovery.
+    - 7.7. The scheduler shall resume suspended delivery on reconnection.
+        - 7.7.1. While delivery is suspended, the app shall initiate no delivery attempts.
+        - 7.7.2. When the network becomes unavailable, the app shall preserve outstanding work for later delivery.
+        - 7.7.3. When connectivity returns to an active workspace, the app shall immediately retry outstanding work eligible for a reconnect retry.
+        - 7.7.4. If a connectivity report repeats the current state, the app shall neither bring forward a retry nor postpone it solely because of that report.
+        - 7.7.5. When multiple inspections change before the next delivery opportunity, the app shall include every due change without duplicating a submission because the same inspection changed twice.
+        - 7.7.6. If delivery preparation fails while online, the app shall retry after five seconds unless a new delivery opportunity arises earlier.
+        - 7.7.7. When delivery preparation succeeds, the app shall attempt the next outstanding work when it first becomes due unless a new event changes its eligibility.
+        - 7.7.8. When a worker changes tabs, the app shall continue delivery without resetting retry times.
+        - 7.7.9. If an upload attempt fails, the scheduler shall retry eligible pending work without a new worker action.
+        - 7.7.10. When an upload, membership request, provisional opening or repair request first becomes eligible, the app shall offer it without an initial retry delay.
+        - 7.7.11. While a membership request, provisional opening or known gap remains outstanding without a reset, the app shall retry it after successive delays of 1, 2, 4, 8, 16, 32 and then 64 seconds between further attempts.
+        - 7.7.12. When connectivity returns, the app shall preserve the next due time for a previously attempted provisional opening.
+        - 7.7.13. When connectivity returns, the app shall make outstanding membership requests, gap repairs and contribution uploads immediately eligible for retry.
+        - 7.7.14. When an inspection is selected for delivery before an individual upload is due, the app shall exclude that upload from the work packets.
+    - 7.8. The observation client shall process an incremental stream for the active workspace.
+        - 7.8.1. When a complete nonempty observation line arrives on an accepted stream, the client shall make it available without waiting for the stream to close.
+        - 7.8.2. If an observation spans transport chunks, the client shall deliver the complete line once without presenting partial content.
+        - 7.8.3. When a blank heartbeat arrives, the client shall skip workflow processing for that line.
+        - 7.8.4. The client shall process frames in stream order.
+        - 7.8.5. When connectivity is lost, the client shall stop accepting observations from the disconnected stream.
+        - 7.8.6. If the active online stream ends or fails, the client shall reconnect after the current backoff.
+        - 7.8.7. When a new online observation session first loses its stream, the client shall retry after one second.
+        - 7.8.8. While successive connections fail without a valid observation, the client shall retry after successive delays of 1, 2, 4, 8, 16 and then 30 seconds between further attempts.
+        - 7.8.9. When a valid observation arrives on an HTTP 200 stream, the client shall retry after one second on the next interruption.
+        - 7.8.10. When the viewing interest changes, the client shall advertise the changed lease immediately.
+        - 7.8.11. While Work is hidden, the client shall exclude any viewing identifier from the lease.
+        - 7.8.12. While closed history is visible, the client shall exclude its identifier from the viewing field.
+        - 7.8.13. While the lease body is unchanged, the client shall suppress ordinary renewal attempts for 300 seconds after the later of the last advertisement and the last matching author witness.
+        - 7.8.14. When a specific repair is due, the client shall bypass ordinary renewal suppression for that request.
+        - 7.8.15. When a connection delivers its first valid observation, the client shall request contribution history.
+        - 7.8.16. When requesting contribution history, the client shall partition local non-terminal workflow identifiers into batches of at most 64.
+        - 7.8.17. If the history request has no local identifiers, the client shall issue one request without the identifier query.
+        - 7.8.18. If the observation response status differs from HTTP 200, the client shall accept no observations from that response.
+        - 7.8.19. If the client receives a malformed nonempty frame, the client shall continue the existing retry sequence without counting that frame as a successful observation.
+        - 7.8.20. While the workspace is inactive or offline, the client shall make no new observation connections.
+        - 7.8.21. When an earlier connection delivers data after a replacement connection has opened, the client shall prevent that data from changing the active workspace.
+    - 7.9. The local runtime shall reconcile observations with retained evidence.
+        - 7.9.1. The app shall make the accepted changes from one observation visible together without exposing a partial update.
+        - 7.9.2. If a placement arrives before the finding or its contribution, the app shall keep it available for later association without showing it on another finding.
+        - 7.9.3. When all parts of an out-of-order contribution have arrived, the app shall show it once at each intended placement.
+        - 7.9.4. If an identity needed for a placement is missing, the planner shall request the missing information when due.
+        - 7.9.5. If the device only receives an upload acknowledgement, the runtime shall leave the submission pending.
+        - 7.9.6. When the runtime applies a matching author witness, the runtime shall clear the contribution's pending status.
+        - 7.9.7. When the runtime applies a matching author witness, the runtime shall adopt the observed effective delta.
+        - 7.9.8. When an identical observation is repeated, the runtime shall preserve a single copy of the contribution at each placement.
+        - 7.9.9. When the runtime receives a closure for a different configuration pin, the runtime shall ignore it.
+        - 7.9.10. When a closure applies to an earlier opening, the runtime shall preserve the later opening.
+        - 7.9.11. When a closure applies, the runtime shall exclude unwitnessed evidence from the closed history.
+        - 7.9.12. If an unknown workflow is only partially observed, the app shall exclude it from work available offline.
+        - 7.9.13. If a partial observation supplies a different pin, the runtime shall preserve the existing provisional pin.
+        - 7.9.14. When a full observation supplies an available replacement configuration for a provisional checkout, the runtime shall adopt the observed pin.
+        - 7.9.15. When an inspection closes, the app shall preserve its witnessed evidence in history without counting it towards the next inspection's phase.
+        - 7.9.16. When a closed copy is removed before another workflow's remaining evidence arrives, the app shall still show the other workflow's contribution at the correct placement once its missing parts arrive.
+        - 7.9.17. When the same evidence arrives in different orders, the app shall show the same completed associations and outstanding work after all prerequisites have arrived.
+    - 7.10. The mobile clients shall preserve the same observable work, access decisions and outstanding deliveries across supported platforms.
+        - 7.10.1. When a worker reopens an inspection, the app shall attribute new evidence to the active subject even after another account used the device.
+        - 7.10.2. When a worker reopens a saved finding offline, the app shall restore its catalogue path, placement, note and available photographs together.
+        - 7.10.3. When a worker edits and saves a draft offline, the app shall show the edited version once after restart without making it visible to a colleague.
+        - 7.10.4. When two operations on the same work overlap, the app shall expose a result consistent with a possible order of the completed operations including any refusal.
+        - 7.10.5. If local evidence cannot be read, the app shall report the failure without presenting an empty inspection as a successful read.
+        - 7.10.6. When equivalent workers follow the same supported actions on both platforms, the apps shall agree on visible findings, status, authority and available decisions after each action.
+        - 7.10.7. When both platforms recover the same committed work, the apps shall offer the same outstanding evidence, placements, photos and departures under the same delivery conditions.
+        - 7.10.8. When a worker confirms a decision once in a release build, the app shall show the resulting decision once and preserve it on reopening.
+    - 7.11. The workspace shall reconstruct connected work from unordered observations and request missing evidence by identity.
+        - 7.11.1. When nodes, relationships, placements and contributions arrive out of order or repeatedly, the workspace shall retain each distinct fact once for the matching workflow.
+        - 7.11.2. When a received node connects to the workflow root or an already resolved node through a complete path of received nodes, the workspace shall resolve that connected branch while withholding disconnected fragments.
+        - 7.11.3. When both the resolved node and the referenced contribution are available, the workspace shall materialise their received placement without waiting for other branches.
+        - 7.11.4. If a received placement or either endpoint of a received relationship names a node absent from both retained and resolved facts, the planner shall request that node by its exact identity.
+        - 7.11.5. If a received placement names a missing contribution, the planner shall request that contribution by its exact identity.
+        - 7.11.6. If a received contribution lacks a placement in both retained and resolved facts, the planner shall request placements for that contribution's exact identity.
+        - 7.11.7. When several facts identify the same missing information, the planner shall issue one request per missing kind and identity in that workflow and retire it once supplied.
+        - 7.11.8. When the effective deltas in a generation sum to zero without an identified missing fact, the planner shall infer no gap solely from that sum.
+        - 7.11.9. When a later observation supplies a delta for an already closed witnessed contribution, the workspace shall retain the closed contribution without a delta and exclude it from live phase calculations.
+</requirements>

@@ -1,0 +1,70 @@
+# Network boundaries, authentication claims, emission scheduling, publication and archive delivery
+
+<requirements>
+- 13. The service shall restrict access to authorised principals and preserve the identities of published configurations, work and archived evidence across delivery attempts.
+    - 13.1. The service shall enforce identity claims, developer authentication, origin isolation and pagination boundaries.
+        - 13.1.1. When an authenticated tenant identity token matches the configured issuer and client with an issue time at or before now and expiry strictly after now, the service shall accept its identity claims.
+        - 13.1.2. If a token has an unrecognised issuer, mismatched audience, non-identity purpose, expiry at or before now or issue time after now, the service shall reject authentication.
+        - 13.1.3. When validating a developer identity token, the service shall additionally require level-four assurance, password, time-based one-time password and multifactor authentication evidence and an authentication time no later than issue.
+        - 13.1.4. If an identity claim expresses issue time or expiry as a calendar date with an impossible date or inconsistent weekday, the service shall reject authentication.
+        - 13.1.5. If authentication or authorisation fails, the service shall prevent reuse of the rejection from a cache and disclose it across origins only to permitted callers.
+        - 13.1.6. When encoding and decoding opaque pagination cursors and bounding page limits, the gateway codec shall round-trip matching cursor kinds, reject mismatched or malformed or oversized cursors, and enforce integer limits within the configured maximum.
+    - 13.2. The delivery service shall schedule outstanding evidence according to the supplied delivery policy, available capacity and observed receipt history.
+        - 13.2.1. When delivery interests change, the scheduler shall offer new and reset interests immediately, delay repeated offers by capped exponential backoff and stop offering removed interests.
+        - 13.2.2. When scheduling independent attempts for unchanged evidence, the scheduler shall reduce the estimated outstanding fraction by the configured loss factor per attempt and stop retries on confirmed receipt.
+        - 13.2.3. When a later liveness witness closes a period of uncertain connectivity, the scheduler shall account jointly for possible disconnection during that period and apply only subsequent attempts to the revised estimate.
+        - 13.2.4. When scheduling outstanding units against a deadline, the scheduler shall limit total traffic to the available bandwidth, reduce offers according to priority and activity and report a missed deadline if attempts remain when time runs out.
+        - 13.2.5. When prioritising repeat offers of older evidence, the scheduler shall weight them by the chance of returning to the relevant stage under the pinned capabilities and inherited findings, with no return from terminal work.
+        - 13.2.6. Where the delivery policy assumes no loss of active server data, the scheduler shall send no speculative repair traffic for such loss.
+    - 13.3. The publication service shall commit only validated changes against the current publication and preserve the policy needed for existing work.
+        - 13.3.1. If a global configuration fails validation, the publication service shall reject it without retaining a candidate.
+        - 13.3.2. If a candidate names a superseded publication or revision or omits a required lifecycle under the provisional project profile, the publication service shall report a conflict and preserve the current publication.
+        - 13.3.3. When a valid candidate replaces the current publication, the publication service shall notify only roots whose scoped configuration changed and retain the commit with a reported delivery issue if notification fails.
+        - 13.3.4. When an authorised caller downloads a published root configuration, the publication service shall return only that root's scope and the policy required to derive its runtime pin.
+        - 13.3.5. While a workflow depends on a published pin, the configuration service shall resolve the matching publication, root, configuration and lifecycle through settlement regardless of later publications or when retention began.
+        - 13.3.6. If a requested root is unknown or the supplied pin does not belong to that root and publication, the configuration service shall reject the lookup without substituting another configuration.
+    - 13.4. The cold work archive store shall index completed workflows by completion timestamp and preserve prior completions across deterministic restarts.
+        - 13.4.1. When publishing a non-terminal workflow snapshot, the archive store shall retain the workflow snapshot without creating a completion index entry.
+        - 13.4.2. When publishing a terminal workflow snapshot whose root phase equals the lifecycle phase count, the archive store shall record an immutable completion snapshot readable by project, workflow and completion timestamp.
+        - 13.4.3. When a closed workflow is restarted under the same deterministic workflow identifier and completed again at a later timestamp, the archive store shall advance latest completion to the newer timestamp while keeping both archived completions independently readable.
+    - 13.5. The workflow observation control client shall retry sleeping observation services within the bounded wake window and fail fast on other rejections.
+        - 13.5.1. When the observation control endpoint accepts the update without error, the control client shall complete on the first attempt without retrying.
+        - 13.5.2. If the observation service is temporarily unavailable, the control client shall retry for a bounded wake period and allow the calling operation to finish if the service remains asleep.
+        - 13.5.3. If the observation control endpoint returns a failure other than temporary unavailability, the control client shall fail immediately without retrying.
+    - 13.6. The observation service shall limit each lease to the authorised tenant and deliver independently usable work evidence.
+        - 13.6.1. When a client connects or renews a lease, the observation service shall verify the subject's authority for the requested tenant before accepting the lease.
+        - 13.6.2. When clients reuse a lease identifier across subjects or projects, the observation service shall keep their interests, delivery evidence and responses separate.
+        - 13.6.3. When a disconnected lease reaches 600 seconds since its last connection or renewal, the observation service shall retire its interests and delivery evidence at the next expiry check.
+        - 13.6.4. When at least 60 seconds have elapsed since the last successful authority check on a connected lease, the observation service shall reauthorise tenant access before the next scheduled disclosure.
+        - 13.6.5. If tenant reauthorisation fails, the observation service shall withhold further scheduled information for that lease until authority is established again.
+        - 13.6.6. When an authorised subject has joined or explicitly requested a current workflow, the observation service shall provide its dispatch prefix, any unknown referenced pin and access to its detailed facts.
+        - 13.6.7. When an authorised subject has neither joined nor requested a current workflow, the observation service shall limit discovery of that workflow to its dispatch prefix and corresponding partial configuration.
+        - 13.6.8. When a subject requests workflow detail without joining, the observation service shall leave cohort membership unchanged.
+        - 13.6.9. When delivering a datum with photographs, the observation service shall deliver the datum together with all distinct referenced image bytes and omit the datum and its placements from an incomplete initial prefix.
+        - 13.6.10. While one datum awaits missing or slow image bytes, the observation service shall continue delivering eligible structural facts, text evidence and unrelated notifications.
+        - 13.6.11. If the connection is replaced or the workflow completion changes while image bytes are pending, the observation service shall discard the pending delivery for the superseded context.
+        - 13.6.12. When an unexpired lease reconnects, the observation service shall preserve prior delivery evidence without counting reconnection alone as receipt or loss.
+        - 13.6.13. When a known local workflow has reached its terminal phase, the observation service shall supply its closure identity, configuration and completion time instead of offering that occurrence as active work.
+        - 13.6.14. When emitting incremental work facts, the observation service shall make each node, relation, holding or complete datum independently receivable.
+    - 13.7. The synchronisation service shall restore a missing initial checkout only from a matching original opening and eligible worker evidence.
+        - 13.7.1. When an eligible recovery supplies the original opening for a missing active checkout, the service shall restore that opening, add the submitting worker and re-read the restored work before admission.
+        - 13.7.2. If the caller lacks an initial-stage worker membership, the recovery prefix is absent, its root or derived workflow identity differs from the request or it lacks a zero-delta opening held at that root, the service shall refuse recovery.
+        - 13.7.3. If the request has no pending contribution or any pending contribution was created by another subject or at or before the opening, the service shall refuse recovery.
+        - 13.7.4. If the durable workflow is absent, belongs to another tenant, has a different configuration or original opening or already contains settled contributions, the service shall refuse recovery.
+        - 13.7.5. If contributions are suspended, a withdrawal or conflicting active opening or pin exists, the recovery already settled or the worker already departed that recovery, the service shall leave the existing state unchanged by recovery.
+        - 13.7.6. If the initial active checkout read fails for an eligible recovery candidate, the service shall request service resumption without publishing an admission on that attempt.
+        - 13.7.7. When the same initial opening has already been recovered without an otherwise eligible worker who has not departed, the service shall admit that worker to the recovered opening without creating another occurrence.
+    - 13.8. The service shall deliver completed work and contribution history only within the caller's authorised project.
+        - 13.8.1. When an authorised administrator requests a completed archive, the archive service shall issue read-only links valid for 300 seconds for that completion, its pinned configuration and one copy of each distinct referenced photograph.
+        - 13.8.2. If the caller lacks administrative authority in the requested project or the completion does not belong to that project, the archive service shall withhold all archive and evidence links.
+        - 13.8.3. When a worker requests contribution history, the history service shall report only to that subject's project leases the workflows with a held contribution created by the subject or witnessed by their email ignoring case.
+        - 13.8.4. When a history request supplies local workflow identifiers, the history service shall report the latest available closure for each of the first 64 distinct valid identifiers within that project.
+        - 13.8.5. When a history request supplies no local identifiers, the history service shall still report contributed workflows without adding unrelated closures.
+    - 13.9. The account service shall identify the current account and enforce published worker capacity.
+        - 13.9.1. When an authenticated caller is entitled to an account, the account service shall return that subject's identity, authority and applicable memberships without substituting another account.
+        - 13.9.2. When creating or changing a worker membership, the account service shall enforce the published account limit for the requested project and stage independently of other stages.
+        - 13.9.3. If a proposed assignment would exceed its stage's account limit, the account service shall reject the assignment without changing the existing memberships.
+        - 13.9.4. If a tenant account has no memberships, the account service shall refuse the current-account request without granting workspace access.
+</requirements>
+
+The profile governing 13.3 is provisional under FORGE-250. See the [service evidence](COMMENTARY.md).

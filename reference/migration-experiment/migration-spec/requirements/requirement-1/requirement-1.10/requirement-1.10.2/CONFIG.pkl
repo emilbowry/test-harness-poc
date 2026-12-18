@@ -1,0 +1,43 @@
+amends "../CONFIG.pkl"
+id = "1.10.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/session/requests.mts"
+        operations {
+          ["workspace"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/WorkspaceFeature.swift"; export = "WorkspaceFeature"; kind = "command" }
+          ["options"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/AuthoritySelection.swift"; export = "AuthoritySelectionOption"; kind = "command" }
+          ["scope"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Runtime/WorkerLocalDataClient.swift"; export = "workerScopes"; kind = "command" }
+          ["send"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Runtime/WorkerRemoteClient.swift"; export = "WorkerRemoteClient"; kind = "command" }
+          ["http"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Remote/ContractHTTPClient.swift"; export = "ContractHTTPClient"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        accountFormat = module.targets[t].accountFormat
+        adapter = "support/adapters/session/requests.mts"
+        operations {
+          ["workspace"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/WorkspaceFeature.swift"; export = "WorkspaceFeature"; kind = "command" }
+          ["prepare"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/WorkspacePreparation.swift"; export = "WorkspacePreparation"; kind = "command" }
+          ["account"] { source = "libraries/contracts/Sources/VisarisContracts/ContractTypes.swift"; export = if (module.targets[t].accountFormat == "role-set") "TenantAccount" else "CurrentAccount"; kind = "command" }
+          ["send"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Runtime/WorkerRemoteClient.swift"; export = "WorkerRemoteClient"; kind = "command" }
+          ["http"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Platform/Remote/ContractHTTPClient.swift"; export = "ContractHTTPClient"; kind = "command" }
+          ["interest"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Runtime/WorkerObservationInterest.swift"; export = "WorkerObservationInterest"; kind = "command" }
+        }
+      }
+    }
+  }
+}

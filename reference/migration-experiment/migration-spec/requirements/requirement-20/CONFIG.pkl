@@ -1,0 +1,26 @@
+amends "../../CONFIG.pkl"
+id = "20"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Android"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/export/androidExport.mts"
+      operations {
+        ["surface"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "WorkSurfaceFeature"; kind = "command" }
+        ["filter"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/SurfaceEvent.swift"; export = "filterSelectionChanged"; kind = "command" }
+        ["trigger"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/SurfaceEvent.swift"; export = "exportTapped"; kind = "command" }
+        ["port"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkSurface/SurfaceExportPort.swift"; export = "SurfaceExportPort"; kind = "command" }
+        ["editorCreate"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "editorCreate"; kind = "command" }
+        ["performAction"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "performAction"; kind = "command" }
+        ["exportWorkSurface"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "exportWorkSurface"; kind = "command" }
+        ["exporter"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidWorkSurfaceExport.kt"; export = "AndroidWorkSurfaceExport"; kind = "command" }
+        ["share"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidWorkSurfaceExport.kt"; export = "exportWorkSurface"; kind = "command" }
+      }
+    }
+  }
+}

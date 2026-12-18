@@ -1,0 +1,21 @@
+amends "../CONFIG.pkl"
+id = "4.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Services"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/lifecycle/demand.mts"
+        operations {
+          ["stream"] { source = "services/hot-buffer-lifecycle/src/reconcile.ts"; export = "createHandler" }
+          ["cache"] { source = "services/hot-buffer-lifecycle/src/reconcile.ts"; export = "createCacheControl" }
+        }
+      }
+    }
+  }
+}

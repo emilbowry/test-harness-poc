@@ -1,0 +1,18 @@
+amends "../CONFIG.pkl"
+id = "21.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Android"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/android/bridges.mts"
+      operations {
+        ["speech"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidSpeechDictation.kt"; export = "AndroidSpeechDictation"; kind = "command" }
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "wording": "fde02473eb190a076d69ae0ea0960b98ae8a5307a9c68fb6522f5ff9ca8d34d3",
+  "requirements": [
+    "4.2.1",
+    "4.2.2",
+    "4.2.3",
+    "4.2.4.1",
+    "4.2.4.2",
+    "4.2.4.3",
+    "6.1.1",
+    "6.1.2",
+    "6.1.4",
+    "6.1.5",
+    "6.1.6",
+    "6.1.7",
+    "6.1.8",
+    "6.1.9",
+    "6.1.12",
+    "6.1.17",
+    "6.2.1",
+    "6.2.2",
+    "6.2.3",
+    "6.2.4",
+    "6.2.5.1",
+    "6.2.6",
+    "6.2.7",
+    "6.2.8",
+    "6.2.9",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3",
+    "6.3.4",
+    "6.3.5",
+    "6.3.9",
+    "6.7.4",
+    "6.7.5",
+    "4.8.10",
+    "4.9.7",
+    "5.9.2",
+    "6.1.13",
+    "6.4.14"
+  ],
+  "imports": {
+    "Phase": "../../requirement-6/phase/Phase.fst",
+    "Policy": "../../requirement-6/policy/Policy.fst",
+    "Pin": "../../requirement-6/policy/Pin.fst"
+  },
+  "modules": [
+    "Policy",
+    "Pin",
+    "Phase",
+    "Availability",
+    "Suite"
+  ],
+  "counts": {
+    "itemAvailability": 56,
+    "phaseCutoff": 16,
+    "responseTime": 10
+  },
+  "specMutations": [
+    {
+      "module": "Availability",
+      "definition": "grants",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "enabled",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "inherited",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "behind",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "precedence",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "authority_law",
+      "layer": "law"
+    },
+    {
+      "module": "Availability",
+      "definition": "label_law",
+      "layer": "law"
+    },
+    {
+      "module": "Availability",
+      "definition": "presentation_law",
+      "layer": "law"
+    },
+    {
+      "module": "Availability",
+      "definition": "witness",
+      "layer": "witness"
+    }
+  ]
+}

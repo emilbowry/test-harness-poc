@@ -1,0 +1,18 @@
+{
+  "configurationIdentity": {
+    "export": "configurationIdentityCheck",
+    "file": "Bindings.mjs"
+  },
+  "evaluateProjection": {
+    "export": "evaluateProjection",
+    "file": "Bindings.mjs"
+  },
+  "scopeAndFlatten": {
+    "export": "scopeAndFlatten",
+    "file": "Bindings.mjs"
+  },
+  "validateContainment": {
+    "export": "validateContainment",
+    "file": "Bindings.mjs"
+  }
+}

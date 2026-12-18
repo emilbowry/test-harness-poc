@@ -1,0 +1,18 @@
+{
+  "configuredRole": {
+    "arguments": [
+      "configuration",
+      "position"
+    ],
+    "export": "configuredRole",
+    "module": "@visaris/configuration"
+  },
+  "phasePresentation": {
+    "arguments": [
+      "configuration",
+      "position"
+    ],
+    "export": "phasePresentation",
+    "module": "@visaris/local-data"
+  }
+}

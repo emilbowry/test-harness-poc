@@ -1,0 +1,19 @@
+amends "../CONFIG.pkl"
+id = "20.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Android"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/export/androidExport.mts"
+      operations {
+        ["exporter"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidWorkSurfaceExport.kt"; export = "AndroidWorkSurfaceExport"; kind = "command" }
+        ["renderPdf"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidWorkSurfaceExport.kt"; export = "renderPdf"; kind = "command" }
+      }
+    }
+  }
+}

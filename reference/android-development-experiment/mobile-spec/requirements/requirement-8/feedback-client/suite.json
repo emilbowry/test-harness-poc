@@ -1,0 +1,109 @@
+{
+  "name": "feedback-client",
+  "requirements": [
+    "8.1.1",
+    "8.1.2",
+    "8.2.1",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.2.7",
+    "8.2.8",
+    "8.2.10",
+    "8.2.11",
+    "8.3.1",
+    "8.3.2",
+    "8.3.3",
+    "8.3.4",
+    "8.3.5",
+    "8.3.6",
+    "8.3.7",
+    "8.3.8",
+    "8.4.1",
+    "8.4.2",
+    "8.4.3",
+    "8.4.4",
+    "8.4.5",
+    "8.4.6",
+    "8.4.7",
+    "8.4.8",
+    "8.4.9",
+    "8.4.10",
+    "8.4.11",
+    "8.4.12",
+    "8.4.13",
+    "8.4.14",
+    "8.5.1",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5",
+    "8.5.6",
+    "8.5.7",
+    "8.5.9",
+    "8.6.1",
+    "8.6.2",
+    "8.6.3",
+    "8.6.4",
+    "8.6.5",
+    "8.6.6",
+    "8.6.7"
+  ],
+  "imports": {
+    "Feedback": "../feedback/Feedback.fst"
+  },
+  "proofs": [
+    "Compatibility"
+  ],
+  "modules": [
+    "Feedback",
+    "Client",
+    "Suite"
+  ],
+  "counts": {
+    "feedbackForm": 9,
+    "feedbackReady": 11,
+    "feedbackLength": 32,
+    "feedbackSuspension": 4,
+    "feedbackPicker": 10,
+    "feedbackCapacity": 5,
+    "feedbackRequests": 6,
+    "feedbackReply": 10,
+    "feedbackPolicy": 2
+  },
+  "wording": "f9f8617604fe2640bca28530db0a352d755e01b9753a09bc6de78240fc3c1f77",
+  "specMutations": [
+    {
+      "module": "Client",
+      "definition": "blank",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Client",
+      "definition": "units",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Client",
+      "definition": "ready",
+      "layer": "law"
+    },
+    {
+      "module": "Client",
+      "definition": "import_result",
+      "layer": "law"
+    },
+    {
+      "module": "Client",
+      "definition": "within_limits",
+      "layer": "law"
+    },
+    {
+      "module": "Client",
+      "definition": "update",
+      "layer": "witness"
+    }
+  ]
+}

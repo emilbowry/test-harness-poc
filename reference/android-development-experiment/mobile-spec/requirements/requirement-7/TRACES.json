@@ -1,0 +1,699 @@
+{
+  "version": 1,
+  "scope": "7",
+  "fixture": {
+    "issuer": "https://identity.example.invalid/worker",
+    "subject": "worker-a",
+    "tenant": "project-blue",
+    "roleIndex": 0,
+    "commit": true,
+    "propagate": true,
+    "session": "valid-throughout",
+    "publication": "published-blue",
+    "path": [
+      "Routine",
+      "Interior - Main",
+      "Group Alpha",
+      "Set A",
+      "vehicle-a"
+    ],
+    "opening": {
+      "createdAt": "2026-11-18T08:00:00.000Z",
+      "witnessed": true,
+      "phase": 0,
+      "members": [
+        "worker-a"
+      ],
+      "local": true,
+      "closed": false
+    },
+    "findingCount": 0,
+    "pendingFork": false,
+    "signOff": false,
+    "network": "offline",
+    "clock": "2026-11-18T08:05:00.000Z",
+    "photo": {
+      "mediaType": "image/png",
+      "bytesBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+      "sha256": "$photoDigest"
+    },
+    "finding": {
+      "classification": [
+        "Outlet",
+        "Paint Scratch"
+      ],
+      "grid": 7,
+      "severity": "High",
+      "quantity": null,
+      "note": "Corner abrasion 52",
+      "createdAt": "2026-11-18T08:05:00.000Z",
+      "photos": [
+        "photo"
+      ],
+      "nodeIds": [
+        "00000000-0000-4000-8000-000000000011",
+        "00000000-0000-4000-8000-000000000012"
+      ]
+    }
+  },
+  "projections": {
+    "empty": {
+      "workflowId": "$workflow",
+      "configurationId": "$pin",
+      "openingId": "$opening",
+      "findings": []
+    },
+    "saved": {
+      "workflowId": "$workflow",
+      "configurationId": "$pin",
+      "openingId": "$opening",
+      "findings": [
+        {
+          "id": "$datum",
+          "author": "worker-a",
+          "content": "finding",
+          "status": "Saved",
+          "draftEditable": true,
+          "delta": null,
+          "witnessed": false
+        }
+      ]
+    },
+    "pending": {
+      "workflowId": "$workflow",
+      "configurationId": "$pin",
+      "openingId": "$opening",
+      "findings": [
+        {
+          "id": "$datum",
+          "author": "worker-a",
+          "content": "finding",
+          "status": "Pending Sync",
+          "draftEditable": false,
+          "delta": 1,
+          "witnessed": false
+        }
+      ]
+    },
+    "accepted": {
+      "workflowId": "$workflow",
+      "configurationId": "$pin",
+      "openingId": "$opening",
+      "findings": [
+        {
+          "id": "$datum",
+          "author": "worker-a",
+          "content": "finding",
+          "status": "Completed",
+          "draftEditable": false,
+          "delta": 1,
+          "witnessed": true
+        }
+      ]
+    }
+  },
+  "plans": {
+    "private": {
+      "work": [],
+      "photoDigests": [],
+      "signOffs": []
+    },
+    "pending": {
+      "work": [
+        {
+          "workflowId": "$workflow",
+          "datumId": "$datum",
+          "author": "worker-a",
+          "note": "Corner abrasion 52",
+          "createdAt": "2026-11-18T08:05:00.000Z",
+          "placementIds": [
+            "00000000-0000-4000-8000-000000000012"
+          ],
+          "delta": 1,
+          "photoDigests": [
+            "$photoDigest"
+          ]
+        }
+      ],
+      "photoDigests": [
+        "$photoDigest"
+      ],
+      "signOffs": []
+    }
+  },
+  "traces": [
+    {
+      "id": "runtime-open",
+      "phase": "offline",
+      "rules": [
+        "7.2.3",
+        "7.2.8",
+        "7.10.6"
+      ],
+      "steps": [
+        {
+          "action": "openLocal",
+          "expect": {
+            "projection": "empty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "private-then-pending",
+      "phase": "offline",
+      "rules": [
+        "7.2.3",
+        "7.2.4",
+        "7.2.8",
+        "7.3.5",
+        "7.3.6",
+        "7.3.8",
+        "7.3.9",
+        "7.3.12",
+        "7.3.13",
+        "7.3.14",
+        "7.6.1",
+        "7.6.2",
+        "7.6.3",
+        "7.6.8",
+        "7.6.9",
+        "7.6.11",
+        "7.7.1",
+        "7.10.6",
+        "7.10.7",
+        "7.10.2",
+        "7.10.8"
+      ],
+      "steps": [
+        {
+          "action": "openLocal",
+          "expect": {
+            "projection": "empty"
+          }
+        },
+        {
+          "action": "save",
+          "input": "finding",
+          "bind": "$datum",
+          "expect": {
+            "projection": "saved"
+          }
+        },
+        {
+          "action": "terminateAndReopenOffline",
+          "expect": {
+            "projection": "saved"
+          }
+        },
+        {
+          "action": "readPhoto",
+          "expect": {
+            "bytes": "photo"
+          }
+        },
+        {
+          "action": "planWithReset",
+          "expect": {
+            "plan": "private"
+          }
+        },
+        {
+          "action": "completeUnchanged",
+          "expect": {
+            "projection": "pending"
+          }
+        },
+        {
+          "action": "planWithReset",
+          "expect": {
+            "plan": "pending"
+          }
+        },
+        {
+          "action": "terminateAndReopenOffline",
+          "expect": {
+            "projection": "pending"
+          }
+        },
+        {
+          "action": "readPhoto",
+          "expect": {
+            "bytes": "photo"
+          }
+        },
+        {
+          "action": "planWithReset",
+          "expect": {
+            "plan": "pending"
+          }
+        },
+        {
+          "action": "inspectNetwork",
+          "expect": {
+            "deliveryAttempts": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "rollback-save",
+      "phase": "offline",
+      "rules": [
+        "7.4.1",
+        "7.4.2",
+        "7.4.3",
+        "7.4.4",
+        "7.4.6",
+        "7.6.2",
+        "7.6.3"
+      ],
+      "steps": [
+        {
+          "action": "openLocal",
+          "expect": {
+            "projection": "empty"
+          }
+        },
+        {
+          "action": "save",
+          "input": "finding",
+          "fault": "local-storage-unavailable-before-save",
+          "expect": {
+            "operationFailed": true,
+            "projection": "empty"
+          }
+        },
+        {
+          "action": "terminateAndReopenOffline",
+          "expect": {
+            "projection": "empty"
+          }
+        },
+        {
+          "action": "planWithReset",
+          "expect": {
+            "plan": "private"
+          }
+        },
+        {
+          "action": "save",
+          "input": "finding",
+          "bind": "$datum",
+          "expect": {
+            "projection": "saved"
+          }
+        },
+        {
+          "action": "readPhoto",
+          "expect": {
+            "bytes": "photo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "interrupted-delivery",
+      "phase": "portable-runtime",
+      "rules": [
+        "7.3.11",
+        "7.3.13",
+        "7.4.5",
+        "7.6.11",
+        "7.7.2",
+        "7.7.9",
+        "7.9.5"
+      ],
+      "steps": [
+        {
+          "action": "save",
+          "input": "finding",
+          "bind": "$datum",
+          "expect": {
+            "projection": "saved"
+          }
+        },
+        {
+          "action": "completeUnchanged",
+          "expect": {
+            "projection": "pending"
+          }
+        },
+        {
+          "action": "reconnectWithoutReply",
+          "expect": {
+            "plan": "pending"
+          }
+        },
+        {
+          "action": "disconnect",
+          "expect": {
+            "projection": "pending"
+          }
+        },
+        {
+          "action": "terminateAndReopenOffline",
+          "expect": {
+            "projection": "pending"
+          }
+        },
+        {
+          "action": "readPhoto",
+          "expect": {
+            "bytes": "photo"
+          }
+        },
+        {
+          "action": "reconnectWithAcknowledgementOnly",
+          "expect": {
+            "plan": "pending",
+            "projection": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recover-original-key",
+      "phase": "offline",
+      "rules": [
+        "7.5.2",
+        "7.5.3",
+        "7.5.4",
+        "7.5.5"
+      ],
+      "steps": [
+        {
+          "action": "save",
+          "input": "finding",
+          "bind": "$datum",
+          "expect": {
+            "projection": "saved"
+          }
+        },
+        {
+          "action": "restartWithKey",
+          "key": "wrong",
+          "expect": {
+            "opened": false,
+            "recoveryRequired": true
+          }
+        },
+        {
+          "action": "restartWithKey",
+          "key": "unavailable",
+          "expect": {
+            "opened": false,
+            "recoveryRequired": true
+          }
+        },
+        {
+          "action": "restartWithKey",
+          "key": "original",
+          "expect": {
+            "opened": true,
+            "projection": "saved"
+          }
+        },
+        {
+          "action": "readPhoto",
+          "expect": {
+            "bytes": "photo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scope-switch",
+      "phase": "portable-runtime",
+      "rules": [
+        "7.1.1",
+        "7.1.4",
+        "7.1.5",
+        "7.1.7",
+        "7.1.8"
+      ],
+      "steps": [
+        {
+          "action": "save",
+          "input": "finding",
+          "bind": "$datum",
+          "expect": {
+            "projection": "saved"
+          }
+        },
+        {
+          "action": "deferRead",
+          "expect": {
+            "readStarted": true
+          }
+        },
+        {
+          "action": "activateEmptyScope",
+          "subject": "worker-b",
+          "tenant": "project-blue",
+          "expect": {
+            "localWorkflowIds": []
+          }
+        },
+        {
+          "action": "releaseRead",
+          "expect": {
+            "localWorkflowIds": [],
+            "visibleFindings": []
+          }
+        },
+        {
+          "action": "activateOriginalScope",
+          "expect": {
+            "projection": "saved"
+          }
+        },
+        {
+          "action": "completeUnchanged",
+          "expect": {
+            "projection": "pending"
+          }
+        },
+        {
+          "action": "activateEmptyScope",
+          "subject": "worker-a",
+          "tenant": "project-green",
+          "expect": {
+            "localWorkflowIds": []
+          }
+        },
+        {
+          "action": "planWithReset",
+          "expect": {
+            "plan": "private"
+          }
+        },
+        {
+          "action": "activateOriginalScope",
+          "expect": {
+            "projection": "pending"
+          }
+        },
+        {
+          "action": "planWithReset",
+          "expect": {
+            "plan": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hold-departure",
+      "phase": "portable-runtime",
+      "rules": [
+        "7.6.12",
+        "7.6.13",
+        "7.6.16",
+        "7.7.14",
+        "7.9.6"
+      ],
+      "steps": [
+        {
+          "action": "save",
+          "input": "finding",
+          "bind": "$datum",
+          "expect": {
+            "projection": "saved"
+          }
+        },
+        {
+          "action": "completeUnchanged",
+          "expect": {
+            "projection": "pending"
+          }
+        },
+        {
+          "action": "signOff",
+          "expect": {
+            "operationCompleted": true
+          }
+        },
+        {
+          "action": "restartOffline",
+          "expect": {
+            "opened": true
+          }
+        },
+        {
+          "action": "planWithReset",
+          "expect": {
+            "plan": "pending"
+          }
+        },
+        {
+          "action": "targetWorkflowAtSameInstant",
+          "expect": {
+            "nextUploadDue": false,
+            "signOffs": []
+          }
+        },
+        {
+          "action": "applyWitnessAndPath",
+          "datum": "$datum",
+          "expect": {
+            "witnessed": true
+          }
+        },
+        {
+          "action": "planWithReset",
+          "expect": {
+            "signOffs": [
+              "$workflow"
+            ],
+            "work": [],
+            "photoDigests": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "stream-before-eof",
+      "phase": "portable-runtime",
+      "rules": [
+        "7.8.1",
+        "7.8.2",
+        "7.8.3",
+        "7.8.4",
+        "7.8.5"
+      ],
+      "steps": [
+        {
+          "action": "startControlledStream",
+          "expect": {
+            "connected": true
+          }
+        },
+        {
+          "action": "writeChunk",
+          "chunk": "{\"contributedWorkflow",
+          "expect": {
+            "receivedLines": []
+          }
+        },
+        {
+          "action": "writeChunk",
+          "chunk": "Ids\":[]}\n\n{\"facts\":[]}\n",
+          "expect": {
+            "receivedLines": [
+              "{\"contributedWorkflowIds\":[]}",
+              "{\"facts\":[]}"
+            ],
+            "streamOpen": true
+          }
+        },
+        {
+          "action": "disconnect",
+          "expect": {
+            "connected": false
+          }
+        },
+        {
+          "action": "lateChunkFromDisconnectedStream",
+          "chunk": "{\"facts\":[]}\n",
+          "expect": {
+            "receivedLines": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "lost-first-witness",
+      "phase": "connected",
+      "rules": [
+        "7.6.11",
+        "7.7.3",
+        "7.9.5",
+        "7.9.6",
+        "7.9.8",
+        "7.4.5"
+      ],
+      "members": [
+        "worker-a",
+        "worker-b"
+      ],
+      "steps": [
+        {
+          "action": "joinOnlinePeer",
+          "subject": "worker-b",
+          "expect": {
+            "peerProjection": "empty"
+          }
+        },
+        {
+          "action": "save",
+          "input": "finding",
+          "bind": "$datum",
+          "expect": {
+            "projection": "saved"
+          }
+        },
+        {
+          "action": "inspectPeer",
+          "expect": {
+            "peerProjection": "empty"
+          }
+        },
+        {
+          "action": "completeUnchanged",
+          "expect": {
+            "projection": "pending"
+          }
+        },
+        {
+          "action": "terminateAndReopenOffline",
+          "expect": {
+            "projection": "pending"
+          }
+        },
+        {
+          "action": "reconnectHoldingAuthorObservations",
+          "expect": {
+            "peerProjection": "accepted",
+            "peerPhotoBytes": "photo",
+            "projection": "pending"
+          }
+        },
+        {
+          "action": "observeRetry",
+          "expect": {
+            "repeatedUploadId": "$datum",
+            "projection": "pending"
+          }
+        },
+        {
+          "action": "releaseAuthorObservations",
+          "expect": {
+            "projection": "accepted",
+            "peerProjection": "accepted",
+            "peerPhotoBytes": "photo"
+          }
+        }
+      ]
+    }
+  ]
+}

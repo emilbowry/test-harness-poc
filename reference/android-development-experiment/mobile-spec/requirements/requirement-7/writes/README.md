@@ -1,0 +1,16 @@
+# Saving and deciding a finding
+
+The [decision](../../requirement-6/REQUIREMENT.md) and [draft](../REQUIREMENT.md) cases use the frozen [local data operations](../../../../../development/core/testing/libraries/data-model/applied/local-data/src/javascriptcore.ts) with isolated storage. The tests supply the pinned visit, clock, worker and inherited evidence. The retained zero is an admitted fixture. A provisional vehicle comes from the production initialisation target before its fork response.
+
+The 49 checks use [pinned role lists](../relational/Visits.fst) with three and five stages. Their inputs identify each stage, its two grants, and the chronology of earlier decisions. Four cases inspect available actions. Twenty-two histories exercise Save, edit and offered decisions. The editor and Work Surface supply evidence, editability, status and quantity. Each pending contribution is also checked against the outgoing plan by identifier, author, time, content, photo digest, placement and delta. A prior index names the editable draft immediately before a decision. Minus one means that the row has no matching draft in that comparison.
+
+The [durability laws](Durability.fst) cover two more operations.
+
+- `localCommit` checks ten Save, edit and Complete histories. A second SQLite connection reads the committed view from inside the writer’s batch or at the point of image rejection. Rejected image storage and rejected SQL commits exercise rollback, including Complete with and without a photograph. A new process opens the same database offline and compares the evidence, status, identity and delivery offers.
+- `visitTime` supplies client times one millisecond before, equal to and one millisecond after a witnessed opening, for new and inherited work. A stale draft may remain editable or be submitted as new current evidence. A stranded pending item or an earlier transmission violates the law. These inputs model clock skew at the storage boundary.
+
+The seven [phaseAtInstant](Precision.fst) cases compare the same admitted history in memory and through SQLite. The oracle ranks UTC instants within one second in integer nanoseconds. The checks cover the latest root, the inclusive cutoff for roots and the included finding deltas. They use whole seconds, milliseconds and nanoseconds, including equivalent spellings and two fixed-precision controls.
+
+The frozen target has four visit-boundary differences and five mixed-precision differences. A saved decision may keep its earlier time and become unavailable for upload, or be offered at the exact opening. The SQLite range and sort operations compare timestamp text. See [decision promotion](../../../../../development/core/testing/libraries/data-model/applied/local-data/src/relational/mutations.ts#L465-L504), [the emission boundary](../../../../../development/core/testing/libraries/data-model/applied/local-data/src/relational/emission.ts#L73) and [the SQLite phase scope](../../../../../development/core/testing/libraries/data-model/applied/local-data/src/phase.ts#L135-L173).
+
+These are [local observations](../../../BEHAVIOUR.md). File-backed Node SQLite exercises transaction and restart behaviour. Encryption, camera capture, device interactions and service admission need independent evidence.

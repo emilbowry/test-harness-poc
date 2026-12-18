@@ -1,0 +1,25 @@
+{
+  "wording": "6d52dea06808eb1865eee4db465889093404cfdb8a52672f8e0c5a6171eb06e5",
+  "modules": [
+    "Suite"
+  ],
+  "counts": {
+    "distance": 5
+  },
+  "specMutations": [
+    {
+      "module": "Suite",
+      "definition": "measure",
+      "layer": "witness",
+      "equivalenceDomain": "Suite.pair"
+    },
+    {
+      "module": "Suite",
+      "definition": "ascending",
+      "layer": "law"
+    }
+  ],
+  "proofs": [
+    "Theorems"
+  ]
+}

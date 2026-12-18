@@ -1,0 +1,20 @@
+amends "../CONFIG.pkl"
+id = "1.6.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Web"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/web/transport.mts"
+        operations {
+          ["connect"] { source = "web/admin/src/lib/apiTransport.ts"; export = "createApiFetch" }
+        }
+      }
+    }
+  }
+}

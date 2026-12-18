@@ -1,0 +1,20 @@
+amends "../CONFIG.pkl"
+id = "4.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Services"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/lifecycle/restore.mts"
+        operations {
+          ["resume"] { source = "scripts/deployment/infra-lifecycle.mjs"; export = module.targets[t].resumeCommand; kind = "command" }
+        }
+      }
+    }
+  }
+}

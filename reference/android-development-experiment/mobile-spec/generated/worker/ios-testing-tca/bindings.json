@@ -1,0 +1,18 @@
+{
+  "configuration": {
+    "export": "observeConnection",
+    "input": "Connection",
+    "output": "[String: String]"
+  },
+  "session": {
+    "export": "observeClock",
+    "input": "Clock",
+    "output": "Expiry"
+  },
+  "settings": {
+    "async": true,
+    "export": "observeSettings",
+    "input": "Preference",
+    "output": "Decision"
+  }
+}

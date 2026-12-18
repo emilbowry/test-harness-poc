@@ -1,0 +1,187 @@
+# Work Surface
+
+<requirements>
+- 4. The Work Surface shall keep the worker's actions scoped to the selected inspection.
+    - 4.1. The Work tab shall host the inspection selected through the Wizard or Work History.
+        - 4.1.1. When the Wizard supplies a target to an empty Work tab, the app shall open that target.
+        - 4.1.2. When the worker selects the active workflow in History with the same current or closed designation, the app shall resume the existing surface with its original return route.
+        - 4.1.3. When a different History selection is confirmed eligible, the app shall replace the entire previous surface with that selection.
+        - 4.1.4. While opening work, the surface shall allow the worker to leave.
+        - 4.1.5. If a new Wizard inspection is requested offline, the surface shall explain that initialisation requires a connection.
+        - 4.1.6. Where matching existing work is stored locally, the surface shall allow opening it offline.
+        - 4.1.7. If existing work is absent locally on an offline attempt, the surface shall report that it cannot open the inspection.
+        - 4.1.8. While the worker waits for an existing inspection after opening online, the app shall accept the matching local copy on arrival without a join timeout.
+        - 4.1.9. If opening fails, the surface shall offer Retry for the same target using connectivity at the next attempt.
+        - 4.1.10. When the worker retries the same target, the surface shall display only the result of the current attempt.
+        - 4.1.11. The ready surface shall identify the full stored path down to the dispatch entity.
+        - 4.1.12. Where captured view values exist, the header shall show them in dimension order.
+        - 4.1.13. When the worker changes tabs, the app shall retain the open surface.
+        - 4.1.14. When the worker leaves via Wizard or dismisses the destination, the app shall rebuild the original Wizard route without its last choice irrespective of subsequent vehicle changes.
+        - 4.1.15. When the worker returns from an inspection, the app shall stop offering actions on that inspection until it is opened again.
+        - 4.1.16. Where the inspection originated in History, the app shall return the worker to History.
+        - 4.1.17. If the current return fails, the app shall expose the failure in the Wizard.
+        - 4.1.18. If a return to History fails, the app shall also show an action issue in History.
+        - 4.1.19. When returning from Work, the app shall clear the original Wizard search.
+        - 4.1.20. When the worker leaves a surface, the app shall preserve pending committed requests without presenting later screen updates from the departed surface.
+        - 4.1.21. When connectivity returns after a failed opening, the surface shall wait for Retry before reopening.
+        - 4.1.22. While opening a target, the surface shall identify the pending target and prevent interaction with work from the preceding inspection.
+    - 4.2. The surface shall apply the selected workflow's pinned configuration to its dispatch subtree.
+        - 4.2.1. The surface shall separate current work from closed evidence at the same coordinates.
+        - 4.2.2. The surface shall recognise local saving authority exactly when the current root has a live witness at the worker's role index in the pinned configuration.
+        - 4.2.3. Where the worker opens work directly with local saving authority, the surface shall permit saving independently of membership in the workflow.
+        - 4.2.4. The local decision shall determine whether the worker may use Create and Edit for this inspection.
+            - 4.2.4.1. If the worker lacks local saving authority, the local decision shall withhold Create and Edit.
+            - 4.2.4.2. Where the worker may save but the configured role lacks propagation, the local decision shall withhold Create and Edit.
+            - 4.2.4.3. Where the worker may save and the configured role permits propagation, the local decision shall enable Create and Edit regardless of membership.
+        - 4.2.5. The surface shall apply the local decision to the Create and Edit selector.
+            - 4.2.5.1. While browsing only or missing the required record, the surface shall suppress the selector.
+            - 4.2.5.2. Where the local decision withholds Create and Edit, the surface shall suppress the selector.
+            - 4.2.5.3. Where the local decision enables Create and Edit outside browse-only or missing-record states, the surface shall offer the selector even before a required join.
+        - 4.2.6. The surface shall initialise the worker's preferred mode to Create.
+        - 4.2.7. When the worker selects an enabled mode, the surface shall retain that preference across vehicle changes.
+        - 4.2.8. While the selector is unavailable, the surface shall use Edit without replacing the preference.
+        - 4.2.9. When the worker attempts to change a suppressed or disabled mode or chooses the current mode again, the surface shall preserve the mode preference and work.
+    - 4.3. The surface shall offer navigation within the permitted sibling sequence for the configured dispatch kind.
+        - 4.3.1. Where the selected dispatch entity has eligible siblings, the surface shall offer them in configured order under the same parent regardless of the name of the dispatch kind.
+        - 4.3.2. The surface shall exclude neighbours outside the selected parent's permitted view.
+        - 4.3.3. Where the configured Area selection designates a cab, the surface shall offer only the distinct first and last eligible dispatch siblings.
+        - 4.3.4. Where the selected dispatch entity has no eligible neighbours, the surface shall retain the selected entity without offering a switch.
+        - 4.3.5. The diagram shall show pins only on the selected entity.
+        - 4.3.6. When the worker taps an enabled neighbour in the diagram or selector, the surface shall request that vehicle without placing an item.
+        - 4.3.7. While an editor or row operation or diagram join is active, the surface shall ignore vehicle changes.
+        - 4.3.8. The surface shall ignore destinations outside the displayed sequence.
+        - 4.3.9. While a switch is pending, the surface shall retain the previous work on screen.
+        - 4.3.10. When the worker requests the same pending destination again, the surface shall complete the switch at most once without restarting the wait.
+        - 4.3.11. When the worker taps the current diagram box during a switch, the surface shall cancel the switch.
+        - 4.3.12. When the worker requests a different available neighbour before a switch finishes, the surface shall keep the previous vehicle visible until the latest request succeeds.
+        - 4.3.13. When a superseded vehicle request finishes, the surface shall leave the current vehicle, filters and error unchanged even if the worker has selected that destination again.
+        - 4.3.14. When a switch succeeds, the surface shall present the destination under the same captured views with the filters from the start of that switch.
+        - 4.3.15. If the current switch fails, the surface shall report the issue alongside the last work with vehicle selection available again.
+        - 4.3.16. While Work is visible outside closed History, the app shall include the selected workflow and locally active or advertised neighbours in viewing interest.
+        - 4.3.17. While Work is hidden or showing closed History, the surface shall contribute no viewing interest.
+        - 4.3.18. When the worker requests the adjacent entity, the surface shall move by at most one position without wrapping or skipping an unavailable destination.
+    - 4.4. The surface shall let the worker inspect neighbouring dispatch entities without joining them by navigation alone.
+        - 4.4.1. The surface shall use local destination facts in preference to an online advertisement.
+        - 4.4.2. Where local facts are absent, the surface shall present a preview without inventing existing contributions.
+        - 4.4.3. Where a neighbour is closed or locally signed off for this occurrence, the surface shall offer browsing only.
+        - 4.4.4. Where a witnessed neighbour lacks saving authority for the worker, the surface shall offer browsing only.
+        - 4.4.5. Where an eligible neighbour already has the worker as a member, the surface shall provide the ordinary work controls.
+        - 4.4.6. Where an eligible neighbour lacks the worker's membership, the surface shall require confirmation before joining to contribute.
+        - 4.4.7. Where an existing non-closed neighbour awaits its first witnessed root, the surface shall withhold creation without offering fresh initialisation.
+        - 4.4.8. Where no local or applicable advertised workflow exists, the surface shall offer initialisation only to an initial-stage worker whose selected dispatch path and views resolve in the current cached publication.
+        - 4.4.9. Where a fresh neighbour qualifies for initialisation, the surface shall permit the worker to request it even offline.
+        - 4.4.10. Where no workflow or initialisation target is available, the surface shall limit the worker to browsing the preview.
+        - 4.4.11. While browsing only or awaiting a required join, the surface shall suppress row actions and sign-off.
+        - 4.4.12. When the worker taps an idle fresh preview eligible for initialisation, the diagram shall ask to join without retaining a placement.
+        - 4.4.13. When a Create placement requires joining, the diagram shall ask to join with the chosen point retained.
+        - 4.4.14. When the worker cancels or dismisses the join prompt, the surface shall discard the proposed request without creating work.
+        - 4.4.15. When the worker confirms joining, the surface shall proceed only for the same available target outside closure or competing row operations or vehicle changes.
+        - 4.4.16. If a neighbour is no longer eligible at confirmation, the app shall leave that inspection unchanged without requesting membership.
+        - 4.4.17. When the same join is retried, the app shall keep only one outstanding request for that worker and visit.
+        - 4.4.18. When membership is already confirmed or becomes confirmed while the worker waits, the app shall let the worker continue without another join request.
+        - 4.4.19. If local membership remains pending for 30 seconds, the surface shall release the current join with a retry message.
+        - 4.4.20. If joining becomes unavailable, the surface shall release the current join with the reason.
+        - 4.4.21. The app shall retain a committed membership request across a timeout or departure from Work.
+        - 4.4.22. When membership is confirmed without a point, the surface shall refresh the matching inspection without creating a contribution.
+        - 4.4.23. When membership is confirmed with a point, the surface shall resume placement there only if the same target still permits creation in Create mode.
+        - 4.4.24. When a timed-out join succeeds after the worker has moved on, the surface shall leave the current vehicle and draft unchanged.
+    - 4.5. The diagram shall associate a placement with a logical point on the selected entity.
+        - 4.5.1. The diagram shall number four columns by two rows from 1 to 8 in left-to-right reading order.
+        - 4.5.2. The diagram shall express new points at zero depth using unit coordinates increasing rightwards and downwards from the top left.
+        - 4.5.3. When a worker places an item on a scaled drawing, the diagram shall associate the placement with the corresponding logical point on the entity bounded by its edges.
+        - 4.5.4. The diagram shall assign a point on an internal boundary to the column on its right or the row below it.
+        - 4.5.5. The diagram shall include the maximum coordinate in the final column or row.
+        - 4.5.6. Where an item lacks a location, the surface shall omit its pin and grid label.
+        - 4.5.7. When a permitted single tap in Create lands on the selected entity, the diagram shall request a new item there even over an existing pin.
+        - 4.5.8. When the worker taps empty space in Edit, the diagram shall leave the work unchanged.
+        - 4.5.9. When the worker taps a pin in Edit, the diagram shall request the winning item.
+        - 4.5.10. When the worker requests a valid placement with no join outstanding, the surface shall open a new contribution at that point.
+        - 4.5.11. While a switch is pending or the record is missing, the surface shall block placement.
+        - 4.5.12. The diagram shall identify each existing pin to accessibility by its title and status.
+        - 4.5.13. When the scale or size of the diagram changes, the diagram shall preserve stored locations and grid references.
+        - 4.5.14. When eligible pin targets overlap in Edit, the diagram shall select the nearest displayed centre by straight-line distance and break equal distances by lowest item identifier.
+        - 4.5.15. When the worker activates a grid square in Create instead of choosing a point, the diagram shall request placement at its logical centre.
+        - 4.5.16. When the worker directly identifies a particular pin in either mode, the diagram shall request that exact item independently of other overlapping pins.
+        - 4.5.17. While the worker previews a pin in Edit, the diagram shall identify the current target even if a list filter hides its row.
+        - 4.5.18. When the worker commits a pin preview, the diagram shall request only the target selected at release.
+        - 4.5.19. If the preview is interrupted or ends outside all targets, the diagram shall clear the preview without opening an item.
+        - 4.5.20. While the worker creates a placed item, the diagram shall distinguish the unsaved placement from stored work.
+    - 4.6. The list shall present one row per qualifying group of work items on the selected entity.
+        - 4.6.1. The list shall show quantity copies directly linked by common contribution identity together while keeping independent findings separate.
+        - 4.6.2. The list shall identify each quantity group by the first evidence-bearing item in its established inspection order.
+        - 4.6.3. If the representative item has no applicable status, the surface shall omit its group from both the list and diagram.
+        - 4.6.4. The list shall number only items whose earliest direct entry is witnessed in ascending creation order starting at one before filtering.
+        - 4.6.5. The list shall order all qualifying rows by descending creation time including unnumbered items.
+        - 4.6.6. The row shall identify the item by its path below the selected entity.
+        - 4.6.7. Where the group has more than one child, the row shall show its quantity.
+        - 4.6.8. The row shall display its current status.
+        - 4.6.9. Where the inspection activates the configured severity view, the row shall show the recorded severity when available.
+        - 4.6.10. The row shall preview only the latest direct note text after removing well-formed metadata.
+        - 4.6.11. When the worker selects a visible row or its pin outside vehicle changes and record loss, the surface shall open that item with the selected workflow's restrictions.
+        - 4.6.12. While switching vehicles or showing a missing record, the surface shall block item opening.
+        - 4.6.13. The row shall present available draft photos before photos from other contributions in newest card order.
+        - 4.6.14. When the worker selects a row photograph, the surface shall open the row's photo collection at that image for viewing only without opening the item editor.
+        - 4.6.15. The row shall identify the available item number, latest direct witness, entry time and grid reference.
+        - 4.6.16. When the worker opens a placed item, the diagram shall identify its corresponding pin.
+    - 4.7. The surface shall apply filters to the list independently of the diagram and workflow actions.
+        - 4.7.1. The list shall start with all filters unrestricted.
+        - 4.7.2. The surface shall derive distinct filter options in first appearance order from the unfiltered list.
+        - 4.7.3. The Saved/Other menu shall restrict the list to at most one selected status.
+        - 4.7.4. When the worker selects the active status again, the list shall clear that restriction.
+        - 4.7.5. If the active status disappears from the options, the list shall drop that status restriction.
+        - 4.7.6. Where the catalogue defines kinds below the dispatch level, the surface shall provide a separate hierarchy filter for each such kind.
+        - 4.7.7. When populating a hierarchy filter, the surface shall offer values belonging to that kind along the unfiltered findings' paths regardless of depth.
+        - 4.7.8. When a hierarchy filter is restricted, the list shall match the selected values only at the corresponding configured kind even if another kind shares a label.
+        - 4.7.9. Where the configured severity view is active, the Severity filter shall distinguish the configured severities even when their display labels coincide.
+        - 4.7.10. The Grid Number filter shall use only grid numbers of placed items.
+        - 4.7.11. The surface shall retain multi-select choices even when their options disappear.
+        - 4.7.12. When the worker searches a multi-select menu, the menu shall match the trimmed query as a localised case-insensitive substring of the label or identifier.
+        - 4.7.13. When the worker chooses Select All, the menu shall clear the whole dimension regardless of search.
+        - 4.7.14. When the worker toggles an option from All, the menu shall remove that option from the full current set.
+        - 4.7.15. When the worker toggles an option from a partial selection, the menu shall invert its membership in the selection.
+        - 4.7.16. Where the selection is empty, the dimension shall accept every item including items missing that value.
+        - 4.7.17. Where the selection is nonempty, the dimension shall accept only items with a defined value matching at least one selected option.
+        - 4.7.18. The list shall include exactly the items accepted by every applicable dimension.
+        - 4.7.19. When the worker changes a filter, the list shall apply the change immediately without undo on dismissal.
+        - 4.7.20. The surface shall preserve every placed pin regardless of list filtering.
+        - 4.7.21. The surface shall exclude list filters from the scope of sign-off and export.
+        - 4.7.22. The list shall report its current number of visible items.
+        - 4.7.23. Where a displayed filter has a nonempty selection differing from its complete option set, the list shall also report the unfiltered item count.
+        - 4.7.24. When no items match, the list shall distinguish the empty result while keeping the count and filters available.
+        - 4.7.25. Where a multi-select filter has no available options, the surface shall disable that filter.
+        - 4.7.26. While the worker searches the available filter options, the filter shall keep Select All available.
+        - 4.7.27. When a multi-select filter has no selection or includes all current options, the surface shall indicate All and otherwise identify the number selected.
+        - 4.7.28. While the status filter has a selection matching an available option, the surface shall indicate that option's label.
+    - 4.8. The list shall limit row actions to those authorised for the selected item.
+        - 4.8.1. The row shall offer Clear only for Saved items with an available decision and require explicit selection before requesting confirmation.
+        - 4.8.2. When the worker chooses an available row decision, the surface shall apply it only to that item and only while the worker remains authorised.
+        - 4.8.3. While a vehicle switch or row operation or diagram join is running, the surface shall ignore further row decisions.
+        - 4.8.4. When the worker requests Clear, the surface shall ask whether to delete the saved item locally.
+        - 4.8.5. When the worker chooses Keep, the surface shall dismiss the prompt without deletion.
+        - 4.8.6. If the worker loses authority or the selected item changes before confirming deletion, the app shall preserve the evidence.
+        - 4.8.7. When deletion is authorised, the app shall remove the selected private contribution from every linked quantity copy in that workflow.
+        - 4.8.8. The app shall preserve unrelated contributions during deletion.
+        - 4.8.9. When the last draft of a finding without other evidence is cleared, the surface shall remove its row and pin without losing any catalogue choice.
+        - 4.8.10. When a row decision finishes, the surface shall offer only the decisions permitted by the resulting work and the worker's current authority.
+        - 4.8.11. Where Fail is available, the row shall require explicit selection of Fail before recording that verdict.
+        - 4.8.12. If the current row operation fails, the surface shall report the issue to the worker.
+        - 4.8.13. When the worker uses a row shortcut without selecting an action, the row shall permit only an available Complete or Pass decision.
+    - 4.9. The surface shall reconcile displayed work with changes to the selected local record.
+        - 4.9.1. When stored work changes on a ready surface, the surface shall refresh the selected inspection.
+        - 4.9.2. If an earlier refresh finishes after a newer one, the surface shall preserve the newer inspection content and any current warning.
+        - 4.9.3. When a previewed neighbour becomes initialised, the surface shall offer the controls permitted by the newly available inspection and membership.
+        - 4.9.4. When a current refresh succeeds, the surface shall clear the previous issue.
+        - 4.9.5. If a list filter hides an item already open in the editor, the surface shall keep that item available for review without changing the filters.
+        - 4.9.6. If an open item is no longer present in the inspection, the surface shall identify it as missing even when filters hide it.
+        - 4.9.7. While showing closed History, the surface shall allow filtering and inspection of retained evidence without editing.
+        - 4.9.8. While showing closed History, the surface shall ignore vehicle changes.
+        - 4.9.9. When all retained root data close in place, the surface shall show closed evidence without changing the entry route.
+        - 4.9.10. If the local record for unrestricted initialised work disappears, the surface shall retain its last content with statuses shown as Closed.
+        - 4.9.11. If the record becomes missing, the surface shall dismiss the editor and pending sign-off controls.
+        - 4.9.12. While the record is missing, the surface shall ignore work actions and changes to vehicles or filters.
+        - 4.9.13. While the record is missing, the surface shall keep retained thumbnails and the return route accessible.
+        - 4.9.14. When a worker reopens an inspection offline, the surface shall show the same item statuses and actions as before closing it given unchanged evidence, membership and role.
+        - 4.9.15. If the current refresh fails, the surface shall retain the last available work and report the error even without a Sign Off action.
+</requirements>
+
+The rules for dispatch siblings and filters follow the intended configuration-driven behaviour for FORGE-267 and FORGE-266. See the [reference differences](COMMENTARY.md#configuration-and-interaction-boundaries).

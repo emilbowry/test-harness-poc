@@ -1,0 +1,20 @@
+# Outbound delivery
+
+The 53 checks cover the [delivery requirements](../REQUIREMENT.md) for work offered by the local planner. These cases run the pinned planner with [offline ports](../relational/Ports.mjs) and the [shared configuration](../relational/sample.json). The worker uses enabled Save, Complete and Sign Off actions. The observer reads the resulting packets, uploads and departure offers. It binds a contribution to the author's saved identity, content and placement, and compares uploaded bytes by digest.
+
+| Law | Distinguishing histories |
+| --- | --- |
+| [Delivery](Delivery.fst) | 35 histories. Save privately, complete a new or inherited finding, then sign off with outstanding work. Compare no delta with zero, early and due retries, an unrelated witness with a matching one, missing bytes with missing path confirmation, retained membership with departure, and a later visit to the same stage. A second submission creates a new hold until its own witness. |
+| [Decision](Decision.fst) | Seven histories. Supply a membership loss, a later opening or a witness with changed credit. Check the evidence, status and outstanding offers for the original decision. |
+| [Retries](Retries.fst) | Seven histories. Offer a join, provisional opening or known gap at controlled times. Probe immediately before and at every deadline through the repeated 64 second interval. Reset the connection epoch mid-delay, or confirm membership and retry. |
+| [Packing](Packing.fst) | Four histories. Complete two contributions referencing the same photograph. Vary their combined encoded size across 499999, 500000 and 500001 UTF-8 bytes. Include multibyte text and verify that each placement stays with its own contribution and the photograph is offered once across packets. |
+
+[Packet](Packet.fst) defines the common observation and the range of a decision delta. The proof in Delivery binds a sent decision to one identity, one placement and its delta in the single-contribution histories. The inputs carry the [pinned roles, grants and earlier visits](../relational/Visits.fst). An extra fixture completes work at the fifth stage. The adapter gives known content addresses stable names and retains foreign addresses. Packet lists preserve multiplicity. Each graph includes every returned node identifier and edge in canonical order. Checks compare the opening’s pin, cut, contribution and placement independently of the outer packet. A later-stage or fully witnessed packet must omit initial recovery.
+
+In the frozen target, `decisionAtCommit/reopened` leaves an earlier draft pending with no offer after the same worker stage opens again. See [decision promotion](../../../../../development/core/testing/libraries/data-model/applied/local-data/src/relational/mutations.ts#L465-L504) and [the emission boundary](../../../../../development/core/testing/libraries/data-model/applied/local-data/src/relational/emission.ts#L73).
+
+For restart, one Node process signs off and exits. A new Node process opens the same database and media directory. It does no second admission or worker mutation. Its first pass has no explicit target. Other restart cases supply a matching witness, with or without a return to the configured `service` stage after a subsequent review stage. The first process's receipt identifies the submitted item and opening for comparison and for the simulated response.
+
+## Evidence boundary
+
+[Bindings](Bindings.mjs) drives the frozen local-data implementation. Admitted earlier visits, service witnesses and membership changes are inputs. A controlled clock, a retry reset and an unavailable object simulate the environment. The tests observe the planner's response to those inputs. They do not exercise a remote service, physical connectivity, the Swift scheduler, device storage encryption or the UI. The restart tests use ordinary process exit and file-backed Node SQLite. They do not simulate an interrupted write. All action times are UTC with milliseconds and later than the applicable opening. See [the behavioural scope](../../../BEHAVIOUR.md).

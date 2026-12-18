@@ -1,0 +1,627 @@
+[
+  {
+    "cases": [
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "missing"
+          }
+        ],
+        "id": "omitted",
+        "input": {},
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "undefined"
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "undefined"
+          }
+        ],
+        "id": "undefined",
+        "input": {
+          "value": {
+            "$": "undefined"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "missing"
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "null"
+          }
+        ],
+        "id": "null",
+        "input": {
+          "value": null
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": "missing"
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "zero"
+          }
+        ],
+        "id": "zero",
+        "input": {
+          "value": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": "missing"
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "positive"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "+"
+          }
+        ],
+        "id": "positive",
+        "input": {
+          "value": 7
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": "missing"
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "negative"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "-"
+          }
+        ],
+        "id": "negative",
+        "input": {
+          "value": -7
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": "missing"
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "positive"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "+"
+          }
+        ],
+        "id": "upper",
+        "input": {
+          "value": 9007199254740991
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": "missing"
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "negative"
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": "-"
+          }
+        ],
+        "id": "lower",
+        "input": {
+          "value": -9007199254740991
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": "missing"
+          }
+        ]
+      }
+    ],
+    "codomain": "string",
+    "coverage": "Direct slot inputs. All nonnumeric cases, zero, each sign, and both safe integer bounds.",
+    "domain": {
+      "optional": [
+        "value"
+      ],
+      "record": {
+        "value": {
+          "oneOf": [
+            "int",
+            "undefined",
+            "null"
+          ]
+        }
+      }
+    },
+    "laws": [
+      "1.1",
+      "1.2",
+      "1.3",
+      "1.4",
+      "1.5",
+      "1.6"
+    ],
+    "name": "describe",
+    "oracle": "finite",
+    "properties": {
+      "absence": true,
+      "polarity": true,
+      "spellings": true
+    }
+  },
+  {
+    "cases": [
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {}
+          }
+        ],
+        "id": "omitted",
+        "input": {},
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "value": {
+                "$": "undefined"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "value": {
+                "$": "undefined"
+              }
+            }
+          }
+        ],
+        "id": "undefined",
+        "input": {
+          "value": {
+            "$": "undefined"
+          }
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": {}
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "value": null
+            }
+          }
+        ],
+        "id": "null",
+        "input": {
+          "value": null
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {}
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "value": 0
+            }
+          }
+        ],
+        "id": "zero",
+        "input": {
+          "value": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {}
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "value": -7
+            }
+          }
+        ],
+        "id": "positive",
+        "input": {
+          "value": 7
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {}
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "value": 7
+            }
+          }
+        ],
+        "id": "negative",
+        "input": {
+          "value": -7
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {}
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "value": -9007199254740991
+            }
+          }
+        ],
+        "id": "upper",
+        "input": {
+          "value": 9007199254740991
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {}
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "value": 9007199254740991
+            }
+          }
+        ],
+        "id": "lower",
+        "input": {
+          "value": -9007199254740991
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {}
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "optional": [
+        "value"
+      ],
+      "record": {
+        "value": {
+          "oneOf": [
+            "int",
+            "undefined",
+            "null"
+          ]
+        }
+      }
+    },
+    "coverage": "Direct slot inputs. All nonnumeric cases, zero, each sign, and both safe integer bounds.",
+    "domain": {
+      "optional": [
+        "value"
+      ],
+      "record": {
+        "value": {
+          "oneOf": [
+            "int",
+            "undefined",
+            "null"
+          ]
+        }
+      }
+    },
+    "laws": [
+      "2.1",
+      "2.2",
+      "2.3",
+      "2.4"
+    ],
+    "name": "negate",
+    "oracle": "finite",
+    "properties": {
+      "arithmetic": true,
+      "presence": true,
+      "wire": true
+    }
+  }
+]

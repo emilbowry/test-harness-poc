@@ -1,0 +1,19 @@
+amends "../../CONFIG.pkl"
+id = "24"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Shared Swift"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/regression/sessionWindow.mts"
+      operations {
+        ["clock"] { source = "mobile/shared/VisarisInspectCore/Sources/VisarisInspectCore/SessionClock.swift"; export = "SessionClock"; kind = "command" }
+        ["expired"] { source = "mobile/shared/VisarisInspectCore/Sources/VisarisInspectCore/SessionClock.swift"; export = "isExpired"; kind = "command" }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+amends "../CONFIG.pkl"
+id = "12.3"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        accountFormat = if (t == "testing") "single-role" else "role-set"
+        adapter = "support/adapters/annotation/reopenEvidence.mts"
+        operations {
+          ["editor"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+          ["presentation"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorPresentationMapping.swift"; export = "EditorPresentationMapping"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/annotation/reopenEvidence.mts"
+        operations {
+          ["editor"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+          ["presentation"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorPresentationMapping.swift"; export = "EditorPresentationMapping"; kind = "command" }
+          ["capture"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "capturePhotoTapped"; kind = "command" }
+          ["adoption"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorProjection.swift"; export = "adoptSavedDraft"; kind = "command" }
+          ["verify"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorProjection.swift"; export = "afterProjection"; kind = "command" }
+          ["create"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "editorCreate"; kind = "command" }
+          ["project"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataCalls.swift"; export = "editorPresentation"; kind = "command" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.DS_Store
+.direnv/
+result
+result-*
+__pycache__/
+node_modules

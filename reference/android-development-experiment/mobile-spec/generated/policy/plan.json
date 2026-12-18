@@ -1,0 +1,4934 @@
+[
+  {
+    "cases": [
+      {
+        "active": [
+          "6.1.3.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          }
+        ],
+        "id": "empty/-1",
+        "input": {
+          "configuration": {
+            "capabilities": {},
+            "configuration_id": "empty",
+            "roles": []
+          },
+          "position": -1
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "terminal position to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          }
+        ],
+        "id": "empty/0",
+        "input": {
+          "configuration": {
+            "capabilities": {},
+            "configuration_id": "empty",
+            "roles": []
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "terminal position to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          }
+        ],
+        "id": "empty/1",
+        "input": {
+          "configuration": {
+            "capabilities": {},
+            "configuration_id": "empty",
+            "roles": []
+          },
+          "position": 1
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": ""
+          }
+        ],
+        "id": "blank/0",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "blank",
+            "roles": [
+              ""
+            ]
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          }
+        ],
+        "id": "singleton/-9007199254740991",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Closed": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "singleton",
+            "roles": [
+              "Closed"
+            ]
+          },
+          "position": -9007199254740991
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          }
+        ],
+        "id": "singleton/-1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Closed": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "singleton",
+            "roles": [
+              "Closed"
+            ]
+          },
+          "position": -1
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "Closed"
+          }
+        ],
+        "id": "singleton/0",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Closed": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "singleton",
+            "roles": [
+              "Closed"
+            ]
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "terminal position to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          }
+        ],
+        "id": "singleton/1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Closed": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "singleton",
+            "roles": [
+              "Closed"
+            ]
+          },
+          "position": 1
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "terminal position to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          }
+        ],
+        "id": "singleton/2",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Closed": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "singleton",
+            "roles": [
+              "Closed"
+            ]
+          },
+          "position": 2
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          }
+        ],
+        "id": "singleton/9007199254740991",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Closed": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "singleton",
+            "roles": [
+              "Closed"
+            ]
+          },
+          "position": 9007199254740991
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          }
+        ],
+        "id": "four/-1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": -1
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "amber"
+          }
+        ],
+        "id": "four/0",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "Service"
+          }
+        ],
+        "id": "four/1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 1
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "blue"
+          }
+        ],
+        "id": "four/2",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 2
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "green"
+          }
+        ],
+        "id": "four/3",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 3
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "terminal position to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          }
+        ],
+        "id": "four/4",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 4
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "terminal position to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          }
+        ],
+        "id": "four/5",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 5
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "four"
+          }
+        ],
+        "id": "relabelled/0",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "  check case  ": {
+                "commit": true,
+                "propagate": false
+              },
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "Unknown phase": {
+                "commit": false,
+                "propagate": true
+              },
+              "four": {
+                "commit": false,
+                "propagate": false
+              }
+            },
+            "configuration_id": "relabelled",
+            "roles": [
+              "four",
+              "  check case  ",
+              "Unknown phase",
+              "Service"
+            ]
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "  check case  "
+          }
+        ],
+        "id": "relabelled/1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "  check case  ": {
+                "commit": true,
+                "propagate": false
+              },
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "Unknown phase": {
+                "commit": false,
+                "propagate": true
+              },
+              "four": {
+                "commit": false,
+                "propagate": false
+              }
+            },
+            "configuration_id": "relabelled",
+            "roles": [
+              "four",
+              "  check case  ",
+              "Unknown phase",
+              "Service"
+            ]
+          },
+          "position": 1
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "Unknown phase"
+          }
+        ],
+        "id": "relabelled/2",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "  check case  ": {
+                "commit": true,
+                "propagate": false
+              },
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "Unknown phase": {
+                "commit": false,
+                "propagate": true
+              },
+              "four": {
+                "commit": false,
+                "propagate": false
+              }
+            },
+            "configuration_id": "relabelled",
+            "roles": [
+              "four",
+              "  check case  ",
+              "Unknown phase",
+              "Service"
+            ]
+          },
+          "position": 2
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "Service"
+          }
+        ],
+        "id": "relabelled/3",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "  check case  ": {
+                "commit": true,
+                "propagate": false
+              },
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "Unknown phase": {
+                "commit": false,
+                "propagate": true
+              },
+              "four": {
+                "commit": false,
+                "propagate": false
+              }
+            },
+            "configuration_id": "relabelled",
+            "roles": [
+              "four",
+              "  check case  ",
+              "Unknown phase",
+              "Service"
+            ]
+          },
+          "position": 3
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "terminal position to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          }
+        ],
+        "id": "relabelled/4",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "  check case  ": {
+                "commit": true,
+                "propagate": false
+              },
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "Unknown phase": {
+                "commit": false,
+                "propagate": true
+              },
+              "four": {
+                "commit": false,
+                "propagate": false
+              }
+            },
+            "configuration_id": "relabelled",
+            "roles": [
+              "four",
+              "  check case  ",
+              "Unknown phase",
+              "Service"
+            ]
+          },
+          "position": 4
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "terminal position to absent role"
+            ],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "amber"
+          }
+        ],
+        "id": "reassigned/0",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "amber": {
+                "commit": true,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": false
+              },
+              "green": {
+                "commit": false,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reassigned",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "Service"
+          }
+        ],
+        "id": "reassigned/1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "amber": {
+                "commit": true,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": false
+              },
+              "green": {
+                "commit": false,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reassigned",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 1
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "blue"
+          }
+        ],
+        "id": "reassigned/2",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "amber": {
+                "commit": true,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": false
+              },
+              "green": {
+                "commit": false,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reassigned",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 2
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "green"
+          }
+        ],
+        "id": "reassigned/3",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "amber": {
+                "commit": true,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": false
+              },
+              "green": {
+                "commit": false,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reassigned",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 3
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "blue"
+          }
+        ],
+        "id": "reordered/0",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reordered",
+            "roles": [
+              "blue",
+              "green",
+              "amber",
+              "Service"
+            ]
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "green"
+          }
+        ],
+        "id": "reordered/1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reordered",
+            "roles": [
+              "blue",
+              "green",
+              "amber",
+              "Service"
+            ]
+          },
+          "position": 1
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "amber"
+          }
+        ],
+        "id": "reordered/2",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reordered",
+            "roles": [
+              "blue",
+              "green",
+              "amber",
+              "Service"
+            ]
+          },
+          "position": 2
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.1.3.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active position to configured key"
+            ],
+            "value": "Service"
+          }
+        ],
+        "id": "reordered/3",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reordered",
+            "roles": [
+              "blue",
+              "green",
+              "amber",
+              "Service"
+            ]
+          },
+          "position": 3
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "$": "undefined"
+            }
+          },
+          {
+            "holds": [
+              false,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": "other"
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "oneOf": [
+        "string",
+        "undefined"
+      ]
+    },
+    "coverage": "Direct policy inputs. Seven synthetic pins, all four capability pairs, relabelling, reassignment, reordering, terminal and out-of-range positions including both safe integer limits.",
+    "domain": {
+      "optional": [],
+      "record": {
+        "configuration": {
+          "optional": [],
+          "record": {
+            "capabilities": {
+              "dictionary": {
+                "optional": [],
+                "record": {
+                  "commit": "bool",
+                  "propagate": "bool"
+                }
+              }
+            },
+            "configuration_id": "string",
+            "roles": {
+              "array": "string"
+            }
+          }
+        },
+        "position": "int"
+      }
+    },
+    "laws": [
+      "6.1.3.1",
+      "6.1.3.2",
+      "6.1.3.3"
+    ],
+    "name": "configuredRole",
+    "oracle": "finite",
+    "partitions": {
+      "both capabilities": [
+        "four/3",
+        "relabelled/3",
+        "reassigned/1",
+        "reordered/1"
+      ],
+      "commit only": [
+        "blank/0",
+        "singleton/0",
+        "four/1",
+        "relabelled/1",
+        "reassigned/0",
+        "reordered/3"
+      ],
+      "empty pin": [
+        "empty/-1",
+        "empty/0",
+        "empty/1"
+      ],
+      "empty role key": [
+        "blank/0"
+      ],
+      "first active position": [
+        "blank/0",
+        "singleton/0",
+        "four/0",
+        "relabelled/0",
+        "reassigned/0",
+        "reordered/0"
+      ],
+      "interior active position": [
+        "four/1",
+        "four/2",
+        "relabelled/1",
+        "relabelled/2",
+        "reassigned/1",
+        "reassigned/2",
+        "reordered/1",
+        "reordered/2"
+      ],
+      "last active position": [
+        "blank/0",
+        "singleton/0",
+        "four/3",
+        "relabelled/3",
+        "reassigned/3",
+        "reordered/3"
+      ],
+      "negative position": [
+        "empty/-1",
+        "singleton/-9007199254740991",
+        "singleton/-1",
+        "four/-1"
+      ],
+      "neither capability": [
+        "four/0",
+        "relabelled/0",
+        "reassigned/2",
+        "reordered/2"
+      ],
+      "past terminal": [
+        "empty/1",
+        "singleton/2",
+        "singleton/9007199254740991",
+        "four/5"
+      ],
+      "propagate only": [
+        "four/2",
+        "relabelled/2",
+        "reassigned/3",
+        "reordered/0"
+      ],
+      "role key equal to fallback text": [
+        "singleton/0",
+        "relabelled/2"
+      ],
+      "safe integer boundary": [
+        "singleton/-9007199254740991",
+        "singleton/9007199254740991"
+      ],
+      "terminal position": [
+        "empty/0",
+        "singleton/1",
+        "four/4",
+        "relabelled/4"
+      ]
+    },
+    "properties": {
+      "capability reassignment keeps key": true,
+      "empty policy has no first stage": true,
+      "last position belongs to pin": true,
+      "literal key retained": true,
+      "negative index has no role": true,
+      "terminal is just past last position": true
+    },
+    "transitions": {
+      "active position to configured key": [
+        "blank/0",
+        "singleton/0",
+        "four/0",
+        "four/1",
+        "four/2",
+        "four/3",
+        "relabelled/0",
+        "relabelled/1",
+        "relabelled/2",
+        "relabelled/3",
+        "reassigned/0",
+        "reassigned/1",
+        "reassigned/2",
+        "reassigned/3",
+        "reordered/0",
+        "reordered/1",
+        "reordered/2",
+        "reordered/3"
+      ],
+      "out of range to absent role": [
+        "empty/-1",
+        "empty/1",
+        "singleton/-9007199254740991",
+        "singleton/-1",
+        "singleton/2",
+        "singleton/9007199254740991",
+        "four/-1",
+        "four/5"
+      ],
+      "terminal position to absent role": [
+        "empty/0",
+        "singleton/1",
+        "four/4",
+        "relabelled/4"
+      ]
+    }
+  },
+  {
+    "cases": [
+      {
+        "active": [
+          "6.2.5.3",
+          "6.2.5.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Unknown phase"
+            }
+          }
+        ],
+        "id": "empty/-1",
+        "input": {
+          "configuration": {
+            "capabilities": {},
+            "configuration_id": "empty",
+            "roles": []
+          },
+          "position": -1
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Unknown phase"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.2",
+          "6.2.5.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "terminal position to Closed"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Closed"
+            }
+          }
+        ],
+        "id": "empty/0",
+        "input": {
+          "configuration": {
+            "capabilities": {},
+            "configuration_id": "empty",
+            "roles": []
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "terminal position to Closed"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Closed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.3",
+          "6.2.5.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Unknown phase"
+            }
+          }
+        ],
+        "id": "empty/1",
+        "input": {
+          "configuration": {
+            "capabilities": {},
+            "configuration_id": "empty",
+            "roles": []
+          },
+          "position": 1
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Unknown phase"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.4"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": ""
+            }
+          }
+        ],
+        "id": "blank/0",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "blank",
+            "roles": [
+              ""
+            ]
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": ""
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.3",
+          "6.2.5.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Unknown phase"
+            }
+          }
+        ],
+        "id": "singleton/-9007199254740991",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Closed": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "singleton",
+            "roles": [
+              "Closed"
+            ]
+          },
+          "position": -9007199254740991
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Unknown phase"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.3",
+          "6.2.5.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Unknown phase"
+            }
+          }
+        ],
+        "id": "singleton/-1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Closed": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "singleton",
+            "roles": [
+              "Closed"
+            ]
+          },
+          "position": -1
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Unknown phase"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.4"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Closed"
+            }
+          }
+        ],
+        "id": "singleton/0",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Closed": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "singleton",
+            "roles": [
+              "Closed"
+            ]
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Closed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.2",
+          "6.2.5.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "terminal position to Closed"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Closed"
+            }
+          }
+        ],
+        "id": "singleton/1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Closed": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "singleton",
+            "roles": [
+              "Closed"
+            ]
+          },
+          "position": 1
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "terminal position to Closed"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Closed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.3",
+          "6.2.5.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Unknown phase"
+            }
+          }
+        ],
+        "id": "singleton/2",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Closed": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "singleton",
+            "roles": [
+              "Closed"
+            ]
+          },
+          "position": 2
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Unknown phase"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.3",
+          "6.2.5.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Unknown phase"
+            }
+          }
+        ],
+        "id": "singleton/9007199254740991",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Closed": {
+                "commit": true,
+                "propagate": false
+              }
+            },
+            "configuration_id": "singleton",
+            "roles": [
+              "Closed"
+            ]
+          },
+          "position": 9007199254740991
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Unknown phase"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.3",
+          "6.2.5.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Unknown phase"
+            }
+          }
+        ],
+        "id": "four/-1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": -1
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Unknown phase"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "amber"
+            }
+          }
+        ],
+        "id": "four/0",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "amber"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.4"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Service"
+            }
+          }
+        ],
+        "id": "four/1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 1
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Service"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "blue"
+            }
+          }
+        ],
+        "id": "four/2",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 2
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "blue"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "green"
+            }
+          }
+        ],
+        "id": "four/3",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 3
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "green"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.2",
+          "6.2.5.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "terminal position to Closed"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Closed"
+            }
+          }
+        ],
+        "id": "four/4",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 4
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "terminal position to Closed"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Closed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.3",
+          "6.2.5.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Unknown phase"
+            }
+          }
+        ],
+        "id": "four/5",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "four",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 5
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "out of range to Unknown phase"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Unknown phase"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "four"
+            }
+          }
+        ],
+        "id": "relabelled/0",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "  check case  ": {
+                "commit": true,
+                "propagate": false
+              },
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "Unknown phase": {
+                "commit": false,
+                "propagate": true
+              },
+              "four": {
+                "commit": false,
+                "propagate": false
+              }
+            },
+            "configuration_id": "relabelled",
+            "roles": [
+              "four",
+              "  check case  ",
+              "Unknown phase",
+              "Service"
+            ]
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "four"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.4"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "  check case  "
+            }
+          }
+        ],
+        "id": "relabelled/1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "  check case  ": {
+                "commit": true,
+                "propagate": false
+              },
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "Unknown phase": {
+                "commit": false,
+                "propagate": true
+              },
+              "four": {
+                "commit": false,
+                "propagate": false
+              }
+            },
+            "configuration_id": "relabelled",
+            "roles": [
+              "four",
+              "  check case  ",
+              "Unknown phase",
+              "Service"
+            ]
+          },
+          "position": 1
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "  check case  "
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Unknown phase"
+            }
+          }
+        ],
+        "id": "relabelled/2",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "  check case  ": {
+                "commit": true,
+                "propagate": false
+              },
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "Unknown phase": {
+                "commit": false,
+                "propagate": true
+              },
+              "four": {
+                "commit": false,
+                "propagate": false
+              }
+            },
+            "configuration_id": "relabelled",
+            "roles": [
+              "four",
+              "  check case  ",
+              "Unknown phase",
+              "Service"
+            ]
+          },
+          "position": 2
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Unknown phase"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Service"
+            }
+          }
+        ],
+        "id": "relabelled/3",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "  check case  ": {
+                "commit": true,
+                "propagate": false
+              },
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "Unknown phase": {
+                "commit": false,
+                "propagate": true
+              },
+              "four": {
+                "commit": false,
+                "propagate": false
+              }
+            },
+            "configuration_id": "relabelled",
+            "roles": [
+              "four",
+              "  check case  ",
+              "Unknown phase",
+              "Service"
+            ]
+          },
+          "position": 3
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Service"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.2",
+          "6.2.5.6"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "terminal position to Closed"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Closed"
+            }
+          }
+        ],
+        "id": "relabelled/4",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "  check case  ": {
+                "commit": true,
+                "propagate": false
+              },
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "Unknown phase": {
+                "commit": false,
+                "propagate": true
+              },
+              "four": {
+                "commit": false,
+                "propagate": false
+              }
+            },
+            "configuration_id": "relabelled",
+            "roles": [
+              "four",
+              "  check case  ",
+              "Unknown phase",
+              "Service"
+            ]
+          },
+          "position": 4
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "transitions": [
+              "terminal position to Closed"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Closed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.4"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "amber"
+            }
+          }
+        ],
+        "id": "reassigned/0",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "amber": {
+                "commit": true,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": false
+              },
+              "green": {
+                "commit": false,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reassigned",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "amber"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Service"
+            }
+          }
+        ],
+        "id": "reassigned/1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "amber": {
+                "commit": true,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": false
+              },
+              "green": {
+                "commit": false,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reassigned",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 1
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Service"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "blue"
+            }
+          }
+        ],
+        "id": "reassigned/2",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "amber": {
+                "commit": true,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": false
+              },
+              "green": {
+                "commit": false,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reassigned",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 2
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "blue"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "green"
+            }
+          }
+        ],
+        "id": "reassigned/3",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": true
+              },
+              "amber": {
+                "commit": true,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": false
+              },
+              "green": {
+                "commit": false,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reassigned",
+            "roles": [
+              "amber",
+              "Service",
+              "blue",
+              "green"
+            ]
+          },
+          "position": 3
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "green"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "blue"
+            }
+          }
+        ],
+        "id": "reordered/0",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reordered",
+            "roles": [
+              "blue",
+              "green",
+              "amber",
+              "Service"
+            ]
+          },
+          "position": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "blue"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "green"
+            }
+          }
+        ],
+        "id": "reordered/1",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reordered",
+            "roles": [
+              "blue",
+              "green",
+              "amber",
+              "Service"
+            ]
+          },
+          "position": 1
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "green"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "amber"
+            }
+          }
+        ],
+        "id": "reordered/2",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reordered",
+            "roles": [
+              "blue",
+              "green",
+              "amber",
+              "Service"
+            ]
+          },
+          "position": 2
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "amber"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "6.2.5.1",
+          "6.2.5.4"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "Service"
+            }
+          }
+        ],
+        "id": "reordered/3",
+        "input": {
+          "configuration": {
+            "capabilities": {
+              "Service": {
+                "commit": true,
+                "propagate": false
+              },
+              "amber": {
+                "commit": false,
+                "propagate": false
+              },
+              "blue": {
+                "commit": false,
+                "propagate": true
+              },
+              "green": {
+                "commit": true,
+                "propagate": true
+              }
+            },
+            "configuration_id": "reordered",
+            "roles": [
+              "blue",
+              "green",
+              "amber",
+              "Service"
+            ]
+          },
+          "position": 3
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to remediation"
+            ],
+            "value": {
+              "requiresRemediation": true,
+              "text": "other"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "transitions": [
+              "active role to no remediation"
+            ],
+            "value": {
+              "requiresRemediation": false,
+              "text": "Service"
+            }
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "optional": [],
+      "record": {
+        "requiresRemediation": "bool",
+        "text": "string"
+      }
+    },
+    "coverage": "Direct policy inputs. Seven synthetic pins, all four capability pairs, relabelling, reassignment, reordering, terminal and out-of-range positions including both safe integer limits.",
+    "domain": {
+      "optional": [],
+      "record": {
+        "configuration": {
+          "optional": [],
+          "record": {
+            "capabilities": {
+              "dictionary": {
+                "optional": [],
+                "record": {
+                  "commit": "bool",
+                  "propagate": "bool"
+                }
+              }
+            },
+            "configuration_id": "string",
+            "roles": {
+              "array": "string"
+            }
+          }
+        },
+        "position": "int"
+      }
+    },
+    "laws": [
+      "6.2.5.1",
+      "6.2.5.2",
+      "6.2.5.3",
+      "6.2.5.4",
+      "6.2.5.5",
+      "6.2.5.6"
+    ],
+    "name": "phasePresentation",
+    "oracle": "finite",
+    "partitions": {
+      "both capabilities": [
+        "four/3",
+        "relabelled/3",
+        "reassigned/1",
+        "reordered/1"
+      ],
+      "commit only": [
+        "blank/0",
+        "singleton/0",
+        "four/1",
+        "relabelled/1",
+        "reassigned/0",
+        "reordered/3"
+      ],
+      "empty pin": [
+        "empty/-1",
+        "empty/0",
+        "empty/1"
+      ],
+      "empty role key": [
+        "blank/0"
+      ],
+      "first active position": [
+        "blank/0",
+        "singleton/0",
+        "four/0",
+        "relabelled/0",
+        "reassigned/0",
+        "reordered/0"
+      ],
+      "interior active position": [
+        "four/1",
+        "four/2",
+        "relabelled/1",
+        "relabelled/2",
+        "reassigned/1",
+        "reassigned/2",
+        "reordered/1",
+        "reordered/2"
+      ],
+      "last active position": [
+        "blank/0",
+        "singleton/0",
+        "four/3",
+        "relabelled/3",
+        "reassigned/3",
+        "reordered/3"
+      ],
+      "negative position": [
+        "empty/-1",
+        "singleton/-9007199254740991",
+        "singleton/-1",
+        "four/-1"
+      ],
+      "neither capability": [
+        "four/0",
+        "relabelled/0",
+        "reassigned/2",
+        "reordered/2"
+      ],
+      "past terminal": [
+        "empty/1",
+        "singleton/2",
+        "singleton/9007199254740991",
+        "four/5"
+      ],
+      "propagate only": [
+        "four/2",
+        "relabelled/2",
+        "reassigned/3",
+        "reordered/0"
+      ],
+      "role key equal to fallback text": [
+        "singleton/0",
+        "relabelled/2"
+      ],
+      "safe integer boundary": [
+        "singleton/-9007199254740991",
+        "singleton/9007199254740991"
+      ],
+      "terminal position": [
+        "empty/0",
+        "singleton/1",
+        "four/4",
+        "relabelled/4"
+      ]
+    },
+    "properties": {
+      "active role labelled Closed": true,
+      "commit alone": true,
+      "neither capability": true,
+      "propagation alone": true,
+      "same key moved": true,
+      "same key reassigned": true,
+      "terminal has no capability": true,
+      "unknown position": true
+    },
+    "transitions": {
+      "active role to no remediation": [
+        "four/0",
+        "four/2",
+        "four/3",
+        "relabelled/0",
+        "relabelled/2",
+        "relabelled/3",
+        "reassigned/1",
+        "reassigned/2",
+        "reassigned/3",
+        "reordered/0",
+        "reordered/1",
+        "reordered/2"
+      ],
+      "active role to remediation": [
+        "blank/0",
+        "singleton/0",
+        "four/1",
+        "relabelled/1",
+        "reassigned/0",
+        "reordered/3"
+      ],
+      "out of range to Unknown phase": [
+        "empty/-1",
+        "empty/1",
+        "singleton/-9007199254740991",
+        "singleton/-1",
+        "singleton/2",
+        "singleton/9007199254740991",
+        "four/-1",
+        "four/5"
+      ],
+      "terminal position to Closed": [
+        "empty/0",
+        "singleton/1",
+        "four/4",
+        "relabelled/4"
+      ]
+    }
+  }
+]

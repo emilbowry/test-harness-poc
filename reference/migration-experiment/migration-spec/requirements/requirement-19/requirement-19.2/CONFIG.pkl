@@ -1,0 +1,19 @@
+amends "../CONFIG.pkl"
+id = "19.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Services"
+    test = 0
+    production = new Production {
+      accountFormat = module.targets["dev"].accountFormat
+      adapter = "support/adapters/delivery/fcmDelivery.mts"
+      operations {
+        ["deliver"] { source = "libraries/services-shared/configuration-notifications/src/handoff-environment.ts"; export = "handoffDeliveryFromEnvironment" }
+      }
+    }
+  }
+}

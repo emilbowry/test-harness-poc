@@ -1,0 +1,95 @@
+{
+  "wording": "8381aed109003ba2fa801a311a91720d73dadfc6957e20533ee67a6c9f6bffb7",
+  "requirements": [
+    "4.2.4.1",
+    "4.2.4.2",
+    "4.2.4.3",
+    "6.3.2",
+    "6.3.3",
+    "6.3.4",
+    "6.3.5"
+  ],
+  "imports": {
+    "Policy": "../../requirement-6/policy/Policy.fst",
+    "Pin": "../../requirement-6/policy/Pin.fst",
+    "Phase": "../../requirement-6/phase/Phase.fst"
+  },
+  "modules": [
+    "Policy",
+    "Pin",
+    "Phase",
+    "Access",
+    "AccessProof",
+    "Suite"
+  ],
+  "specMutations": [
+    {
+      "module": "Access",
+      "definition": "saving",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Access",
+      "definition": "inherited",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Access",
+      "definition": "verdict",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Access",
+      "definition": "completion",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Access",
+      "definition": "no_saving",
+      "layer": "law"
+    },
+    {
+      "module": "Access",
+      "definition": "no_propagation",
+      "layer": "law"
+    },
+    {
+      "module": "Access",
+      "definition": "allow_create",
+      "layer": "law"
+    },
+    {
+      "module": "Access",
+      "definition": "no_status",
+      "layer": "law"
+    },
+    {
+      "module": "Access",
+      "definition": "pass_fail",
+      "layer": "law"
+    },
+    {
+      "module": "Access",
+      "definition": "complete",
+      "layer": "law"
+    },
+    {
+      "module": "Access",
+      "definition": "no_action",
+      "layer": "law"
+    },
+    {
+      "module": "Access",
+      "definition": "disabled",
+      "layer": "witness"
+    },
+    {
+      "module": "Access",
+      "definition": "witness",
+      "layer": "witness"
+    }
+  ],
+  "counts": {
+    "actionAffordances": 34
+  }
+}

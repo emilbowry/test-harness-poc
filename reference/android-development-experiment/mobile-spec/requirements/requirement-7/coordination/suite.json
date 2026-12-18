@@ -1,0 +1,141 @@
+{
+  "requirements": [
+    "6.3.6",
+    "6.3.7",
+    "6.6.3",
+    "6.6.4",
+    "6.6.5",
+    "6.6.8",
+    "6.6.14",
+    "7.2.9",
+    "7.2.14",
+    "7.2.15",
+    "7.7.1",
+    "7.7.2",
+    "7.7.3",
+    "7.7.4",
+    "7.7.5",
+    "7.7.6",
+    "7.7.7",
+    "7.7.8",
+    "7.7.9",
+    "7.9.5"
+  ],
+  "modules": [
+    "Coordination",
+    "Uploads",
+    "Row",
+    "Batch",
+    "Suite"
+  ],
+  "counts": {
+    "checkout": 5,
+    "delivery": 13,
+    "uploads": 7,
+    "rowDecision": 5,
+    "batchReview": 9
+  },
+  "specMutations": [
+    {
+      "module": "Coordination",
+      "definition": "durable",
+      "layer": "law"
+    },
+    {
+      "module": "Coordination",
+      "definition": "after_restart",
+      "layer": "witness"
+    },
+    {
+      "module": "Coordination",
+      "definition": "reconnect",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Coordination",
+      "definition": "failed",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Coordination",
+      "definition": "timely",
+      "layer": "law"
+    },
+    {
+      "module": "Coordination",
+      "definition": "retry",
+      "layer": "witness"
+    },
+    {
+      "module": "Uploads",
+      "definition": "vehicles",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Uploads",
+      "definition": "obeys",
+      "layer": "law"
+    },
+    {
+      "module": "Uploads",
+      "definition": "attempts",
+      "layer": "witness"
+    },
+    {
+      "module": "Row",
+      "definition": "during",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Row",
+      "definition": "obeys",
+      "layer": "law"
+    },
+    {
+      "module": "Row",
+      "definition": "applied",
+      "layer": "witness"
+    },
+    {
+      "module": "Batch",
+      "definition": "advance",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Batch",
+      "definition": "matches",
+      "layer": "law"
+    },
+    {
+      "module": "Batch",
+      "definition": "row",
+      "layer": "witness"
+    },
+    {
+      "module": "Uploads",
+      "definition": "next_chance",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Uploads",
+      "definition": "period",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Coordination",
+      "definition": "restoration",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Coordination",
+      "definition": "delivery_laws",
+      "layer": "law"
+    },
+    {
+      "module": "Batch",
+      "definition": "at",
+      "layer": "law"
+    }
+  ],
+  "wording": "4547b60f37c82883d9348d8e70250c190a34423c983b579b9135625761108b16"
+}

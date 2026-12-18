@@ -1,0 +1,132 @@
+import "../../../CONFIG.pkl" as platform
+import "../../../targets/testing-javascript.pkl" as testing
+
+targets {
+  node = (testing.localData) {
+    expectedFail {
+      revision = platform.baseline
+      reason = "External decoder accepts drafts and out-of-range pending credits, repeated node acquires a new view. See ../COMMENTARY.md"
+      count = 5
+      digest = "895ec860421b48ed37d30bc007acbbe7f9c77cbec777b4c6a483eadfe713aafd"
+    }
+    adapter = "Bindings.mjs"
+    resources = new Listing {
+      "requirements/requirement-6/handover/Storage.mjs"
+      "requirements/requirement-6/handover/Commands.lua"
+    }
+    dependencies {
+      ["@opentelemetry/api"] = "CONFORMANCE_OTEL"
+    }
+    extraSources = new Listing {
+      "services/workflow-cohort/src/handler.ts"
+      "libraries/services-shared/workflow-cohort-settlement/src/index.ts"
+      "libraries/services-shared/workflow-observation/src"
+      "services/work-sync/src/handler.ts"
+      "services/workflow-lambda/src/handler.ts"
+      "libraries/services-shared/telemetry/src/index.ts"
+      "libraries/services-shared/api-gateway-boundary/src"
+      "libraries/services-shared/work-hot-store/src"
+      "libraries/services-shared/work-archive-store/src/work-archive-store.ts"
+      "libraries/services-shared/workflow-runtime/src"
+      "libraries/data-model/applied/workflow/admission/src/proposal.ts"
+      "libraries/data-model/applied/workflow/settlement/src/boundary.ts"
+    }
+    bindings {
+      administerCohort { file = "Bindings.mjs"; export = "administerCohort" }
+      storeEvidence { file = "Bindings.mjs"; export = "storeEvidence" }
+      openWorkflow { file = "Bindings.mjs"; export = "openWorkflow" }
+      recoverCheckout { file = "Bindings.mjs"; export = "recoverCheckout" }
+      deriveIdentities { file = "Bindings.mjs"; export = "deriveIdentities" }
+      noteCodec { file = "Bindings.mjs"; export = "noteCodec" }
+      packetAlgebra { file = "Bindings.mjs"; export = "packetAlgebra" }
+      initialiseAndAdmit { file = "Bindings.mjs"; export = "initialiseAndAdmit" }
+      decodeProposal { file = "Bindings.mjs"; export = "decodeProposal" }
+      chronologyCompare { file = "Bindings.mjs"; export = "chronologyCompare" }
+    }
+    mutations = new Listing {
+      new {
+        file = "services/workflow-cohort/src/handler.ts"
+        export = "createHandler"
+        includeHelpers = true
+        operations = new Listing { "administerCohort" }
+      }
+      new {
+        file = "libraries/services-shared/workflow-cohort-settlement/src/index.ts"
+        export = "administerWorkflow"
+        includeHelpers = true
+        operations = new Listing { "administerCohort" }
+      }
+      new {
+        file = "libraries/services-shared/workflow-runtime/src/cold-access.ts"
+        export = "ColdWorkAccess"
+        operations = new Listing { "storeEvidence"; "openWorkflow"; "recoverCheckout"; "administerCohort" }
+      }
+      new {
+        file = "libraries/services-shared/work-hot-store/src/store.ts"
+        export = "ValkeyHotStore"
+        operations = new Listing { "storeEvidence"; "openWorkflow"; "recoverCheckout"; "administerCohort" }
+      }
+      new {
+        file = "services/workflow-lambda/src/handler.ts"
+        export = "createForkHandler"
+        includeHelpers = true
+        operations = new Listing { "openWorkflow" }
+      }
+      new {
+        file = "libraries/services-shared/workflow-runtime/src/sync.ts"
+        export = "syncWorkflow"
+        includeHelpers = true
+        operations = new Listing { "recoverCheckout"; "storeEvidence" }
+      }
+      new {
+        file = "libraries/data-model/core/ontology/src/identity.ts"
+        export = "deriveWorkflowId"
+        includeHelpers = true
+        operations = new Listing { "deriveIdentities"; "packetAlgebra"; "initialiseAndAdmit" }
+      }
+      new {
+        file = "libraries/data-model/core/ontology/src/note-meta.ts"
+        export = "parseNote"
+        includeHelpers = true
+        operations = new Listing { "noteCodec" }
+      }
+      new {
+        file = "libraries/data-model/core/ontology/src/phase.ts"
+        export = "compareCreatedAt"
+        operations = new Listing { "chronologyCompare" }
+      }
+      new {
+        file = "libraries/data-model/applied/workflow/descendent-packet/src/index.ts"
+        export = "joinWorkflowPackets"
+        includeHelpers = true
+        operations = new Listing { "packetAlgebra" }
+      }
+      new {
+        file = "libraries/data-model/applied/workflow/necessary-root-prefix-packet/src/index.ts"
+        export = "rootedDescendentWorkflowPacket"
+        includeHelpers = true
+        operations = new Listing { "packetAlgebra" }
+      }
+      new {
+        file = "libraries/data-model/applied/workflow/initialisation/src/initialization.ts"
+        export = "initialiseWorkflowStructure"
+        operations = new Listing { "initialiseAndAdmit" }
+      }
+      new {
+        file = "libraries/data-model/applied/workflow/admission/src/proposal.ts"
+        export = "admitWorkSync"
+        operations = new Listing { "initialiseAndAdmit" }
+      }
+      new {
+        file = "libraries/data-model/applied/workflow/settlement/src/boundary.ts"
+        export = "createBoundaryDatum"
+        operations = new Listing { "initialiseAndAdmit" }
+      }
+      new {
+        file = "libraries/contracts/src/api-contract.ts"
+        export = "decodeWorkSyncRequest"
+        operations = new Listing { "decodeProposal"; "initialiseAndAdmit" }
+      }
+    }
+  }
+}

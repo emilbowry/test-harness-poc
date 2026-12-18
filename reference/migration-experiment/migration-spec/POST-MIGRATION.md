@@ -1,0 +1,43 @@
+# Post-migration comparison · 17 December 2026
+
+**All 168 inherited requirement and scope pairs have identical verdicts across the frozen, experimental and dev runs.** Both [configurations](CONFIG.pkl) point to Git object `0f927fbe152827702b6cea9982ffb931a4c0f5e0`. This measures how the two test sets assess the same pre-migration code. The [original comparison](COMPARISON.md) covers the earlier three implementations.
+
+| Requirement and scope pairs | Pass | Fail | Blocked | Execution errors |
+|---|---:|---:|---:|---:|
+| [Frozen experimental](../.project-local-home/migration-spec/receipts/comparison/final/experimental.json) | 12 | 154 | 2 | 0 |
+| [Corrected experimental](../.project-local-home/migration-spec/receipts/post-migration-20261217/experimental/receipt.json) | 12 | 154 | 2 | 0 |
+| [Inherited dev](../.project-local-home/migration-spec/receipts/post-migration-20261217/dev/receipt.json) | 12 | 154 | 2 | 0 |
+| [Full dev before the shutdown fix](../.project-local-home/migration-spec/receipts/post-migration-20261217/dev/receipt.json) | 32 | 172 | 2 | 1 |
+| [Additional dev after the fix](../.project-local-home/migration-spec/receipts/post-migration-20261217/verified-additions/receipt.json) | 21 | 18 | 0 | 0 |
+| [Latest dev by pair](../.project-local-home/migration-spec/receipts/post-migration-20261217/comparison.csv) | 33 | 172 | 2 | 0 |
+
+As in the historical comparison, 12 of the 164 inherited requirements with a verdict passed (7.32%). Requirements 12 and 17.4 have two platform bindings each. The 39 additional pairs are counted separately.
+
+The [comparison by requirement and scope](../.project-local-home/migration-spec/receipts/post-migration-20261217/comparison.csv) includes the [first sketch](../.project-local-home/migration-spec/reviews/post-migration-suitability-20261217-1833/dev.json), which differed on 14 inherited pairs and had 20 build or runtime errors overall. The [summary](../.project-local-home/migration-spec/receipts/post-migration-20261217/summary.json) lists any remaining differences. The [suite file hashes](../.project-local-home/migration-spec/receipts/post-migration-20261217/suite-files.sha256) identify the checked files. The iOS Simulator stayed disabled for 12.1 and 12.2. All runs used local snapshots with deployed services disabled. No expectation labels changed.
+
+## What the additions establish
+
+- The [shared Worker export](requirements/requirement-20/requirement-20.5/REQUIREMENT.md) supplies saved and hidden pending work in both formats. The [spreadsheet library](requirements/requirement-20/requirement-20.3/REQUIREMENT.md) preserves the contribution rows. Android rendering and sharing are still missing.
+- [LocalData](requirements/requirement-22/REQUIREMENT.md) passed all ten checks in groups 22 and 23. [Rollback](requirements/requirement-23/requirement-23.4/REQUIREMENT.md) now aborts a real transaction after reading its derived state. Disabling invalidation in a disposable copy [exposed stale results](../.project-local-home/migration-spec/receipts/post-migration-20261217/rollback/sensitivity/evidence.txt).
+- [Session and observation](requirements/requirement-24/REQUIREMENT.md) passed nine of ten checks. On a return to the original project, the pending work survived and remained isolated. The lease changed.
+- In the additional set, 16 failures identify missing configured production sources. The other two are the [rejected FCM installation record](requirements/requirement-19/requirement-19.1/REQUIREMENT.md) and [lease change](requirements/requirement-24/requirement-24.6/REQUIREMENT.md). A missing binding establishes that the required operation was unavailable through that configuration. It cannot establish how an unbound alternative behaves.
+
+## Why the requirements changed
+
+[FORGE-208.3.4.1, criterion 1](../.project-local-home/migration-spec/receipts/post-migration-20261217/forge-208.3.4.1.json#L6) ties the store and in-process observation lease to the full issuer, account, project and role. The aim was to stop pending work from crossing roles. [FORGE-208.3.4.2](../.project-local-home/migration-spec/receipts/post-migration-20261217/forge-208.3.4.2.json#L6) requires outgoing streams, renewals and retries to stop. These are compatible. Retiring subscriptions can leave the identity available for a return in the same process. [1.10.1](requirements/requirement-1/requirement-1.10/requirement-1.10.1/REQUIREMENT.md) and [24.6](requirements/requirement-24/requirement-24.6/REQUIREMENT.md) apply the same rule to role and project switches. The [FORGE-325 delivery record](../.project-local-home/migration-spec/receipts/post-migration-20261217/forge-325.json#L60) confirms that switching waits for outgoing work to stop. The [archived client](../../development/milestones/pre-shared-swift-migration/mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Runtime/WorkerRemoteClient.swift#L193) caches a lease by scope. The [shared client](../../development/core/dev/mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Runtime/WorkerObservationInterest.swift#L5) deliberately creates one per activation. [All six role-switch cases](../.project-local-home/migration-spec/receipts/post-migration-20261217/archived-lease/receipt.json) passed on the archived client.
+
+[FORGE-332, criterion 2](../.project-local-home/migration-spec/receipts/post-migration-20261217/forge-332.json#L11) places markup before attachment. [12.1](requirements/requirement-12/requirement-12.1/REQUIREMENT.md) checks the marked image attached to the draft. [12.2](requirements/requirement-12/requirement-12.2/REQUIREMENT.md) checks that cancelling preserves all earlier attachments and adds nothing.
+
+## Limits on reuse
+
+The engine [validated 707 bindings](../.project-local-home/migration-spec/receipts/post-migration-20261217/validate.log) across 202 requirements. [Strict TypeScript checking](tsconfig.json) was enabled, and [three delivery](../.project-local-home/migration-spec/receipts/post-migration-20261217/delivery-archived/receipt.json) and [eleven other compatibility checks](../.project-local-home/migration-spec/receipts/post-migration-20261217/archived-compat/receipt.json) passed against `archived-dev`. Account encoding, role-aware exports, filter format and the maintenance command must track the revision chosen in Pkl as migration proceeds.
+
+[Fixture and dispatch checks](../.project-local-home/migration-spec/receipts/post-migration-20261217/fixture-preflight.json) found 25 inherited Shared Swift bindings that will need work when production operations arrive. Templates (3.4–3.4.7) and navigation (6.5–6.5.2 and 7.4–7.4.3) lack observer files. Session (1.10.3–1.10.4), movement (9–9.3) and dictation (15–15.3) lack the corresponding dispatch paths. Today these stop at missing production sources or operations. No successful application interaction is implied.
+
+## Native shutdown and reruns
+
+The first full dev run returned a runtime error on 23.4. In [the rollback crash](../.project-local-home/migration-spec/receipts/post-migration-20261217/probes/observer-05b0687d.json) and [a separate Android cancellation diagnostic](../.project-local-home/migration-spec/receipts/post-migration-20261217/probes/observer-3b40f319.json), process shutdown overlapped JavaScriptCore releasing the SQLite connection. The [Swift test host](support/native/Host.swift) now waits for those jobs to finish before exiting. [40 rollback runs and 40 cancellations](../.project-local-home/migration-spec/receipts/post-migration-20261217/shutdown/repetitions.json) then completed without a crash.
+
+The final count combines the inherited results with the [rerun of all 39 additions](../.project-local-home/migration-spec/receipts/post-migration-20261217/verified-additions/receipt.json). That receipt also contains five inherited photo checks. Only 23.4 changed. The [experimental rerun](../.project-local-home/migration-spec/receipts/post-migration-20261217/shutdown-exp/receipt.json) reproduced the original verdicts. The original full receipts have been retained.
+
+The [Android driver checks](../.project-local-home/migration-spec/receipts/post-migration-20261217/probes/android/results.json) used temporary Kotlin stand-ins. [Both photo drivers](../.project-local-home/migration-spec/receipts/post-migration-20261217/probes/android/results-12.1,12.2.json) completed after the fix. These diagnostics, [file checks](../.project-local-home/migration-spec/receipts/post-migration-20261217/probes/export.json) and [assertion checks](../.project-local-home/migration-spec/receipts/post-migration-20261217/probes/assertions.json) are excluded from product verdicts.

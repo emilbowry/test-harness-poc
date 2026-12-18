@@ -1,0 +1,22 @@
+amends "../CONFIG.pkl"
+id = "18.3"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Libraries"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/reportdata/heading.mts"
+        operations {
+          ["identify"] { source = "libraries/data-model/core/configuration/src/index.ts"; export = "configurationIdentity" }
+          ["workflow"] { source = "libraries/data-model/core/ontology/src/index.ts"; export = "deriveWorkflowId" }
+          ["heading"] { source = "libraries/data-model/applied/reporting/src/archive.ts"; export = "archiveHeading" }
+        }
+      }
+    }
+  }
+}

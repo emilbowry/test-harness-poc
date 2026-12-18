@@ -1,0 +1,25 @@
+amends "../../CONFIG.pkl"
+id = "1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Services"
+      test = 0
+      production = new Production {
+        accountFormat = module.targets[t].accountFormat
+        adapter = "support/adapters/service/discovery.mts"
+        operations {
+          ["admitGrant"] {
+            source = "libraries/contracts/src/api-contract.ts"
+            export = if (module.targets[t].accountFormat == "single-role") "decodeTenantMembership" else "decodeTenantRoleGrant"
+          }
+          ["discover"] { source = "services/current-account/src/index.ts"; export = "handler" }
+        }
+      }
+    }
+  }
+}

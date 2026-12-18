@@ -1,0 +1,105 @@
+{
+  "wording": "b9c3e26de7404b8d2bd28a3a45e0a76e0e43564b1c3972a17f99af400ddfe02c",
+  "requirements": [
+    "5.7.4",
+    "6.5.1",
+    "6.5.2",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "6.5.6",
+    "6.5.7",
+    "6.5.8",
+    "6.5.9",
+    "6.5.11",
+    "6.5.12",
+    "6.6.1",
+    "6.6.2.1",
+    "6.6.2.2",
+    "6.6.6",
+    "6.6.8",
+    "6.6.9",
+    "6.6.10",
+    "6.6.11",
+    "6.6.12",
+    "6.6.13",
+    "6.7.5",
+    "6.9.9",
+    "6.9.10",
+    "6.9.8",
+    "6.9.16"
+  ],
+  "modules": [
+    "Policy",
+    "Pin",
+    "Readiness",
+    "Suite"
+  ],
+  "counts": {
+    "reviewVisit": 47,
+    "membershipChange": 2,
+    "commitGroup": 6,
+    "successorEvidence": 2
+  },
+  "specMutations": [
+    {
+      "module": "Readiness",
+      "definition": "individual",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Readiness",
+      "definition": "later_delta_on_each",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Readiness",
+      "definition": "needs_verdict",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Readiness",
+      "definition": "due",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Readiness",
+      "definition": "answered",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Readiness",
+      "definition": "missing",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Readiness",
+      "definition": "plan_law",
+      "layer": "law"
+    },
+    {
+      "module": "Readiness",
+      "definition": "result_law",
+      "layer": "law"
+    },
+    {
+      "module": "Readiness",
+      "definition": "witness",
+      "layer": "witness"
+    },
+    {
+      "module": "Suite",
+      "definition": "atomic",
+      "layer": "law"
+    },
+    {
+      "module": "Suite",
+      "definition": "complete_group",
+      "layer": "witness"
+    }
+  ],
+  "imports": {
+    "Policy": "../policy/Policy.fst",
+    "Pin": "../policy/Pin.fst"
+  }
+}

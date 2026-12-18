@@ -1,0 +1,17 @@
+import "../../../targets/testing-javascript.pkl" as testing
+
+targets {
+  node = (testing.relational) {
+    adapter = "Bindings.mjs"
+    bindings {
+      wizard { file = "Bindings.mjs"; export = "wizard" }
+      historyOrder { file = "Bindings.mjs"; export = "historyOrder" }
+      history { file = "Bindings.mjs"; export = "history" }
+    }
+    mutations = new Listing {
+      new { file = "libraries/data-model/applied/local-data/src/javascriptcore.ts"; export = "wizardProjection"; includeHelpers = true; operations = new Listing { "wizard"; "history" } }
+      new { file = "libraries/data-model/applied/local-data/src/wizard.ts"; export = "wizardOptions"; includeHelpers = true; operations = new Listing { "wizard"; "history" } }
+      new { file = "libraries/data-model/applied/local-data/src/work-history.ts"; export = "workHistory"; includeHelpers = true; operations = new Listing { "history"; "historyOrder" } }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+amends "../CONFIG.pkl"
+id = "1.10.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/session/isolation.mts"
+        operations {
+          ["workspace"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/WorkspaceFeature.swift"; export = "WorkspaceFeature"; kind = "command" }
+          ["options"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/AuthoritySelection.swift"; export = "AuthoritySelectionOption"; kind = "command" }
+          ["scope"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Runtime/WorkerLocalDataClient.swift"; export = "workerScopes"; kind = "command" }
+          ["runtime"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataRuntime.swift"; export = "LocalDataRuntime"; kind = "command" }
+          ["paths"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataAccountPaths.swift"; export = "LocalDataAccountPaths"; kind = "command" }
+          ["sessionStore"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/LocalRuntime/WorkerLocalRuntime.swift"; export = "WorkerLocalRuntime"; kind = "command" }
+          ["pending"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Runtime/WorkerLocalDataClient.swift"; export = "requestFork"; kind = "command" }
+          ["interest"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Runtime/WorkerRemoteClient.swift"; export = "WorkerObservationInterest"; kind = "command" }
+          ["objects"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataObjectStore.swift"; export = "LocalDataObjectStore"; kind = "command" }
+          ["key"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataEncryptionKeyStore.swift"; export = "LocalDataEncryptionKeyStore"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        accountFormat = module.targets[t].accountFormat
+        adapter = "support/adapters/session/isolation.mts"
+        operations {
+          ["workspace"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/WorkspaceFeature.swift"; export = "WorkspaceFeature"; kind = "command" }
+          ["prepare"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/WorkspacePreparation.swift"; export = "WorkspacePreparation"; kind = "command" }
+          ["account"] { source = "libraries/contracts/Sources/VisarisContracts/ContractTypes.swift"; export = if (module.targets[t].accountFormat == "role-set") "TenantAccount" else "CurrentAccount"; kind = "command" }
+          ["storage"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Runtime/WorkerLocalDataRepository.swift"; export = "WorkerLocalDataRepository"; kind = "command" }
+          ["pending"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Runtime/WorkerLocalDataClient.swift"; export = "requestFork"; kind = "command" }
+          ["interest"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Runtime/WorkerObservationInterest.swift"; export = "WorkerObservationInterest"; kind = "command" }
+          ["paths"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataAccountPaths.swift"; export = "LocalDataAccountPaths"; kind = "command" }
+          ["runtime"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataRuntime.swift"; export = "LocalDataRuntime"; kind = "command" }
+          ["objects"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataObjectStore.swift"; export = "LocalDataObjectStore"; kind = "command" }
+          ["key"] { source = "libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataEncryptionKeyStore.swift"; export = "LocalDataEncryptionKeyStore"; kind = "command" }
+        }
+      }
+    }
+  }
+}

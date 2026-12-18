@@ -1,0 +1,135 @@
+{
+  "wording": "e01b301fe8954763dec6031b35b35b77ee49a46d4c10d8a5293de34baef12865",
+  "requirements": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.1.4",
+    "11.1.5",
+    "11.1.6",
+    "11.1.7",
+    "11.1.8",
+    "11.2.1",
+    "11.2.2",
+    "11.2.3",
+    "11.2.4",
+    "11.2.5",
+    "11.2.6",
+    "11.3.1",
+    "11.3.2",
+    "11.3.3",
+    "11.3.4",
+    "11.3.5",
+    "11.3.6",
+    "11.4.1",
+    "11.4.2",
+    "11.4.3",
+    "11.4.4",
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.5.4",
+    "11.5.5"
+  ],
+  "modules": [
+    "Policy",
+    "Config",
+    "Suite"
+  ],
+  "counts": {
+    "validateContainment": 33,
+    "evaluateProjection": 11,
+    "scopeAndFlatten": 8,
+    "configurationIdentity": 17
+  },
+  "specMutations": [
+    {
+      "module": "Config",
+      "definition": "effective_groups",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Config",
+      "definition": "relation_permits",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Config",
+      "definition": "dfs_cycle",
+      "layer": "law"
+    },
+    {
+      "module": "Config",
+      "definition": "valid_project_lifecycles",
+      "layer": "law"
+    },
+    {
+      "module": "Config",
+      "definition": "valid_import_config",
+      "layer": "law"
+    },
+    {
+      "module": "Config",
+      "definition": "resolve_dispatch",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Config",
+      "definition": "format_role_label",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Config",
+      "definition": "canonical_global_form",
+      "layer": "law"
+    },
+    {
+      "module": "Config",
+      "definition": "unique_nominals",
+      "layer": "law"
+    },
+    {
+      "module": "Config",
+      "definition": "restricted_views",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Config",
+      "definition": "canonical_runtime_form",
+      "layer": "law"
+    },
+    {
+      "module": "Config",
+      "definition": "materialised_count",
+      "layer": "witness"
+    },
+    {
+      "module": "Config",
+      "definition": "resolve_steps",
+      "layer": "witness"
+    },
+    {
+      "module": "Config",
+      "definition": "admission_rows_of",
+      "layer": "witness"
+    },
+    {
+      "module": "Config",
+      "definition": "runtime_aliases",
+      "layer": "witness"
+    },
+    {
+      "module": "Config",
+      "definition": "global_aliases",
+      "layer": "witness"
+    },
+    {
+      "module": "Config",
+      "definition": "legacy_aliases",
+      "layer": "witness"
+    }
+  ],
+  "imports": {
+    "Policy": "../../requirement-6/policy/Policy.fst"
+  }
+}

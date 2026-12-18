@@ -1,0 +1,22 @@
+amends "../CONFIG.pkl"
+id = "3.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Services"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/publication/attachment.mts"
+        operations {
+          ["gateway"] { source = "libraries/services-shared/api-gateway-boundary/src/index.ts"; export = "gatewayHandler" }
+          ["handler"] { source = "services/inspection-template/src/handler.ts"; export = "createHandler" }
+          ["identify"] { source = "libraries/data-model/core/configuration/src/index.ts"; export = "configurationIdentity" }
+        }
+      }
+    }
+  }
+}

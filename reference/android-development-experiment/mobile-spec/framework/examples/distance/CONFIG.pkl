@@ -1,0 +1,70 @@
+local checkout = new {
+  source = "../../.."
+  revision = "HEAD"
+}
+
+local endpoints = new Listing { "start"; "end" }
+local measure = new {
+  export = "measure"
+  arguments = endpoints
+}
+
+targets {
+  node = (checkout) {
+    backend = "javascript"
+    packages = new Listing { "framework/examples/distance/native" }
+    bindings {
+      distance = (measure) {
+        `module` = "@example/ruler"
+      }
+    }
+    mutations = new Listing {
+      new {
+        file = "framework/examples/distance/native/src/index.ts"
+        export = "measure"
+      }
+    }
+  }
+  apple = (checkout) {
+    backend = "swift"
+    packages = new Listing { "framework/examples/distance/Ruler" }
+    bindings {
+      distance {
+        `module` = "Ruler"
+        package = "Ruler"
+        export = "separation"
+        arguments = endpoints
+      }
+    }
+  }
+  python = (checkout) {
+    backend = "process"
+    packages = new Listing { "framework/examples/distance/python" }
+    command = new Listing { "python3"; "framework/examples/distance/python/observer.py" }
+    bindings {
+      distance {
+        export = "gap"
+      }
+    }
+  }
+  bundle {
+    source = "artifacts"
+    artifacts = new Listing { "ruler.js" }
+    bindings {
+      distance = (measure) {
+        file = "ruler.js"
+        global = "Ruler"
+      }
+    }
+  }
+  dynamic {
+    source = "artifacts"
+    artifacts = new Listing { "distance.mjs"; "runtime.cjs" }
+    bindings {
+      distance = (measure) {
+        file = "distance.mjs"
+        observe = new Listing { "value" }
+      }
+    }
+  }
+}

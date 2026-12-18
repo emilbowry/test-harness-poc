@@ -1,0 +1,604 @@
+{
+  "subject": "worker-a",
+  "tenant": "project-blue",
+  "delivery": {
+    "configuration": {
+      "constituentIndices": [],
+      "entities": [
+        {
+          "category": "type",
+          "children": [],
+          "id": "type-class",
+          "kind": "class"
+        },
+        {
+          "category": "term",
+          "children": [
+            {
+              "childKind": "unit",
+              "members": [
+                {
+                  "id": "unit"
+                }
+              ],
+              "ordered": false
+            }
+          ],
+          "id": "class",
+          "kind": "class",
+          "nominal_id": "class",
+          "typeId": "type-class"
+        },
+        {
+          "category": "type",
+          "children": [],
+          "id": "type-unit",
+          "kind": "unit"
+        },
+        {
+          "category": "term",
+          "children": [
+            {
+              "childKind": "vehicle",
+              "members": [
+                {
+                  "id": "vehicle-a"
+                }
+              ],
+              "ordered": false
+            }
+          ],
+          "id": "unit",
+          "kind": "unit",
+          "nominal_id": "unit",
+          "typeId": "type-unit"
+        },
+        {
+          "category": "type",
+          "children": [],
+          "id": "type-vehicle",
+          "kind": "vehicle"
+        },
+        {
+          "category": "term",
+          "children": [
+            {
+              "childKind": "component",
+              "members": [
+                {
+                  "id": "00000000-0000-4000-8000-000000000011"
+                }
+              ],
+              "ordered": false
+            }
+          ],
+          "id": "vehicle-a",
+          "kind": "vehicle",
+          "nominal_id": "vehicle-a",
+          "typeId": "type-vehicle"
+        },
+        {
+          "category": "type",
+          "children": [
+            {
+              "childKind": "defect",
+              "members": [
+                {
+                  "id": "00000000-0000-4000-8000-000000000012"
+                }
+              ],
+              "ordered": false
+            }
+          ],
+          "id": "00000000-0000-4000-8000-000000000011",
+          "kind": "component",
+          "nominal_id": "00000000-0000-4000-8000-000000000011"
+        },
+        {
+          "category": "type",
+          "children": [],
+          "id": "00000000-0000-4000-8000-000000000012",
+          "kind": "defect",
+          "nominal_id": "00000000-0000-4000-8000-000000000012"
+        }
+      ],
+      "entryId": "class",
+      "entryViewDomains": [],
+      "kinds": [
+        "class",
+        "unit",
+        "vehicle",
+        "component",
+        "defect"
+      ],
+      "semanticNames": [
+        [
+          "00000000-0000-4000-8000-000000000011",
+          "Outlet"
+        ],
+        [
+          "00000000-0000-4000-8000-000000000012",
+          "Paint Scratch"
+        ],
+        [
+          "checking",
+          "Checking"
+        ],
+        [
+          "class",
+          "Group Alpha"
+        ],
+        [
+          "interior",
+          "Interior - Main"
+        ],
+        [
+          "opening",
+          "Opening"
+        ],
+        [
+          "routine",
+          "Routine"
+        ],
+        [
+          "service",
+          "Service"
+        ],
+        [
+          "unit",
+          "Set A"
+        ],
+        [
+          "vehicle-a",
+          "vehicle-a"
+        ]
+      ],
+      "views": [
+        {
+          "id": "regime",
+          "values": [
+            {
+              "id": "routine"
+            }
+          ]
+        },
+        {
+          "id": "area",
+          "values": [
+            {
+              "id": "interior"
+            }
+          ]
+        }
+      ]
+    },
+    "projectPolicy": {
+      "capabilities": [
+        [
+          "opening",
+          {
+            "commit": true,
+            "propagate": true
+          }
+        ],
+        [
+          "service",
+          {
+            "commit": true,
+            "propagate": false
+          }
+        ],
+        [
+          "checking",
+          {
+            "commit": true,
+            "propagate": true
+          }
+        ]
+      ],
+      "dispatchKind": "vehicle",
+      "photosPerWorkerPerEntity": 4,
+      "roles": [
+        "opening",
+        "service",
+        "checking"
+      ],
+      "workerAccountCaps": [
+        [
+          "opening",
+          2
+        ],
+        [
+          "service",
+          2
+        ],
+        [
+          "checking",
+          2
+        ]
+      ]
+    },
+    "publicationId": "published-blue"
+  },
+  "admission": {
+    "body": {
+      "configuration": {
+        "entities": [
+          {
+            "category": "type",
+            "children": [],
+            "id": "type-class",
+            "kind": "class"
+          },
+          {
+            "category": "term",
+            "children": [
+              {
+                "childKind": "unit",
+                "members": [
+                  {
+                    "id": "unit"
+                  }
+                ],
+                "ordered": false
+              }
+            ],
+            "id": "class",
+            "kind": "class",
+            "nominal_id": "class",
+            "typeId": "type-class"
+          },
+          {
+            "category": "type",
+            "children": [],
+            "id": "type-unit",
+            "kind": "unit"
+          },
+          {
+            "category": "term",
+            "children": [
+              {
+                "childKind": "vehicle",
+                "members": [
+                  {
+                    "id": "vehicle-a"
+                  }
+                ],
+                "ordered": false
+              }
+            ],
+            "id": "unit",
+            "kind": "unit",
+            "nominal_id": "unit",
+            "typeId": "type-unit"
+          },
+          {
+            "category": "type",
+            "children": [],
+            "id": "type-vehicle",
+            "kind": "vehicle"
+          },
+          {
+            "category": "term",
+            "children": [
+              {
+                "childKind": "component",
+                "members": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000000011"
+                  }
+                ],
+                "ordered": false
+              }
+            ],
+            "id": "vehicle-a",
+            "kind": "vehicle",
+            "nominal_id": "vehicle-a",
+            "typeId": "type-vehicle"
+          },
+          {
+            "category": "type",
+            "children": [
+              {
+                "childKind": "defect",
+                "members": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000000012"
+                  }
+                ],
+                "ordered": false
+              }
+            ],
+            "id": "00000000-0000-4000-8000-000000000011",
+            "kind": "component",
+            "nominal_id": "00000000-0000-4000-8000-000000000011"
+          },
+          {
+            "category": "type",
+            "children": [],
+            "id": "00000000-0000-4000-8000-000000000012",
+            "kind": "defect",
+            "nominal_id": "00000000-0000-4000-8000-000000000012"
+          }
+        ],
+        "kinds": [
+          "class",
+          "unit",
+          "vehicle",
+          "component",
+          "defect"
+        ],
+        "semanticNames": [
+          [
+            "00000000-0000-4000-8000-000000000011",
+            "Outlet"
+          ],
+          [
+            "00000000-0000-4000-8000-000000000012",
+            "Paint Scratch"
+          ],
+          [
+            "checking",
+            "Checking"
+          ],
+          [
+            "class",
+            "Group Alpha"
+          ],
+          [
+            "interior",
+            "Interior - Main"
+          ],
+          [
+            "opening",
+            "Opening"
+          ],
+          [
+            "routine",
+            "Routine"
+          ],
+          [
+            "service",
+            "Service"
+          ],
+          [
+            "unit",
+            "Set A"
+          ],
+          [
+            "vehicle-a",
+            "vehicle-a"
+          ]
+        ],
+        "views": [
+          {
+            "id": "regime",
+            "values": [
+              {
+                "id": "routine"
+              }
+            ]
+          },
+          {
+            "id": "area",
+            "values": [
+              {
+                "id": "interior"
+              }
+            ]
+          }
+        ]
+      },
+      "workflow": {
+        "datums": [
+          {
+            "createdAt": "2026-11-18T08:00:00.000Z",
+            "createdBy": "worker-a",
+            "delta": 0,
+            "note": null,
+            "photos": [],
+            "witness": "worker-a@example.invalid"
+          }
+        ],
+        "entity_tree": [
+          {
+            "child": "unit",
+            "parent": "class"
+          },
+          {
+            "child": "vehicle-a",
+            "parent": "unit"
+          },
+          {
+            "child": "00000000-0000-4000-8000-000000000011",
+            "parent": "vehicle-a"
+          },
+          {
+            "child": "00000000-0000-4000-8000-000000000012",
+            "parent": "00000000-0000-4000-8000-000000000011"
+          }
+        ],
+        "holdings": [
+          {
+            "node": "class"
+          }
+        ],
+        "members": [
+          "worker-a"
+        ],
+        "nodes": [
+          {
+            "meta_data": {
+              "location": "n/a",
+              "severity": "low",
+              "views": [
+                "routine",
+                "interior"
+              ]
+            },
+            "node": "class",
+            "nominal_id": "class"
+          },
+          {
+            "meta_data": {
+              "location": "n/a",
+              "severity": "low",
+              "views": [
+                "routine",
+                "interior"
+              ]
+            },
+            "node": "unit",
+            "nominal_id": "unit"
+          },
+          {
+            "meta_data": {
+              "location": "n/a",
+              "severity": "low",
+              "views": [
+                "routine",
+                "interior"
+              ]
+            },
+            "node": "vehicle-a",
+            "nominal_id": "vehicle-a"
+          },
+          {
+            "meta_data": {
+              "location": [
+                0.625,
+                0.375,
+                0
+              ],
+              "severity": "high",
+              "views": [
+                "routine",
+                "interior"
+              ]
+            },
+            "node": "00000000-0000-4000-8000-000000000011",
+            "nominal_id": "00000000-0000-4000-8000-000000000011"
+          },
+          {
+            "meta_data": {
+              "location": [
+                0.625,
+                0.375,
+                0
+              ],
+              "severity": "high",
+              "views": [
+                "routine",
+                "interior"
+              ]
+            },
+            "node": "00000000-0000-4000-8000-000000000012",
+            "nominal_id": "00000000-0000-4000-8000-000000000012"
+          }
+        ]
+      }
+    }
+  },
+  "save": {
+    "roleIndex": 0,
+    "node": "00000000-0000-4000-8000-000000000012",
+    "content": {
+      "note": "Corner abrasion 52",
+      "photos": [
+        [
+          137,
+          80,
+          78,
+          71,
+          13,
+          10,
+          26,
+          10,
+          0,
+          0,
+          0,
+          13,
+          73,
+          72,
+          68,
+          82,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          8,
+          4,
+          0,
+          0,
+          0,
+          181,
+          28,
+          12,
+          2,
+          0,
+          0,
+          0,
+          11,
+          73,
+          68,
+          65,
+          84,
+          120,
+          218,
+          99,
+          100,
+          248,
+          15,
+          0,
+          1,
+          5,
+          1,
+          1,
+          39,
+          24,
+          227,
+          102,
+          0,
+          0,
+          0,
+          0,
+          73,
+          69,
+          78,
+          68,
+          174,
+          66,
+          96,
+          130
+        ]
+      ],
+      "createdAt": "2026-11-18T08:05:00.000Z"
+    }
+  },
+  "completion": {
+    "roleIndex": 0,
+    "node": "00000000-0000-4000-8000-000000000012",
+    "control": "complete",
+    "createdAt": "2026-11-18T08:05:00.000Z"
+  },
+  "surface": {
+    "roleIndex": 0,
+    "closedHistory": false,
+    "selectedNavigatorId": "vehicle-a",
+    "selectedFilterIds": {
+      "component": [],
+      "defect": [],
+      "severity": [],
+      "grid": [],
+      "status": []
+    },
+    "grid": {
+      "columns": 4,
+      "rows": 4
+    }
+  }
+}

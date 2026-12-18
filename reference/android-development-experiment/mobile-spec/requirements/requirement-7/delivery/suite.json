@@ -1,0 +1,179 @@
+{
+  "requirements": [
+    "6.3.8",
+    "6.4.13",
+    "6.7.1",
+    "6.7.2",
+    "6.7.3",
+    "6.7.4",
+    "7.3.4",
+    "7.3.11",
+    "7.3.16",
+    "7.3.17",
+    "7.6.1",
+    "7.6.2",
+    "7.6.3",
+    "7.6.4",
+    "7.6.5",
+    "7.6.6",
+    "7.6.7",
+    "7.6.8",
+    "7.6.9",
+    "7.6.10",
+    "7.6.11",
+    "7.6.12",
+    "7.6.13",
+    "7.6.14",
+    "7.6.15",
+    "7.6.16",
+    "7.6.17",
+    "7.6.18",
+    "7.6.19",
+    "7.6.20",
+    "7.6.21",
+    "7.6.22",
+    "7.6.23",
+    "7.6.24",
+    "7.6.25",
+    "7.6.26",
+    "7.7.10",
+    "7.7.11",
+    "7.7.12",
+    "7.7.13",
+    "7.7.14",
+    "7.9.6",
+    "7.9.7",
+    "7.6.27",
+    "7.6.28",
+    "7.6.29"
+  ],
+  "modules": [
+    "Policy",
+    "Visits",
+    "Packet",
+    "Delivery",
+    "Retries",
+    "Packing",
+    "Decision",
+    "Suite"
+  ],
+  "counts": {
+    "outbound": 36,
+    "retry": 7,
+    "packet": 4,
+    "decisionAtCommit": 7
+  },
+  "wording": "e5dc4b6bcc37b717320ef81dd158d1ce0e3cdc7659fb33b742c073920029a737",
+  "specMutations": [
+    {
+      "module": "Delivery",
+      "definition": "waiting",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Delivery",
+      "definition": "sending",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Delivery",
+      "definition": "release",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Delivery",
+      "definition": "delta",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Delivery",
+      "definition": "recovering",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Delivery",
+      "definition": "obeys",
+      "layer": "law"
+    },
+    {
+      "module": "Delivery",
+      "definition": "deliver",
+      "layer": "witness"
+    },
+    {
+      "module": "Retries",
+      "definition": "backoff",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Retries",
+      "definition": "eligible",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Retries",
+      "definition": "schedule",
+      "layer": "law"
+    },
+    {
+      "module": "Retries",
+      "definition": "obeys",
+      "layer": "law"
+    },
+    {
+      "module": "Retries",
+      "definition": "advance",
+      "layer": "witness"
+    },
+    {
+      "module": "Packing",
+      "definition": "fits",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Packing",
+      "definition": "obeys",
+      "layer": "law"
+    },
+    {
+      "module": "Packing",
+      "definition": "pack",
+      "layer": "witness"
+    },
+    {
+      "module": "Decision",
+      "definition": "accepted",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Decision",
+      "definition": "witness",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Decision",
+      "definition": "conforms",
+      "layer": "law"
+    },
+    {
+      "module": "Decision",
+      "definition": "observe",
+      "layer": "witness"
+    }
+  ],
+  "proofs": ["Phase", "Pin", "Theorems", "Config", "Writes", "Address", "Workflow", "Recovery", "Handover", "Network", "Compatibility"],
+  "imports": {
+    "Phase": "../../requirement-6/phase/Phase.fst",
+    "Pin": "../../requirement-6/policy/Pin.fst",
+    "Theorems": "../../requirement-6/policy/Theorems.fst",
+    "Config": "../../requirement-11/configuration/Config.fst",
+    "Writes": "../writes/Writes.fst",
+    "Address": "../../requirement-12/workflow/Address.fst",
+    "Workflow": "../../requirement-12/workflow/Workflow.fst",
+    "Recovery": "../../requirement-12/workflow/Recovery.fst",
+    "Handover": "../../requirement-6/handover/Handover.fst",
+    "Network": "../../requirement-13/network/Network.fst",
+    "Policy": "../../requirement-6/policy/Policy.fst",
+    "Visits": "../relational/Visits.fst"
+  }
+}

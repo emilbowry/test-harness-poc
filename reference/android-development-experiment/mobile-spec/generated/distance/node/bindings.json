@@ -1,0 +1,10 @@
+{
+  "distance": {
+    "arguments": [
+      "start",
+      "end"
+    ],
+    "export": "measure",
+    "module": "@example/ruler"
+  }
+}

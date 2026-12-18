@@ -1,0 +1,18 @@
+amends "../CONFIG.pkl"
+id = "19.4"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Android"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/navigation/androidHandoffIntent.mts"
+      operations {
+        ["openHandoffIntent"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidHandoffNotification.kt"; export = "openHandoffIntent"; kind = "command" }
+      }
+    }
+  }
+}

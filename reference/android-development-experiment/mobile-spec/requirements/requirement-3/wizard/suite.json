@@ -1,0 +1,174 @@
+{
+  "modules": [
+    "Policy",
+    "Pin",
+    "Chronology",
+    "Pins",
+    "Catalogue",
+    "Availability",
+    "HistoryOrder",
+    "Suite"
+  ],
+  "counts": {
+    "wizard": 34,
+    "history": 39,
+    "historyOrder": 5
+  },
+  "specMutations": [
+    {
+      "module": "Catalogue",
+      "definition": "targets",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Catalogue",
+      "definition": "step",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Catalogue",
+      "definition": "offered",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Catalogue",
+      "definition": "valid",
+      "layer": "law"
+    },
+    {
+      "module": "Availability",
+      "definition": "current",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "assigned",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "position",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "badges",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "visible",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "eligible",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "permitted",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "valid",
+      "layer": "law"
+    },
+    {
+      "module": "Availability",
+      "definition": "answer",
+      "layer": "witness"
+    },
+    {
+      "module": "Availability",
+      "definition": "first_opening",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "group",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Availability",
+      "definition": "all_rows",
+      "layer": "law"
+    },
+    {
+      "module": "Catalogue",
+      "definition": "advance",
+      "layer": "witness"
+    },
+    {
+      "module": "Catalogue",
+      "definition": "cab",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "Catalogue",
+      "definition": "next_level",
+      "layer": "vocabulary"
+    },
+    {
+      "module": "HistoryOrder",
+      "definition": "ordered_group",
+      "layer": "law"
+    },
+    {
+      "module": "HistoryOrder",
+      "definition": "answer",
+      "layer": "witness"
+    }
+  ],
+  "requirements": [
+    "3.1.1",
+    "3.1.2",
+    "3.1.6",
+    "3.2.1",
+    "3.2.2",
+    "3.2.3",
+    "3.2.4",
+    "3.2.5",
+    "3.2.6",
+    "3.2.7",
+    "3.3.1",
+    "3.3.2",
+    "3.3.3",
+    "3.3.7",
+    "3.3.8",
+    "3.3.10",
+    "3.3.11",
+    "3.5.2",
+    "3.5.4",
+    "3.5.5",
+    "3.5.10",
+    "3.5.12",
+    "3.6.1",
+    "3.6.2",
+    "3.6.3",
+    "3.6.4",
+    "3.6.5",
+    "3.6.6",
+    "3.6.10",
+    "3.6.14",
+    "3.7.1",
+    "3.7.2",
+    "3.7.3",
+    "3.7.4",
+    "3.7.5",
+    "3.9.1",
+    "3.9.2",
+    "3.9.3",
+    "3.9.4",
+    "3.9.5",
+    "3.9.6",
+    "3.9.7"
+  ],
+  "wording": "1b1e7255739ec601e75ae3e196ac0561b584025655e3bcbe0c8496292f2f941d",
+  "imports": {
+    "Policy": "../../requirement-6/policy/Policy.fst",
+    "Pin": "../../requirement-6/policy/Pin.fst",
+    "Chronology": "../../requirement-6/history/Chronology.fst"
+  }
+}

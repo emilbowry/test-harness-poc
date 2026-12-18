@@ -1,0 +1,39 @@
+import "../../../CONFIG.pkl" as platform
+import "../../../targets/testing-javascript.pkl" as testing
+
+local function mutation(symbol: String) = new Dynamic {
+  file = "libraries/data-model/applied/local-data/src/relational/mutations.ts"
+  includeHelpers = true
+  export = symbol
+  operations = new Listing { "writeContribution"; "localCommit" }
+}
+
+targets {
+  node = (testing.relational) {
+    expectedFail {
+      revision = platform.baseline
+      reason = "Saved decisions at the admission boundary and mixed timestamp precision. See ../COMMENTARY.md"
+      count = 9
+      digest = "311869874da319452564bcfeea36be554a64d3591d16c894e764371d1619fade"
+    }
+    adapter = "Bindings.mjs"
+    bindings {
+      phaseAtInstant { file = "Bindings.mjs"; export = "phaseAtInstant" }
+      localCommit { file = "Bindings.mjs"; export = "localCommit" }
+      visitTime { file = "Bindings.mjs"; export = "visitTime" }
+      availableWrites { file = "Bindings.mjs"; export = "availableWrites" }
+      writeContribution {
+        file = "Bindings.mjs"
+        export = "writeContribution"
+      }
+    }
+    mutations = new Listing {
+      mutation("save")
+      mutation("edit")
+      (mutation("performAction")) { operations { "visitTime" } }
+      new { file = "libraries/data-model/applied/local-data/src/relational/emission.ts"; export = "emissionFrom"; includeHelpers = true; operations = new Listing { "visitTime"; "localCommit"; "writeContribution" } }
+      new { file = "libraries/data-model/applied/local-data/src/phase.ts"; export = "rootOccurrences"; includeHelpers = true; operations = new Listing { "phaseAtInstant"; "availableWrites" } }
+      new { file = "libraries/data-model/applied/local-data/src/phase.ts"; export = "subtreeRows"; includeHelpers = true; operations = new Listing { "phaseAtInstant"; "availableWrites" } }
+    }
+  }
+}

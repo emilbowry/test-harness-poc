@@ -1,0 +1,14 @@
+{
+  "listAndReport": {
+    "export": "listAndReport",
+    "file": "Bindings.mjs"
+  },
+  "reportContent": {
+    "export": "reportContent",
+    "file": "Bindings.mjs"
+  },
+  "resumeExport": {
+    "export": "resumeExport",
+    "file": "Bindings.mjs"
+  }
+}

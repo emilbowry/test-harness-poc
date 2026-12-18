@@ -1,0 +1,16 @@
+{
+  "caseIdsSHA256": "9a0ff06de08ce1af8e72aaeaa46df53ab992077998125f540f543ea43bd38153",
+  "mismatches": [
+    "1.3/present-empty-host"
+  ],
+  "nativeDigest": "b94f9479c446df29fdb89d4719e7c9bc01c5694748700e837b026a62494ce964",
+  "observations": 1849,
+  "observedDigest": "b4355a7a8a0e059019daf213689c3c884b4eebdfb2aff2d26c9505819f13fe40",
+  "probes": [
+    "1.2/fixed-48h",
+    "1.3/leading-underscore"
+  ],
+  "revision": "543ac9cffe7b7c157a7d8c502054decf3af37d4b",
+  "spec": "ccda75690b5fc7f91bd33686ccc750b9f630eda8",
+  "tableDigest": "1708f848602077634e8e3fdc343058ce5959b57e4d8a9c90bcce9e022073156f"
+}

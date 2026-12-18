@@ -1,0 +1,5086 @@
+[
+  {
+    "cases": [
+      {
+        "active": [
+          "9.4.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [],
+              "installationIDs": [],
+              "observed": [],
+              "order": [],
+              "owners": [],
+              "tokens": [],
+              "withinLimit": []
+            }
+          }
+        ],
+        "id": "noToken",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            }
+          ],
+          "sequence": 41
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [],
+              "installationIDs": [],
+              "observed": [],
+              "order": [],
+              "owners": [
+                "other"
+              ],
+              "tokens": [],
+              "withinLimit": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.1"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [],
+              "installationIDs": [],
+              "observed": [],
+              "order": [],
+              "owners": [],
+              "tokens": [],
+              "withinLimit": []
+            }
+          }
+        ],
+        "id": "failure",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "failure",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            }
+          ],
+          "sequence": 41
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [],
+              "installationIDs": [],
+              "observed": [],
+              "order": [],
+              "owners": [
+                "other"
+              ],
+              "tokens": [],
+              "withinLimit": []
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.6",
+          "9.4.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          }
+        ],
+        "id": "sandbox",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "00ab0f"
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            }
+          ],
+          "sequence": 41
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "other",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.6",
+          "9.4.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "production"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          }
+        ],
+        "id": "production",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": true,
+              "sameID": true,
+              "status": 200,
+              "value": "00ab0f"
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            }
+          ],
+          "sequence": 41
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "environments": [
+                "production"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "other",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "environments": [
+                "production"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.6",
+          "9.4.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                []
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          }
+        ],
+        "id": "rejected",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 201,
+              "value": "00ab0f"
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            }
+          ],
+          "sequence": 41
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                []
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "other",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                []
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.6",
+          "9.4.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                []
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          }
+        ],
+        "id": "wrongId",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": false,
+              "status": 200,
+              "value": "00ab0f"
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            }
+          ],
+          "sequence": 41
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                []
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "other",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                []
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.6",
+          "9.4.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                []
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          }
+        ],
+        "id": "wrongSequence",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": -1,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "00ab0f"
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            }
+          ],
+          "sequence": 41
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                []
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "other",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                []
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.3",
+          "9.4.6",
+          "9.4.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f",
+                "ff10"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          }
+        ],
+        "id": "replaced",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "receive",
+              "held": true,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "00ab0f"
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "ff10"
+            },
+            {
+              "command": "release",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 1,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            }
+          ],
+          "sequence": 41
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "old",
+                "00ab0f",
+                "ff10"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "other",
+                "Bearer inez",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f",
+                "ff10"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [],
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f",
+                "ff10"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.4",
+          "9.4.6",
+          "9.4.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f",
+                "ff10"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          }
+        ],
+        "id": "restart",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 0,
+              "value": "00ab0f"
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            },
+            {
+              "command": "restart",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            },
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "ff10"
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 1,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            }
+          ],
+          "sequence": 41
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "equal",
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f",
+                "ff10"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "other",
+                "Bearer inez",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f",
+                "ff10"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f",
+                "ff10"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.3",
+          "9.4.6",
+          "9.4.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [
+                  "Blue"
+                ],
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f",
+                "ff10"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          }
+        ],
+        "id": "renew",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "00ab0f"
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "ff10"
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 1,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            }
+          ],
+          "sequence": 41
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [
+                  "Blue"
+                ],
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "old",
+                "00ab0f",
+                "ff10"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [
+                  "Blue"
+                ],
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "other",
+                "Bearer inez",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f",
+                "ff10"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [
+                  "Blue"
+                ],
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f",
+                "ff10"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.3",
+          "9.4.5",
+          "9.4.6",
+          "9.4.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          }
+        ],
+        "id": "last",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "00ab0f"
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "ff10"
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            }
+          ],
+          "sequence": 9007199254740990
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "old",
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                false,
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "other",
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "environments": [
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez"
+              ],
+              "tokens": [
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.3",
+          "9.4.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [],
+              "installationIDs": [],
+              "observed": [],
+              "order": [],
+              "owners": [],
+              "tokens": [],
+              "withinLimit": []
+            }
+          }
+        ],
+        "id": "exhausted",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "00ab0f"
+            },
+            {
+              "command": "receive",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "ff10"
+            }
+          ],
+          "sequence": 9007199254740991
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [],
+              "installationIDs": [],
+              "observed": [],
+              "order": [],
+              "owners": [],
+              "tokens": [
+                "old"
+              ],
+              "withinLimit": []
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [],
+              "installationIDs": [],
+              "observed": [],
+              "order": [],
+              "owners": [],
+              "tokens": [],
+              "withinLimit": [
+                false
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.6",
+          "9.4.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez",
+                "Bearer sam"
+              ],
+              "tokens": [
+                "00ab0f",
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          }
+        ],
+        "id": "switched",
+        "input": {
+          "events": [
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "inez"
+            },
+            {
+              "command": "receive",
+              "held": true,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "00ab0f"
+            },
+            {
+              "command": "activate",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": "sam"
+            },
+            {
+              "command": "release",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 0,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            },
+            {
+              "command": "probe",
+              "held": false,
+              "index": 1,
+              "offset": 0,
+              "production": false,
+              "sameID": true,
+              "status": 200,
+              "value": ""
+            }
+          ],
+          "sequence": 41
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "other",
+                "Bearer inez",
+                "Bearer sam"
+              ],
+              "tokens": [
+                "00ab0f",
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "environments": [
+                "sandbox",
+                "sandbox"
+              ],
+              "installationIDs": [
+                "00000000-0000-4000-8000-000000000041",
+                "00000000-0000-4000-8000-000000000041"
+              ],
+              "observed": [
+                [],
+                [],
+                [
+                  "Blue"
+                ]
+              ],
+              "order": [
+                "greater",
+                "greater"
+              ],
+              "owners": [
+                "Bearer inez",
+                "Bearer sam"
+              ],
+              "tokens": [
+                "00ab0f",
+                "00ab0f"
+              ],
+              "withinLimit": [
+                true,
+                true
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "optional": [],
+      "record": {
+        "environments": {
+          "array": "string"
+        },
+        "installationIDs": {
+          "array": "string"
+        },
+        "observed": {
+          "array": {
+            "array": "string"
+          }
+        },
+        "order": {
+          "array": "string"
+        },
+        "owners": {
+          "array": "string"
+        },
+        "tokens": {
+          "array": "string"
+        },
+        "withinLimit": {
+          "array": "bool"
+        }
+      }
+    },
+    "coverage": "Ordered account, token, acknowledgement, restart and notification events at the registration boundary",
+    "domain": {
+      "optional": [],
+      "record": {
+        "events": {
+          "array": {
+            "optional": [],
+            "record": {
+              "command": "string",
+              "held": "bool",
+              "index": "int",
+              "offset": "int",
+              "production": "bool",
+              "sameID": "bool",
+              "status": "int",
+              "value": "string"
+            }
+          }
+        },
+        "sequence": "int"
+      }
+    },
+    "laws": [
+      "9.4.1",
+      "9.4.2",
+      "9.4.3",
+      "9.4.4",
+      "9.4.5",
+      "9.4.6",
+      "9.4.7"
+    ],
+    "name": "registration",
+    "oracle": "finite",
+    "properties": {
+      "a repeated sequence invalidates the restart": true,
+      "a stale reply cannot authorise the old token": true,
+      "a successful body cannot excuse HTTP 201": true,
+      "old then new registrations are independently probed": true
+    }
+  },
+  {
+    "cases": [
+      {
+        "active": [
+          "9.4.9",
+          "9.4.11"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "noData"
+            }
+          }
+        ],
+        "id": "same/same",
+        "input": {
+          "active": true,
+          "blue": "same",
+          "cancelAt": "",
+          "green": "same",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "result": "noData"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.9",
+          "9.4.10"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "newData"
+            }
+          }
+        ],
+        "id": "same/changed",
+        "input": {
+          "active": true,
+          "blue": "same",
+          "cancelAt": "",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "result": "newData"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.9",
+          "9.4.12"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          }
+        ],
+        "id": "same/failed",
+        "input": {
+          "active": true,
+          "blue": "same",
+          "cancelAt": "",
+          "green": "failed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "noData"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.9",
+          "9.4.10"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "newData"
+            }
+          }
+        ],
+        "id": "changed/same",
+        "input": {
+          "active": true,
+          "blue": "changed",
+          "cancelAt": "",
+          "green": "same",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "result": "newData"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.9",
+          "9.4.10"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "newData"
+            }
+          }
+        ],
+        "id": "changed/changed",
+        "input": {
+          "active": true,
+          "blue": "changed",
+          "cancelAt": "",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "result": "newData"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.9",
+          "9.4.10"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "newData"
+            }
+          }
+        ],
+        "id": "changed/failed",
+        "input": {
+          "active": true,
+          "blue": "changed",
+          "cancelAt": "",
+          "green": "failed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "result": "newData"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.9",
+          "9.4.12"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          }
+        ],
+        "id": "failed/same",
+        "input": {
+          "active": true,
+          "blue": "failed",
+          "cancelAt": "",
+          "green": "same",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "noData"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.9",
+          "9.4.10"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "newData"
+            }
+          }
+        ],
+        "id": "failed/changed",
+        "input": {
+          "active": true,
+          "blue": "failed",
+          "cancelAt": "",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "result": "newData"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.9",
+          "9.4.12"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          }
+        ],
+        "id": "failed/failed",
+        "input": {
+          "active": true,
+          "blue": "failed",
+          "cancelAt": "",
+          "green": "failed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "noData"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [],
+              "result": "noData"
+            }
+          }
+        ],
+        "id": "inactive",
+        "input": {
+          "active": false,
+          "blue": "changed",
+          "cancelAt": "",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue"
+              ],
+              "result": "noData"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [],
+              "result": "noData"
+            }
+          }
+        ],
+        "id": "missing",
+        "input": {
+          "active": true,
+          "blue": "changed",
+          "cancelAt": "",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": false,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue"
+              ],
+              "result": "noData"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [],
+              "result": "noData"
+            }
+          }
+        ],
+        "id": "unconfirmed",
+        "input": {
+          "active": true,
+          "blue": "changed",
+          "cancelAt": "",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": false,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue"
+              ],
+              "result": "noData"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [],
+              "result": "noData"
+            }
+          }
+        ],
+        "id": "otherId",
+        "input": {
+          "active": true,
+          "blue": "changed",
+          "cancelAt": "",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000042",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue"
+              ],
+              "result": "noData"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [],
+              "result": "noData"
+            }
+          }
+        ],
+        "id": "oldSequence",
+        "input": {
+          "active": true,
+          "blue": "changed",
+          "cancelAt": "",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 40,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue"
+              ],
+              "result": "noData"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [],
+              "result": "noData"
+            }
+          }
+        ],
+        "id": "otherOwner",
+        "input": {
+          "active": true,
+          "blue": "changed",
+          "cancelAt": "",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "sam"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue"
+              ],
+              "result": "noData"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.8"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [],
+              "result": "noData"
+            }
+          }
+        ],
+        "id": "otherIssuer",
+        "input": {
+          "active": true,
+          "blue": "changed",
+          "cancelAt": "",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "two.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue"
+              ],
+              "result": "noData"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.12"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [],
+              "result": "failed"
+            }
+          }
+        ],
+        "id": "readError",
+        "input": {
+          "active": true,
+          "blue": "changed",
+          "cancelAt": "",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": true,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [],
+              "result": "noData"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.9",
+          "9.4.13"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue"
+              ],
+              "result": "noData"
+            }
+          }
+        ],
+        "id": "cancel",
+        "input": {
+          "active": true,
+          "blue": "changed",
+          "cancelAt": "Blue",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Gold",
+                "Blue"
+              ],
+              "result": "noData"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue"
+              ],
+              "result": "failed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.9",
+          "9.4.10"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "newData"
+            }
+          }
+        ],
+        "id": "cancel-after-change",
+        "input": {
+          "active": true,
+          "blue": "changed",
+          "cancelAt": "Green",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "result": "newData"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "9.4.9",
+          "9.4.13"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "noData"
+            }
+          }
+        ],
+        "id": "cancel-after-same",
+        "input": {
+          "active": true,
+          "blue": "same",
+          "cancelAt": "Green",
+          "green": "changed",
+          "installation": "00000000-0000-4000-8000-000000000041",
+          "issuer": "one.invalid",
+          "readError": false,
+          "registered": true,
+          "sequence": 41,
+          "stored": true,
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "result": "noData"
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "applied": [],
+              "fetched": [
+                "Blue",
+                "Green"
+              ],
+              "result": "failed"
+            }
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "optional": [],
+      "record": {
+        "applied": {
+          "array": {
+            "optional": [],
+            "record": {
+              "entry": "string",
+              "issuer": "string",
+              "publication": "string",
+              "root": "string",
+              "subject": "string"
+            }
+          }
+        },
+        "fetched": {
+          "array": "string"
+        },
+        "result": "string"
+      }
+    },
+    "coverage": "Acknowledged installation and two authorised roots with independent results, stale identities, read failure and cancellation during either download",
+    "domain": {
+      "optional": [],
+      "record": {
+        "active": "bool",
+        "blue": "string",
+        "cancelAt": "string",
+        "green": "string",
+        "installation": "string",
+        "issuer": "string",
+        "readError": "bool",
+        "registered": "bool",
+        "sequence": "int",
+        "stored": "bool",
+        "subject": "string"
+      }
+    },
+    "laws": [
+      "9.4.8",
+      "9.4.9",
+      "9.4.10",
+      "9.4.11",
+      "9.4.12",
+      "9.4.13"
+    ],
+    "name": "notification",
+    "oracle": "finite",
+    "properties": {
+      "a change survives a failed sibling": true,
+      "a different issuer cannot obtain the same subject's publications": true,
+      "no unauthorised root may be fetched": true
+    }
+  },
+  {
+    "cases": [
+      {
+        "active": [
+          "2.6.1",
+          "2.6.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "uncached",
+        "input": {
+          "blue": "published",
+          "deactivate": false,
+          "green": "published",
+          "issuer": "",
+          "root": "",
+          "subject": ""
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Gold",
+                  "issuer": "one.invalid",
+                  "publication": "unexpected",
+                  "root": "Gold",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "2.6.1",
+          "2.6.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "warm",
+        "input": {
+          "blue": "published",
+          "deactivate": false,
+          "green": "published",
+          "issuer": "one.invalid",
+          "root": "Blue",
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Gold",
+                  "issuer": "one.invalid",
+                  "publication": "unexpected",
+                  "root": "Gold",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Gold",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "2.6.1",
+          "2.6.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "other-project",
+        "input": {
+          "blue": "published",
+          "deactivate": false,
+          "green": "published",
+          "issuer": "one.invalid",
+          "root": "Gold",
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Gold",
+                  "issuer": "one.invalid",
+                  "publication": "unexpected",
+                  "root": "Gold",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "2.6.1",
+          "2.6.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "other-owner",
+        "input": {
+          "blue": "published",
+          "deactivate": false,
+          "green": "published",
+          "issuer": "one.invalid",
+          "root": "Blue",
+          "subject": "sam"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Gold",
+                  "issuer": "one.invalid",
+                  "publication": "unexpected",
+                  "root": "Gold",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "2.6.1",
+          "2.6.2"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "other-issuer",
+        "input": {
+          "blue": "published",
+          "deactivate": false,
+          "green": "published",
+          "issuer": "two.invalid",
+          "root": "Blue",
+          "subject": "inez"
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Gold",
+                  "issuer": "one.invalid",
+                  "publication": "unexpected",
+                  "root": "Gold",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "2.6.3",
+          "2.6.4"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "bad-entry",
+        "input": {
+          "blue": "wrongRoot",
+          "deactivate": false,
+          "green": "published",
+          "issuer": "",
+          "root": "",
+          "subject": ""
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Gold",
+                  "issuer": "one.invalid",
+                  "publication": "unexpected",
+                  "root": "Gold",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "2.6.3",
+          "2.6.5"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "empty-publication",
+        "input": {
+          "blue": "published",
+          "deactivate": false,
+          "green": "unnamed",
+          "issuer": "",
+          "root": "",
+          "subject": ""
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Gold",
+                  "issuer": "one.invalid",
+                  "publication": "unexpected",
+                  "root": "Gold",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "2.6.1",
+          "2.6.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "first-failed",
+        "input": {
+          "blue": "unavailable",
+          "deactivate": false,
+          "green": "published",
+          "issuer": "",
+          "root": "",
+          "subject": ""
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Gold",
+                  "issuer": "one.invalid",
+                  "publication": "unexpected",
+                  "root": "Gold",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Green",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Green",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "2.6.1",
+          "2.6.3"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "second-failed",
+        "input": {
+          "blue": "published",
+          "deactivate": false,
+          "green": "unavailable",
+          "issuer": "",
+          "root": "",
+          "subject": ""
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Gold",
+                  "issuer": "one.invalid",
+                  "publication": "unexpected",
+                  "root": "Gold",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "active": [
+          "2.6.3",
+          "2.6.7"
+        ],
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "owner-left",
+        "input": {
+          "blue": "published",
+          "deactivate": true,
+          "green": "published",
+          "issuer": "",
+          "root": "",
+          "subject": ""
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "value": {
+              "downloads": [
+                "Gold",
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ]
+            }
+          },
+          {
+            "holds": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "value": {
+              "downloads": [
+                "Blue",
+                "Green"
+              ],
+              "received": [
+                {
+                  "entry": "Gold",
+                  "issuer": "one.invalid",
+                  "publication": "unexpected",
+                  "root": "Gold",
+                  "subject": "inez"
+                },
+                {
+                  "entry": "Blue",
+                  "issuer": "one.invalid",
+                  "publication": "P7",
+                  "root": "Blue",
+                  "subject": "inez"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "codomain": {
+      "optional": [],
+      "record": {
+        "downloads": {
+          "array": "string"
+        },
+        "received": {
+          "array": {
+            "optional": [],
+            "record": {
+              "entry": "string",
+              "issuer": "string",
+              "publication": "string",
+              "root": "string",
+              "subject": "string"
+            }
+          }
+        }
+      }
+    },
+    "coverage": "Independent root activation, reuse scoped to owner and project, invalid delivery and deactivation in flight",
+    "domain": {
+      "optional": [],
+      "record": {
+        "blue": "string",
+        "deactivate": "bool",
+        "green": "string",
+        "issuer": "string",
+        "root": "string",
+        "subject": "string"
+      }
+    },
+    "laws": [
+      "2.6.1",
+      "2.6.2",
+      "2.6.3",
+      "2.6.4",
+      "2.6.5",
+      "2.6.7"
+    ],
+    "name": "defaults",
+    "oracle": "finite",
+    "properties": {
+      "cached root does not suppress a sibling": true,
+      "prior delivery cannot enter after departure": true
+    }
+  }
+]

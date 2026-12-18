@@ -1,0 +1,291 @@
+[
+  {
+    "cases": [
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": 5
+          }
+        ],
+        "id": "forward",
+        "input": {
+          "end": 3,
+          "start": -2
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": 5
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": 5
+          }
+        ],
+        "id": "reverse",
+        "input": {
+          "end": -2,
+          "start": 3
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": 5
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": 0
+          }
+        ],
+        "id": "same",
+        "input": {
+          "end": 8,
+          "start": 8
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": 5
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": 1
+          }
+        ],
+        "id": "one",
+        "input": {
+          "end": -1,
+          "start": 0
+        },
+        "probes": [
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              true,
+              false
+            ],
+            "value": 5
+          }
+        ]
+      },
+      {
+        "allowed": [
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": 2
+          }
+        ],
+        "id": "negative",
+        "input": {
+          "end": -6,
+          "start": -8
+        },
+        "probes": [
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": -1
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": 0
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": 1
+          },
+          {
+            "holds": [
+              true,
+              true
+            ],
+            "value": 2
+          },
+          {
+            "holds": [
+              false,
+              true
+            ],
+            "value": 5
+          }
+        ]
+      }
+    ],
+    "codomain": "int",
+    "coverage": "Five ordered pairs of exact small integer coordinates",
+    "domain": {
+      "optional": [],
+      "record": {
+        "end": "int",
+        "start": "int"
+      }
+    },
+    "laws": [
+      "1.1",
+      "1.2"
+    ],
+    "name": "distance",
+    "oracle": "exact",
+    "properties": {
+      "coincident": true,
+      "fixed offset": true,
+      "unit backwards": true
+    }
+  }
+]

@@ -1,0 +1,43 @@
+# Contributions and photo evidence
+
+Draft for human review. The [frozen editor reference](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md) describes one client. The [SWR visit](../../../../../forge/docs/internal/visaris/mobile-application/swr.md#visit-1--handback-on-12731) supplies examples of shared findings, repair costs and photos passed between workers. The proposed rules concern visible outcomes on either platform. The draft cases below provide examples without establishing acceptance.
+
+## Source map
+
+| Rules | Behavioural reference | Draft cases |
+| --- | --- | --- |
+| 5.1 | [Opening and permissions](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#opening-the-editor) and [refresh](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#initial-values-and-refresh) | [SNAG-003 to 005](../../../test-spec/testing/05-snag-editor/) |
+| 5.2 | [Catalogue choices and search](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#following-a-catalogue-path) | [SNAG-001](../../../test-spec/testing/05-snag-editor/SNAG-001-select-catalogue-path.md) and [SNAG-002](../../../test-spec/testing/05-snag-editor/SNAG-002-replace-component.md) |
+| 5.3 | [Handback fields](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#handback-fields) and [shared placements](../../../../../forge/docs/internal/visaris/mobile-application/model.md#one-contribution-several-placements) | [SNAG-009 to 012](../../../test-spec/testing/05-snag-editor/) |
+| 5.4 | [Notes and breakdown](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#notes-and-breakdown) and [Offer Costs](../../../../../forge/docs/internal/visaris/mobile-application/settings.md#offer-costs) | [SNAG-014](../../../test-spec/testing/05-snag-editor/SNAG-014-rework-cost-breakdown.md) |
+| 5.5 | [Photo allowance](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#how-many-can-be-added) | [PHOTO-006 to 008](../../../test-spec/testing/07-photo-evidence/) |
+| 5.6 | [Capture handoff](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#capture-handoff) | [PHOTO-001 to 003](../../../test-spec/testing/07-photo-evidence/) |
+| 5.7 | [Cards and reports](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#earlier-contributions) | [SNAG-013](../../../test-spec/testing/05-snag-editor/SNAG-013-read-contribution-history.md) |
+| 5.8 | [Photo viewing and deletion](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#viewing-and-deleting-photos) | [PHOTO-004](../../../test-spec/testing/07-photo-evidence/PHOTO-004-viewer-navigation.md) and [PHOTO-005](../../../test-spec/testing/07-photo-evidence/PHOTO-005-delete-selected.md) |
+| 5.9 and 5.10 | [Save and decision order](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#what-the-buttons-do) and [discard and persistence](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#closing-discarding-and-clearing) | [SNAG-003 to 005 and 007](../../../test-spec/testing/05-snag-editor/) |
+
+The Work Surface owns row actions in [SNAG-006](../../../test-spec/testing/05-snag-editor/SNAG-006-clear-one-draft.md) and [SNAG-008](../../../test-spec/testing/05-snag-editor/SNAG-008-row-completion.md). Requirement 6 covers the decision after edits. Requirement 7 covers delivery and local storage.
+
+## Interpreting the rules
+
+- A private draft is saved locally under the current account and tenant. It has neither a local decision nor a witness. Pending Sync already counts as submitted. A directly linked occurrence shares a contribution with the opened item itself. Sharing through a chain of other items does not extend this set.
+- An empty new draft has no selected catalogue values, explicit quantity, prose, materials, hours or photos. The Medium default in Handback leaves it unchanged. Browsing history and opening Breakdown alone also leave it unchanged.
+- Handback is a case-sensitive view identifier in the selected dimension. The applicable node for Add Breakdown is the creation parent for new work and the selected item for existing work. A Complete button on the new form alone cannot establish eligibility.
+- In a normal editable visit, remaining photos equal the pinned limit minus the worker's qualifying held photos plus the qualifying saved photos being replaced minus all photos in the current draft. The current draft includes retained saved photos. At a limit of three, reopening two saved photos leaves one slot. Removing one releases another slot. A new item under the same parent starts with all three. An earlier visit's submitted images remain readable.
+- A valid breakdown example uses Fixing at 2.50 and Washer at 0.25 with 1.5 hours. Compare the restored numeric values independently of presentation. Test report attribution with distinct creation times. The reference labels closed history Closed and uses the current phase for a local completion still awaiting a witness.
+
+## Decisions left open
+
+- [SNAG-011](../../../test-spec/testing/05-snag-editor/SNAG-011-quantity-group.md) records a disagreement about pins. [The reference](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#quantity-and-position-at-submission) drops the point for any explicit quantity including one. The walkthrough expected the tapped grid to persist. Check count and shared evidence separately. Record the resulting position pending a decision.
+- The reference silently omits incomplete material rows and unparseable hours. Rounded numbers may lose precision on a later edit. A note beginning with recognised metadata can change meaning on readback. Invalid input, extra precision, locale and literal metadata handling need examples before becoming acceptance criteria.
+- The reference can reorder images after save and collapse equal image bytes. It counts repeated entries while editing. Use distinct photos for persistence checks. The observed compression target is best effort. Camera permission refusal and a late capture after eligibility changes need separate decisions.
+- If several private drafts exist at one item, the reference adopts the first in storage order. Tied card times also have no specified worker-facing order. Avoid imposing either ordering. A missing catalogue branch or opening needs explicit recovery behaviour.
+- The [frozen editor](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#what-the-buttons-do) can save edits separately from a decision. For an authorised Complete with working storage, check the pending evidence on reopening. A dismissed editor alone cannot attest to this. Exercise device storage errors as general recovery under 7.4. The workflow has no separate failed-Complete verdict.
+
+## Boundary assumptions
+
+Requirements 5.4.7–5.4.9 confirm finite nonnegative material costs and hours as the normative breakdown rule; signed credits would require a separate future requirement extension. Decimal keyboards alone do not exclude pasted non-finite, negative, or whitespace-only inputs. Validate at commit so invalid entries are identified while leaving saved work unchanged and correction available, and treat an empty selector or absent revision node as an invalid edit, including callers that bypass the view. Reject late photos once their editor has been dismissed.
+
+## Preserved actions and evidence
+
+[Catalogue search and quantity](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#following-a-catalogue-path), lines 90–104, distinguish deliberate submission of a sole search result from automatically selecting a sole child. A decrease at one leaves quantity unchanged. [Capture](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#capture-handoff) distinguishes an available authorised camera from hardware absence. Refusal of permission is a separate state. [History](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#earlier-contributions) and [photo viewing](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#viewing-and-deleting-photos) distinguish the originating collection, current image, unavailable bytes and deletion authority. [Closing](../../../../../forge/docs/internal/visaris/mobile-application/contributions.md#closing-discarding-and-clearing) requires an explicit discard decision for unsaved work. While a write is in progress 5.9.9 blocks dismissal altogether.

@@ -1,0 +1,59 @@
+amends "../../CONFIG.pkl"
+id = "12"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        accountFormat = if (t == "testing") "single-role" else "role-set"
+        adapter = "support/adapters/annotation/photoSources.mts"
+        operations {
+          ["editor"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+          ["presentation"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorPresentationMapping.swift"; export = "EditorPresentationMapping"; kind = "command" }
+          ["sources"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Photo/PhotoCapture.swift"; export = "PhotoSource"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/annotation/platformSources.mts"
+        operations {
+          ["editor"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+          ["presentation"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorPresentationMapping.swift"; export = "EditorPresentationMapping"; kind = "command" }
+          ["capture"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "capturePhotoTapped"; kind = "command" }
+          ["presenter"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Photo/PhotoCapturePresentation.swift"; export = "PhotoCapturePresentation"; kind = "command" }
+          ["interface"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Platform/Photo/PhotoCapture.swift"; export = "PhotoCaptureClient"; kind = "command" }
+          ["captureType"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Photo/PhotoCapture.swift"; export = "PhotoCaptureClient"; kind = "command" }
+          ["live"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Photo/PhotoCaptureClientLive.swift"; export = "live"; kind = "command" }
+          ["coordinators"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Photo/PhotoCaptureCoordinatorStore.swift"; export = "PhotoCaptureCoordinatorStore"; kind = "command" }
+        }
+      }
+    }
+    new {
+      target = t
+      scope = "Android"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/annotation/platformSources.mts"
+        operations {
+          ["editor"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "EditorFeature"; kind = "command" }
+          ["presentation"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorPresentationMapping.swift"; export = "EditorPresentationMapping"; kind = "command" }
+          ["capture"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/Editor/EditorFeature.swift"; export = "capturePhotoTapped"; kind = "command" }
+          ["request"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidCapture.kt"; export = "request"; kind = "command" }
+          ["bind"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidCapture.kt"; export = "Bind"; kind = "command" }
+          ["presenter"] { source = "mobile/android/app/src/worker/java/com/visaris/inspect/AndroidCapture.kt"; export = "AndroidCapture"; kind = "command" }
+        }
+      }
+    }
+  }
+}

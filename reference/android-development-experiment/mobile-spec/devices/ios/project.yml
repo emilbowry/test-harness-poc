@@ -1,0 +1,22 @@
+name: InspectParity
+options:
+  deploymentTarget:
+    iOS: "26.0"
+targets:
+  Parity:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Driver]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.visaris-inspect.parity
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+schemes:
+  Parity:
+    build:
+      targets:
+        Parity: [test]
+    test:
+      targets: [Parity]

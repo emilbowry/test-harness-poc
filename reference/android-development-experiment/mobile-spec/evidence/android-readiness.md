@@ -1,0 +1,31 @@
+# Evidence needed for the first offline restart
+
+**Historical assessment before the behavioural review.** The fixture now enables propagation for `opening`. Bridge checks and deliberately aborted writes are [engineering diagnostics](../devices/offline/README.md). The [worker traces](../requirements/requirement-7/TRACES.json) now cover interrupted delivery after local completion. The table below describes the earlier scope at `392e4f8`. Links refer to current equivalents where available.
+
+The [platform receipt](platform-2026-12-15.json) records 1,849 worker observations and two independent probes per Swift target on macOS. Those covered Settings, session expiry and runtime configuration. The [trace validator](../scripts/traces.py#L1) checks data and references only. There is no recorded run of the five offline traces through the installed Android app or the reference Swift and JavaScriptCore host.
+
+This review maps [experiment step 1](../../../development/experimental/shared-swift-android/ANDROID-EXPERIMENT.md#L198) to the existing requirements. The [trace definitions](../requirements/requirement-7/TRACES.json#L144) carry the inputs and expected results.
+
+## Resolve the fixture before writing the host
+
+Start each trace with a fresh copy of the [witnessed local opening](../requirements/requirement-7/TRACES.json#L4), a valid session and no network. Record the workflow, pin, opening, bundle digest, clock and photo digest independently of the implementation.
+
+- The original fixture had no findings and disabled propagation. The low-level [creation operation](../../../development/core/testing/libraries/data-model/applied/local-data/src/relational/mutations.ts#L431) checks saving authority. The [worker control](../../../development/core/testing/libraries/data-model/applied/local-data/src/action.ts#L58) also requires propagation under [4.2.4–5](../requirements/requirement-4/REQUIREMENT.md#L32). Keep that fixture for the storage probe. A worker creation journey needs a pin that enables creation and a separate observation of the offered action.
+- The [bundle’s save and editorCreate](../../../development/core/testing/libraries/data-model/applied/local-data/src/javascriptcore.ts#L1098) return empty mutation results. To bind [`$datum`](../requirements/requirement-7/COMMENTARY.md#L35) for a new finding, call `editorCreate` and obtain its ID from a subsequent read with exactly one new matching contribution. Reject ambiguous or absent results. Track that same ID through Complete and both restarts.
+
+## Missing execution evidence
+
+| Existing trace | What to observe at the actual boundary |
+| --- | --- |
+| [runtime-open](../requirements/requirement-7/TRACES.json#L146) | [7.10.1–3, 6–8](../requirements/requirement-7/REQUIREMENT.md#L162) and the former 9.2.1–2 bridge diagnostics. Verify identical loaded bundle bytes, account and eight synchronous ports before evaluation. In a shrunk Android release, correlate one Kotlin event with its complete Swift snapshot. Count zero JNI crossings during observed storage calls. |
+| [private-then-pending](../requirements/requirement-7/TRACES.json#L163) | [7.2.3–4, 8](../requirements/requirement-7/REQUIREMENT.md#L20), [7.3.5–6, 8–9, 12–14](../requirements/requirement-7/REQUIREMENT.md#L40) and the [9.2.10](../requirements/requirement-9/REQUIREMENT.md#L30) restart requirement. Kill and relaunch the process after Save and again after Complete. Read the retained pin, contribution, editability and photo bytes. Compare [outbound plans](../requirements/requirement-7/TRACES.json#L125) under [7.6.1–3, 8–9, 11](../requirements/requirement-7/REQUIREMENT.md#L77). Observe [zero delivery attempts](../requirements/requirement-7/REQUIREMENT.md#L107) independently. |
+| [rollback-save](../requirements/requirement-7/TRACES.json#L260) and [rollback-complete](../requirements/requirement-7/writes/Durability.fst#L138) | [7.4.1–6](../requirements/requirement-7/REQUIREMENT.md#L54). Confirm the fault occurred after the write and before [outer commit](../../../development/core/testing/libraries/data-model/applied/local-data/Sources/VisarisLocalData/LocalDataRuntime.swift#L80). Check notifications with a successful control. Reopen to empty evidence or the previously committed private draft respectively. An orphan file alone is insufficient evidence of a committed photo. |
+| [recover-original-key](../requirements/requirement-7/TRACES.json#L376) | [7.5.1, 3–7](../requirements/requirement-7/REQUIREMENT.md#L61). Verify the linked SQLCipher version and key length. Wrong and missing keys leave the same database recoverable with the original key, including the photo. Android [Keystore wrapping](../requirements/requirement-7/REQUIREMENT.md#L75) needs separate device evidence. |
+
+## Gaps before interpreting a pass
+
+The original [bridge diagnostics](../devices/offline/README.md) recorded whether a call and callback occurred. They cannot establish their causal pairing or detect a duplicate event. The authorised fixture also leaves [write refusals 7.3.1–4](../requirements/requirement-7/REQUIREMENT.md#L36) untested.
+
+The pending example uses delta **one**. Add an established-node case for [6.4.5–6](../requirements/requirement-6/REQUIREMENT.md#L64) and [7.3.10–11](../requirements/requirement-7/REQUIREMENT.md#L45) through [Complete](../../../development/core/testing/libraries/data-model/applied/local-data/src/relational/mutations.ts#L465) and the [real planner](../../../development/core/testing/libraries/data-model/applied/local-data/src/relational/emission.ts#L83). Check the same non-root contribution, placement and numeric **zero** in the plan after restart. A recovery row cannot satisfy it.
+
+Before resuming implementation, freeze the cases, fixture bindings and independent verdicts. Exercise the Apple host and show that the checks detect a lost submission and a leaked rollback. Once the isolated Android host exists, judge its QuickJS results against those same expectations before comparing hosts. Retain build and bundle identities, device, ABI, per-step observations and the measurements in [step 1](../../../development/experimental/shared-swift-android/ANDROID-EXPERIMENT.md#L206). Missing observations leave the corresponding claim open.

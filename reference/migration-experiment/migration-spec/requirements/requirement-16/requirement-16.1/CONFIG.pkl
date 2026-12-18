@@ -1,0 +1,21 @@
+amends "../CONFIG.pkl"
+id = "16.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Tooling"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/tooling/plan.mts"
+        operations {
+          ["planner"] { source = ".agents/skills/visaris-release/scripts/release"; export = "plan"; kind = "command" }
+          ["environments"] { source = "scripts/envs.conf"; export = "enabled"; kind = "resource" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+# Worker access and workspace
+
+<requirements>
+- 2. The app shall restrict inspection access to the selected membership of the active worker.
+    - 2.1. The app shall resolve the local session before offering work.
+        - 2.1.1. While restoration is unresolved, the app shall show progress.
+        - 2.1.2. While sign-in restoration is pending, the app shall keep the worker on the same progress screen through repeated activation.
+        - 2.1.3. If there is no saved session, the app shall open a blank Email step.
+        - 2.1.4. If the stored token issuer is absent or differs from the configured issuer, the app shall open a blank Email step.
+        - 2.1.5. If the stored token audience is absent or differs from the configured client, the app shall open a blank Email step.
+        - 2.1.6. If a matching session has expired, the app shall deny access to the previous workspace even after a further launch.
+        - 2.1.7. When the expired session is cleared during launch, the app shall open Email without an expiry message.
+        - 2.1.8. If the stored session cannot be read or decoded, the app shall offer workspace recovery.
+        - 2.1.9. If runtime configuration cannot be loaded, the app shall offer workspace recovery.
+    - 2.2. The sign-in form shall collect credentials in stages.
+        - 2.2.1. While Email is the only active step, the form shall hide the password input.
+        - 2.2.2. When the worker submits Email, the form shall advance locally to Log In with an empty password.
+        - 2.2.3. When the worker submits Log In, the form shall send the current credentials verbatim.
+        - 2.2.4. While sign-in is pending, the form shall disable the primary button.
+        - 2.2.5. If authentication fails, the form shall retain the current step with its entered values.
+        - 2.2.6. If authentication returns a nonempty error message, the form shall display that message.
+        - 2.2.7. When the worker changes an input, the form shall clear the previous authentication error.
+        - 2.2.8. When the worker resubmits credentials, the form shall clear the previous authentication error.
+        - 2.2.9. If authentication fails, the form shall permit another attempt without relaunch.
+        - 2.2.10. While a replacement password is required, the form shall explain that the account needs a new password.
+        - 2.2.11. While a credential submission is pending, the form shall indicate Signing In.
+        - 2.2.12. While the worker enters a password or a replacement password, the form shall mask its value.
+        - 2.2.13. When the worker submits from the keyboard, the form shall apply the same conditions and action as the current step's submit button.
+    - 2.3. The app shall establish a session only from a successful authentication result.
+        - 2.3.1. If an earlier account could still be restored locally after starting a new sign-in, the app shall withhold the new credentials from the identity provider.
+        - 2.3.2. When the provider requests a new password with a challenge session, the form shall present Set Password with an empty replacement field.
+        - 2.3.3. When a replacement password is submitted, the app shall answer the captured challenge using its original username.
+        - 2.3.4. If a challenge is unsupported, the app shall identify the unsupported challenge to the worker.
+        - 2.3.5. If a successful sign-in response lacks any required token, the app shall reject the result.
+        - 2.3.6. If the identity token lacks a usable subject or expiry, the app shall reject the result.
+        - 2.3.7. When sign-in succeeds but account retrieval is interrupted, the app shall let the worker resume with the authenticated session while it remains valid.
+        - 2.3.8. When sign-in succeeds, the app shall set the local deadline to 48 hours after session establishment.
+        - 2.3.9. The app shall retain neither passwords nor temporary challenge credentials across launches.
+        - 2.3.10. When a newer sign-in supersedes an attempt, the app shall prevent the older result from opening a workspace or replacing the current sign-in outcome.
+    - 2.4. The app shall obtain the workspace account for the active session.
+        - 2.4.1. If the local session is expired when account acquisition starts, the app shall deny workspace access even with a previously available account.
+        - 2.4.2. When a new session starts, the app shall fetch the authenticated account from the configured service.
+        - 2.4.3. When restoring a valid session with a matching cached account, the app shall permit account acquisition without a connection.
+        - 2.4.4. If the cached workspace is absent or undecodable, the app shall request the current account from the service.
+        - 2.4.5. If the decoded account belongs to a different subject, the app shall enter recovery.
+        - 2.4.6. When a returned account no longer matches the active session, the app shall leave the active account and its accessible work unchanged.
+        - 2.4.7. When the worker relaunches offline with a valid session after successful account retrieval, the app shall offer that account's last authorised memberships.
+        - 2.4.8. If account acquisition fails, the app shall offer workspace recovery.
+        - 2.4.9. If the account is an administrator, the app shall discard the administrator session locally.
+        - 2.4.10. When the administrator session has been discarded, the app shall direct the administrator to the web app from Email.
+        - 2.4.11. If a maintainer account reaches activation, the app shall enter recovery.
+        - 2.4.12. If the session has expired at account acquisition, the app shall return to Email with an expiry explanation.
+    - 2.5. The recovery screen shall let the worker resolve an unavailable workspace without exposing project data.
+        - 2.5.1. The recovery screen shall offer Retry and Sign out independently of the current connection indicator.
+        - 2.5.2. When the worker retries with a known account, the app shall retry session-based account acquisition without requesting the password again.
+        - 2.5.3. When the worker retries with restoration still available and no known account, the app shall reattempt session restoration.
+        - 2.5.4. When the worker signs out of recovery with a known account, the app shall start sign-out without another confirmation.
+        - 2.5.5. When the worker signs out of recovery without a known account, the app shall return directly to a blank Email step.
+        - 2.5.6. The recovery screen shall display Unable to open your workspace without exposing the underlying service error.
+    - 2.6. The app shall obtain a project default within the active worker's authorised roots.
+        - 2.6.1. When the worker account activates, the app shall make each authorised project's available configuration usable independently of failures in other projects.
+        - 2.6.2. The app shall restrict reuse of a downloaded default to the same issuer, subject and project root.
+        - 2.6.3. If no decodable default exists for an authorised root, the app shall request that root's published configuration.
+        - 2.6.4. If the delivered entry differs from the requested root, the app shall reject the delivery.
+        - 2.6.5. If the publication identifier is empty, the app shall reject the delivery.
+        - 2.6.6. If a root cannot be loaded, the app shall retain its membership in the list of choices.
+        - 2.6.7. If the owner of an outstanding download is no longer active, the app shall prevent that result from replacing the active owner's default.
+        - 2.6.8. When a changed default has been accepted for a root, the next fresh selection for that root shall use the new publication.
+        - 2.6.9. When a default changes, the app shall preserve the catalogue of an existing inspection with an established configuration.
+    - 2.7. The workspace chooser shall identify each worker membership independently.
+        - 2.7.1. If exactly one membership exists, the app shall prepare it without confirmation.
+        - 2.7.2. If multiple memberships exist, the app shall present Select Workspace without a preselection.
+        - 2.7.3. The chooser shall present one row per membership in the supplied account order.
+        - 2.7.4. The chooser shall identify the project alongside the role on each row.
+        - 2.7.5. If a role has a unique usable name, the membership label shall display that name with an initial capital.
+        - 2.7.6. If a role name matches another stage's name ignoring case, the membership label shall prefix it with the one-based stage number.
+        - 2.7.7. If no usable name is available, the membership label shall use Worker followed by the one-based stage number.
+        - 2.7.8. When the worker chooses a row, the app shall open the project and role represented by that row even when another row has the same label.
+        - 2.7.9. When more than one membership is restored, the app shall require a fresh selection.
+        - 2.7.10. While the initial membership choice is pending, the app shall withhold the worker tabs.
+        - 2.7.11. While the signed-in worker has no available membership, the app shall explain the absence of workspaces and offer Sign Out.
+    - 2.8. The workspace shall prepare a separate work context for the selected membership.
+        - 2.8.1. The work context shall use the selected membership's project and role index.
+        - 2.8.2. The work context shall limit local work to the signed-in subject in the selected project.
+        - 2.8.3. When a membership first opens, the workspace shall offer locally available work in Work and Work History before online offers are confirmed.
+        - 2.8.4. If one initial load fails, the app shall report that failure in the affected tab without blocking the other tab.
+        - 2.8.5. When preparation first succeeds, the app shall open Work.
+        - 2.8.6. The workspace shall offer Work, Work History and Settings in that order.
+        - 2.8.7. When the worker changes tabs, the workspace shall retain the active membership.
+        - 2.8.8. When the worker leaves Work for another tab, the workspace shall retain the open inspection.
+        - 2.8.9. When the worker explicitly selects Work before an earlier history selection finishes, the workspace shall prevent that selection from subsequently replacing Work.
+    - 2.9. The Settings screen shall identify the active account in its current project context.
+        - 2.9.1. The Settings screen shall display the account email as a read-only user label.
+        - 2.9.2. When Work supplies project labels, the Settings screen shall display the distinct labels in first-seen order regardless of project step visibility.
+        - 2.9.3. If Work supplies no project labels, the Settings screen shall omit the Project row.
+        - 2.9.4. When Settings opens, the workspace shall show membership labels reflecting the latest locally available configuration.
+        - 2.9.5. The Settings screen shall mark only the active membership even when several labels are identical.
+        - 2.9.6. When the worker reselects the current row, the workspace shall leave the work context unchanged.
+        - 2.9.7. While a different membership is being prepared, the Settings screen shall retain the previous selection.
+        - 2.9.8. When a different membership becomes active, the workspace shall replace the previous work context with a fresh one.
+        - 2.9.9. When a different membership becomes active, the workspace shall retain the selected tab.
+        - 2.9.10. When a different membership becomes active, the workspace shall retain the current option values.
+        - 2.9.11. When a different membership becomes active, the workspace shall dismiss any pending sign-out prompt.
+        - 2.9.12. When the worker returns to an earlier membership, the app shall make that subject's saved work available in the original project.
+        - 2.9.13. The Settings screen shall list one role per supplied membership in account order without the tenant prefix.
+        - 2.9.14. When a different membership starts opening, the workspace shall stop initiating deliveries for the previous membership.
+        - 2.9.15. When several membership selections overlap, the workspace shall let only the most recent outstanding selection change the active project and role.
+    - 2.10. The workspace shall enforce the original local session lifetime.
+        - 2.10.1. If the local session has already expired, the app shall withhold both the membership chooser and workspace.
+        - 2.10.2. While the workspace remains active and the app can run continuously, the app shall end access within 30 seconds of local session expiry.
+        - 2.10.3. If the session expires while the app is in the background, the app shall deny access to work on return to the foreground.
+        - 2.10.4. When the worker resumes a valid workspace, the workspace shall reflect intervening local work changes without requiring a tab change.
+        - 2.10.5. When an active workspace session expires, the app shall replace the workspace with Email showing the expiry explanation.
+        - 2.10.6. When an active workspace session expires, the app shall initiate no further uploads under that session.
+        - 2.10.7. The app shall preserve the original local deadline across relaunch and token renewal.
+        - 2.10.8. If the active account has lost its session record, the workspace expiry check shall report expiry.
+    - 2.11. The app shall authorise service requests only for the active account.
+        - 2.11.1. If the saved account differs from the requesting account, the app shall refuse the token request.
+        - 2.11.2. If the local session has expired, the app shall refuse the token request.
+        - 2.11.3. While both the local session and the identity token are valid, the app shall supply the saved identity token.
+        - 2.11.4. If only the identity token has expired, the app shall request renewal with the saved refresh token.
+        - 2.11.5. If renewal completes after the original session has been replaced, the app shall leave the replacement session and its service access unchanged.
+        - 2.11.6. If renewal changes the subject, the app shall invalidate the current session record.
+        - 2.11.7. If the identity provider rejects renewal for the current session, the app shall invalidate its record.
+        - 2.11.8. If a transport failure interrupts renewal, the app shall retain the unexpired local session.
+        - 2.11.9. When renewal succeeds, the app shall preserve offline workspace access and the ability to renew again within the original session lifetime.
+        - 2.11.10. If the account is inactive or the session record is absent, the app shall refuse the token request.
+        - 2.11.11. If the local session expires while renewal is pending, the app shall discard the late response.
+        - 2.11.12. When renewal succeeds, the app shall supply the renewed identity token to the waiting request.
+    - 2.12. The app shall end workspace access on sign-out.
+        - 2.12.1. When the workspace requests sign-out, the app shall initiate no further work deliveries for the departing session.
+        - 2.12.2. When the app deactivates configuration for the departing session, the app shall attempt to remove any matching installation registration.
+        - 2.12.3. While removing a local session, the app shall refuse to delete a different account's record.
+        - 2.12.4. If the departing session remains locally restorable, the app shall withhold the global sign-out request.
+        - 2.12.5. If global sign-out fails, the app shall leave the deleted local session absent.
+        - 2.12.6. When sign-out finishes, the app shall return to a blank Email step.
+        - 2.12.7. If sign-out reports a failure, the app shall display its message at sign-in.
+        - 2.12.8. The app shall preserve the departing worker's local inspections and drafts through sign-out.
+        - 2.12.9. When a previous session's outstanding request finishes after a new login, the app shall leave the new session's work and permissions unchanged even for the same subject.
+</requirements>

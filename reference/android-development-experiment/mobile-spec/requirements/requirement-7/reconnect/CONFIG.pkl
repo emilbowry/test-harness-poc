@@ -1,0 +1,39 @@
+import "../../../CONFIG.pkl" as platform
+
+targets {
+  ["ios-testing-tca"] {
+    source = "../../../../../development/core/testing"
+    revision = platform.baseline
+    packages = new Listing { "mobile/ios/VisarisInspect/Application" }
+    product = "VisarisInspectApplication"
+    legacy = true
+    backend = "swift"
+    adapter = "Bindings.swift"
+    fixtureKeyStore = "KeyStore.swift"
+    controlledClock = true
+    resources = new Listing { "requirements/requirement-7/ObservationClock.swift" }
+    records {
+      Stream = new Listing { "chunks"; "holdOpen" }
+      Subscription = new Listing { "responses" }
+      Response = new Listing { "status"; "body" }
+      Retry = new Listing { "seconds"; "historyRequested" }
+    }
+    fields {
+      ["Subscription.responses"] = "Response"
+    }
+    bindings {
+      lines { export = "observeLines"; input = "Stream"; output = "String"; async = true }
+      retry { export = "observeRetry"; input = "Subscription"; output = "Retry"; async = true }
+    }
+    expectedFail {
+      revision = platform.baseline
+      reason = "HTTP 202, 401 and 503 frames trigger history and reset the wait. Invalid JSON and an incomplete object reset the wait before decoding.. See ../COMMENTARY.md"
+      count = 5
+      digest = "b76d50a25cea09d421974ba9a507aa9d7c16428e09fddffd892c8ac0a1fabd3d"
+    }
+    mutations = new Listing {
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Platform/Remote/ContractHTTPClient.swift"; export = "ContractHTTPClient.lines"; operations = new Listing { "lines"; "retry" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkerFeature.swift"; export = "WorkerFeature.poll"; operations = new Listing { "retry" } }
+    }
+  }
+}

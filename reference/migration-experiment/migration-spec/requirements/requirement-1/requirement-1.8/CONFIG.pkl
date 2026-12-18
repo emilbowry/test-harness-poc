@@ -1,0 +1,21 @@
+amends "../CONFIG.pkl"
+id = "1.8"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Services"
+      test = 0
+      production = new Production {
+        accountFormat = module.targets[t].accountFormat
+        adapter = "support/adapters/service/allocate.mts"
+        operations {
+          ["handle"] { source = "services/tenant-membership-collection/src/index.ts"; export = "handler" }
+        }
+      }
+    }
+  }
+}

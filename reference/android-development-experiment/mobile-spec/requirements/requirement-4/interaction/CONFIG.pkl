@@ -1,0 +1,71 @@
+import "../../../CONFIG.pkl" as platform
+targets {
+  ["ios-testing-tca"] {
+    source = "../../../../../development/core/testing"
+    revision = platform.baseline
+    packages = new Listing { "mobile/ios/VisarisInspect/Application" }
+    product = "VisarisInspectApplication"
+    legacy = true
+    backend = "swift"
+    expectedFail {
+      revision = platform.baseline
+      reason = "Draft metadata validation and issuer isolation. See ../COMMENTARY.md"
+      count = 15
+      digest = "165e5148f52ff1f11825f8ced2aff631050cc1ab0344669f86456baf0d83602b"
+    }
+    adapter = "Bindings.swift"
+    fixtureKeyStore = "KeyStore.swift"
+    legacyPreparation = "prepare.py"
+    records {
+      Update = new Listing { "title"; "failed" }
+      Changes = new Listing { "initial"; "held"; "current"; "missing"; "editor"; "confirmation" }
+      RefreshLog = new Listing { "reads"; "titles"; "issues"; "statuses"; "openBefore"; "openAfter"; "actions"; "writes" }
+      Choice = new Listing { "node"; "saved"; "controls"; "choose"; "switching"; "repeatTap"; "failWrite"; "refresh"; "next" }
+      DecisionLog = new Listing { "offered"; "quick"; "nodes"; "controlsSent"; "issues"; "available" }
+      Removal = new Listing { "publication"; "vehicle"; "node"; "copies"; "neighbour"; "note"; "other"; "confirm"; "closed" }
+      EvidenceLog = new Listing { "quantities"; "prompt"; "deleted"; "rows"; "pins"; "notes" }
+      Transfer = new Listing { "source"; "destination"; "publication"; "vehicle"; "node"; "note" }
+      Membership = new Listing { "issuer"; "subject"; "tenant"; "role" }
+      Seen = new Listing { "during"; "returned" }
+      Tap = new Listing { "individual"; "blocked"; "switching" }
+      Marker = new Listing { "enabled"; "alertShown"; "alertMessage"; "writes"; "sheet" }
+      Step = new Listing { "command"; "index"; "value" }
+      Evidence = new Listing { "note"; "materials"; "amounts"; "time" }
+      Restored = new Listing { "editable"; "note"; "materials"; "amounts"; "time" }
+      Access = new Listing { "readOnly"; "costs"; "controls" }
+      Fields = new Listing { "writes"; "breakdown" }
+      Breakdown = new Listing { "publication"; "vehicle"; "node"; "priorNote"; "writeFails"; "steps" }
+      Edit = new Listing { "names"; "prices"; "hours"; "notes"; "blank"; "confirm"; "exits"; "warns"; "canCorrect"; "identified"; "saved"; "restored" }
+      Movement = new Listing { "action"; "vehicle"; "request"; "createEdit"; "browse"; "join" }
+      Display = new Listing { "title"; "context"; "toggle"; "mode"; "error" }
+    }
+    fields {
+      ["Changes.held"] = "Update"
+      ["Changes.current"] = "Update"
+      ["Transfer.source"] = "Membership"
+      ["Transfer.destination"] = "Membership"
+      ["Step.command"] = ".case"
+      ["Breakdown.steps"] = "Step"
+      ["Edit.saved"] = "Evidence"
+      ["Edit.restored"] = "Restored"
+      ["Movement.action"] = ".case"
+    }
+    bindings {
+      refresh { export = "refresh"; input = "Changes"; output = "RefreshLog"; async = true }
+      rowAction { export = "rowAction"; input = "Choice"; output = "DecisionLog"; async = true }
+      clearRow { export = "clearRow"; input = "Removal"; output = "EvidenceLog"; async = true }
+      scope { export = "scope"; input = "Transfer"; output = "Seen"; async = true }
+      handoff { export = "handoff"; input = "Tap"; output = "Marker"; async = true }
+      editorFields { export = "fields"; input = "Access"; output = "Fields"; async = true }
+      editBreakdown { export = "edit"; input = "Breakdown"; output = "Edit"; async = true }
+      vehicleSelection { export = "movement"; input = "Movement"; output = "Display"; async = true }
+    }
+    mutations = new Listing {
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfacePresentationMapping.swift"; export = "rowAction"; operations = new Listing { "rowAction"; "clearRow" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorFeature.swift"; export = "edit" }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/WorkSurface/WorkSurfaceFeature.swift"; export = "movement"; operations = new Listing { "handoff"; "vehicleSelection"; "refresh"; "rowAction"; "clearRow" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Editor/EditorPresentationMapping.swift"; export = "fields"; operations = new Listing { "editorFields"; "editBreakdown" } }
+      new { file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Worker/Runtime/WorkerLocalDataClient.swift"; export = "scope"; operations = new Listing { "scope" } }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+import "CONFIG.pkl" as suite
+
+class Expectation {
+  id: String
+  scope: String
+  target: String
+  expected: "expected_fail"|"expected_pass"
+}
+
+// Each pair records a reproduced defect and a verified fix. A new revision
+// needs its own evidence before it inherits either label.
+local function verifiedFix(requirement: String, surface: String): Listing<Expectation> = new {
+  when (suite.targets["testing"].revision == "c96c3a1919aede3645a0877c4ada42be2d0d758e") {
+    new { id = requirement; scope = surface; target = "testing"; expected = "expected_fail" }
+  }
+  when (suite.targets["archived-dev"].revision == "c0edc798f33c2d7afc203b392204cda7b42606b2") {
+    new { id = requirement; scope = surface; target = "archived-dev"; expected = "expected_pass" }
+  }
+}
+
+expectations: Listing<Expectation> = new {
+  // An occupied Worker seat raised an exception instead of returning HTTP 409. c9594492
+  ...verifiedFix("1.8", "Services")
+  // Work sync admitted a new contribution attributed to a different subject. d59cb774
+  ...verifiedFix("1.9", "Services")
+  // Summary Reports counted a completed inspection as still open. a6e83946
+  ...verifiedFix("2", "Web")
+  // A reopened draft accepted another photo with no allowance left. 79ff9d55
+  ...verifiedFix("12.3", "iOS")
+  // A lagging index hid the first committed project grant. 8c065d1a
+  ...verifiedFix("14", "Services")
+  // A lagging index returned a withdrawn project grant. 8c065d1a
+  ...verifiedFix("14.3", "Services")
+}

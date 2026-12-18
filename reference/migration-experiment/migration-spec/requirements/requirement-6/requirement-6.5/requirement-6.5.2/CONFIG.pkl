@@ -1,0 +1,34 @@
+amends "../CONFIG.pkl"
+id = "6.5.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing")) {
+    new {
+      target = t
+      scope = "iOS"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/navigation/openedAlert.mts"
+        operations {
+          ["payload"] { source = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Application/HandoffNotification.swift"; export = "HandoffNotification"; kind = "command" }
+        }
+      }
+    }
+  }
+  for (t in List("experimental", "dev")) {
+    new {
+      target = t
+      scope = "Shared Swift"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/navigation/openedAlert.mts"
+        operations {
+          ["handoff"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/AppScreen.swift"; export = "handoffTapped"; kind = "command" }
+          ["event"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Application/AppScreen.swift"; export = "AppEvent"; kind = "command" }
+        }
+      }
+    }
+  }
+}

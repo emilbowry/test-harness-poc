@@ -1,0 +1,76 @@
+import "../../../CONFIG.pkl" as platform
+targets {
+  ["ios-testing-tca"] {
+    source = "../../../../../development/core/testing"
+    revision = platform.baseline
+    packages = new Listing { "mobile/ios/VisarisInspect/Application" }
+    product = "VisarisInspectApplication"
+    legacy = true
+    backend = "swift"
+    expectedFail {
+      revision = platform.baseline
+      reason = "Client UTF-16 length disagreement (12 cases) and concurrent attach clearing busy during submit (1 case). See ../COMMENTARY.md"
+      count = 13
+      digest = "1601632679278d21656830854ef09ef5b767e2070f6f13ab547272a8c8a6e792"
+    }
+    adapter = "Bindings.swift"
+    legacyPreparation = "prepare.py"
+    resources = new Listing { "requirements/requirement-8/feedback-client/Ports.swift" }
+    mutations = new Listing {
+      new {
+        file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Settings/RecordedFeedbackPolicy.swift"
+        export = "PrivacyPolicyLink"
+        operations = new Listing { "feedbackPolicy" }
+      }
+      new {
+        file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Settings/RecordedFeedbackActions.swift"
+        export = "submit"
+        operations = new Listing {
+          "feedbackForm"; "feedbackReady"; "feedbackLength"; "feedbackSuspension"; "feedbackPicker"
+          "feedbackCapacity"; "feedbackRequests"; "feedbackReply"
+        }
+      }
+      new {
+        file = "mobile/ios/VisarisInspect/Application/Sources/VisarisInspectApplication/Settings/RecordedFeedbackHTTP.swift"
+        export = "perform"
+        operations = new Listing { "feedbackRequests"; "feedbackReply"; "feedbackLength"; "feedbackSuspension" }
+      }
+    }
+    records {
+      Trace = new Listing { "events"; "subject"; "email"; "release"; "build"; "os" }
+      Event = new Listing { "action"; "text"; "index"; "photos" }
+      ImportItem = new Listing { "octets"; "padding"; "loadError" }
+      SuspensionProbe = new Listing { "trace"; "concurrentImport" }
+      EvidencePhoto = new Listing { "leading"; "length" }
+      FormResult = new Listing { "kind"; "values"; "photos"; "choices"; "common"; "extra"; "multiline"; "noticeTopics" }
+      GateResult = new Listing { "calls"; "issue" }
+      BusyResult = new Listing { "editingDisabled"; "progress"; "extraCalls" }
+      PickerResult = new Listing { "photos"; "limits"; "issue"; "selected" }
+      CapacityResult = new Listing { "remaining"; "disabled"; "shownCount"; "shownLimit"; "removeNumbers"; "removableWithoutPreview" }
+      ClientIdentity = new Listing { "hasRelease"; "hasBuild"; "hasOs"; "withinClientLimit" }
+      WireResult = new Listing { "routes"; "methods"; "authorization"; "fields"; "metadata"; "keys"; "images"; "names"; "formats" }
+      ReplyResult = new Listing { "kind"; "values"; "photos"; "issue"; "accepted"; "explainsDelivery"; "selectable"; "reference" }
+    }
+    fields {
+      ["Trace.events"] = "Event"
+      ["Event.photos"] = "ImportItem"
+      ["SuspensionProbe.trace"] = "Trace"
+      ["FormResult.photos"] = "EvidencePhoto"
+      ["PickerResult.photos"] = "EvidencePhoto"
+      ["ReplyResult.photos"] = "EvidencePhoto"
+      ["WireResult.metadata"] = "ClientIdentity"
+      ["WireResult.images"] = "EvidencePhoto"
+    }
+    bindings {
+      feedbackPolicy { export = "feedbackPolicy"; input = "Bool"; output = "String" }
+      feedbackForm { export = "feedbackForm"; input = "Trace"; output = "FormResult"; async = true }
+      feedbackReady { export = "feedbackReady"; input = "Trace"; output = "Bool"; async = true }
+      feedbackLength { export = "feedbackLength"; input = "Trace"; output = "GateResult"; async = true }
+      feedbackSuspension { export = "feedbackSuspension"; input = "SuspensionProbe"; output = "BusyResult"; async = true }
+      feedbackPicker { export = "feedbackPicker"; input = "Trace"; output = "PickerResult"; async = true }
+      feedbackCapacity { export = "feedbackCapacity"; input = "Trace"; output = "CapacityResult"; async = true }
+      feedbackRequests { export = "feedbackRequests"; input = "Trace"; output = "WireResult"; async = true }
+      feedbackReply { export = "feedbackReply"; input = "Trace"; output = "ReplyResult"; async = true }
+    }
+  }
+}

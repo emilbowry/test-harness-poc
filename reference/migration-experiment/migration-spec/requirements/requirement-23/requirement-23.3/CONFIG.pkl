@@ -1,0 +1,24 @@
+amends "../CONFIG.pkl"
+id = "23.3"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Libraries"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/localdata/closureAndRollback.mts"
+      operations {
+        ["prepare"] { source = "libraries/data-model/applied/local-data/src/relational/schema.ts"; export = "prepareRelationalStorage" }
+        ["pin"] { source = "libraries/data-model/core/configuration/src/identity.ts"; export = "configurationIdentity" }
+        ["identify"] { source = "libraries/data-model/core/ontology/src/identity.ts"; export = "deriveWorkflowId" }
+        ["placeholder"] { source = "libraries/data-model/applied/local-data/src/datum.ts"; export = "initialisationPlaceholder" }
+        ["open"] { source = "libraries/data-model/applied/local-data/src/relational/repository.ts"; export = "openWorkflow" }
+        ["observe"] { source = "libraries/data-model/applied/local-data/src/relational/repository.ts"; export = "observeWorkflows" }
+        ["read"] { source = "libraries/data-model/applied/local-data/src/relational/work-projection.ts"; export = "loadWorkProjectionState" }
+      }
+    }
+  }
+}

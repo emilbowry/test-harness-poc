@@ -1,0 +1,18 @@
+{
+  "commitGroup": {
+    "export": "commitGroup",
+    "file": "Bindings.mjs"
+  },
+  "membershipChange": {
+    "export": "membershipChange",
+    "file": "Bindings.mjs"
+  },
+  "reviewVisit": {
+    "export": "reviewVisit",
+    "file": "Bindings.mjs"
+  },
+  "successorEvidence": {
+    "export": "successorEvidence",
+    "file": "Bindings.mjs"
+  }
+}

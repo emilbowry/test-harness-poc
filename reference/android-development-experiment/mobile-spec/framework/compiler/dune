@@ -1,0 +1,4 @@
+(executable
+ (name driver)
+ (libraries fstar.lib yojson)
+ (flags (:standard -w -8-26-27-32-33-34-39)))

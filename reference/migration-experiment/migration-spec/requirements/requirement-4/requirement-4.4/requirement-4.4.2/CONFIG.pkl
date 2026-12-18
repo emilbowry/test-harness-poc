@@ -1,0 +1,20 @@
+amends "../CONFIG.pkl"
+id = "4.4.2"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  for (t in List("archived-dev", "testing", "experimental", "dev")) {
+    new {
+      target = t
+      scope = "Infra"
+      test = 0
+      production = new Production {
+        adapter = "support/adapters/infra/observation.mts"
+        operations {
+          ["plan"] { source = "infra/main.go"; export = "main"; kind = "command" }
+        }
+      }
+    }
+  }
+}

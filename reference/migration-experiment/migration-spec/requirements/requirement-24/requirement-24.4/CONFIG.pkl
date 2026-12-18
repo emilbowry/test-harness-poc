@@ -1,0 +1,21 @@
+amends "../CONFIG.pkl"
+id = "24.4"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Shared Swift"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/regression/workHistory.mts"
+      operations {
+        ["history"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkHistory/WorkHistoryFeature.swift"; export = "WorkHistoryFeature"; kind = "command" }
+        ["connectivity"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkHistory/WorkHistoryFeature.swift"; export = "connectivityChanged"; kind = "command" }
+        ["openRev"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkHistory/WorkHistoryFeature.swift"; export = "openRevision"; kind = "command" }
+        ["loadRev"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Worker/WorkHistory/WorkHistoryFeature.swift"; export = "loadRevision"; kind = "command" }
+      }
+    }
+  }
+}

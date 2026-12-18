@@ -1,0 +1,20 @@
+amends "../CONFIG.pkl"
+id = "24.1"
+tests = new {
+  new { number = 0; runner = "mts" }
+}
+bindings = new {
+  new {
+    target = "dev"
+    scope = "Shared Swift"
+    test = 0
+    production = new Production {
+      adapter = "support/adapters/regression/credentialRenewal.mts"
+      operations {
+        ["sessionClient"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Platform/Session/SessionClient.swift"; export = "SessionClient"; kind = "command" }
+        ["bearerToken"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Platform/Session/SessionClient.swift"; export = "bearerToken"; kind = "command" }
+        ["signOut"] { source = "mobile/shared/VisarisInspectWorker/Sources/VisarisInspectWorker/Platform/Session/SessionClient.swift"; export = "signOut"; kind = "command" }
+      }
+    }
+  }
+}
